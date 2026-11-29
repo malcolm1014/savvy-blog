@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#161b26" stroke-width="1"/></pattern>
+    <radialGradient id="glow" cx="930" cy="315" r="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f5e6b8" stop-opacity=".22"/><stop offset="1" stop-color="#f5e6b8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pearl" cx="915" cy="300" r="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e9e4d6"/><stop offset="1" stop-color="#b9b2a0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0b0e15"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="930" cy="315" r="260" fill="url(#glow)"/>
+  <polygon points="930.0,145.0 954.1,240.8 1029.9,177.5 993.1,269.2 1091.7,262.5 1008.0,315.0 1091.7,367.5 993.1,360.8 1029.9,452.5 954.1,389.2 930.0,485.0 905.9,389.2 830.1,452.5 866.9,360.8 768.3,367.5 852.0,315.0 768.3,262.5 866.9,269.2 830.1,177.5 905.9,240.8" fill="none" stroke="#d9c58a" stroke-width="3"/>
+  <polygon points="967.1,200.9 965.3,266.5 1027.1,244.5 987.1,296.5 1050.0,315.0 987.1,333.5 1027.1,385.5 965.3,363.5 967.1,429.1 930.0,375.0 892.9,429.1 894.7,363.5 832.9,385.5 872.9,333.5 810.0,315.0 872.9,296.5 832.9,244.5 894.7,266.5 892.9,200.9 930.0,255.0" fill="#141824" stroke="#d9c58a" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="930" cy="315" r="44" fill="url(#pearl)"/>
+  <g font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#8b93a7">
+    <text x="760" y="560">REPLICA? / ORIGINAL?</text>
+  </g>
+  <rect x="1040" y="90" width="90" height="34" rx="4" fill="none" stroke="#f87171" stroke-width="2"/>
+  <text x="1085" y="113" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" fill="#f87171">0:08</text>
+  <text x="70" y="110" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="20" fill="#f87171" letter-spacing="1">SAVVY SECURITY LLC</text>
+  <rect x="70" y="126" width="150" height="3" fill="#f87171"/>
+  <text x="330" y="110" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#8b93a7" letter-spacing="1">// CASE STUDY</text>
+  <text x="66" y="250" font-family="DejaVu Serif, serif" font-weight="700" font-size="74" fill="#ece8dc">The Thief Who</text>
+  <text x="66" y="336" font-family="DejaVu Serif, serif" font-weight="700" font-size="74" fill="#ece8dc">Read the Manual</text>
+  <text font-family="DejaVu Serif, serif" font-style="italic" font-size="25" fill="#a7aec0">
+    <tspan x="70" y="408">Gerald Blanchard, the Sisi Star,</tspan>
+    <tspan x="70" y="443">and the bank he robbed before it opened.</tspan>
+  </text>
+  <text x="70" y="580" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="17" fill="#d9c58a" letter-spacing="1">MALCOLM R. SMITH</text>
+</svg>

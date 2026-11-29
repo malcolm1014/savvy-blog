@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+  <rect width="900" height="470" fill="#ffffff"/>
+  <text x="40" y="44" font-size="20" font-weight="700" fill="#0f172a">How the CIBC Mega Centre heist beat the alarm</text>
+  <text x="40" y="68" font-size="13" fill="#475569">Winnipeg, May 2004. Prep happened weeks before the cash arrived; the alarm response checked the wrong thing.</text>
+  <line x1="60" y1="190" x2="860" y2="190" stroke="#cbd5e1" stroke-width="3"/>
+  <g font-size="12" fill="#0f172a">
+    <circle cx="110" cy="190" r="10" fill="#2563eb"/>
+    <text x="110" y="150" text-anchor="middle" font-weight="700">Weeks before</text>
+    <text x="110" y="222" text-anchor="middle">Poses as worker</text><text x="110" y="238" text-anchor="middle">on the build site</text>
+    <circle cx="270" cy="190" r="10" fill="#2563eb"/>
+    <text x="270" y="150" text-anchor="middle" font-weight="700">Recon</text>
+    <text x="270" y="222" text-anchor="middle">Pinhole camera in</text><text x="270" y="238" text-anchor="middle">thermostat, $50 baby</text><text x="270" y="254" text-anchor="middle">monitor, ATM locks</text><text x="270" y="270" text-anchor="middle">tampered in advance</text>
+    <circle cx="430" cy="190" r="10" fill="#2563eb"/>
+    <text x="430" y="150" text-anchor="middle" font-weight="700">Friday</text>
+    <text x="430" y="222" text-anchor="middle">ATMs loaded for</text><text x="430" y="238" text-anchor="middle">Monday opening</text>
+    <circle cx="590" cy="190" r="10" fill="#dc2626"/>
+    <text x="590" y="150" text-anchor="middle" font-weight="700">Sat. after midnight</text>
+    <text x="590" y="222" text-anchor="middle">Jimmies door, relocks</text><text x="590" y="238" text-anchor="middle">it behind him; opens</text><text x="590" y="254" text-anchor="middle">7 ATMs x 4 drawers</text>
+    <circle cx="760" cy="190" r="10" fill="#dc2626"/>
+    <text x="760" y="150" text-anchor="middle" font-weight="700">+8 minutes</text>
+    <text x="760" y="222" text-anchor="middle">Police arrive, find</text><text x="760" y="238" text-anchor="middle">doors locked, call it</text><text x="760" y="254" text-anchor="middle">a false alarm</text>
+  </g>
+  <rect x="40" y="310" width="400" height="130" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="60" y="338" font-size="14" font-weight="700" fill="#1e3a8a">What the attacker exploited</text>
+  <g font-size="12.5" fill="#1e293b">
+    <text x="60" y="362">• Pre-occupancy: weak security before the cash arrives</text>
+    <text x="60" y="382">• Off-the-shelf locks he could buy and practise on</text>
+    <text x="60" y="402">• Responders verified the perimeter, not the vault</text>
+    <text x="60" y="422">• His own bugs let him listen to the investigators</text>
+  </g>
+  <rect x="460" y="310" width="400" height="130" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="480" y="338" font-size="14" font-weight="700" fill="#7f1d1d">What finally caught him</text>
+  <g font-size="12.5" fill="#1e293b">
+    <text x="480" y="362">• A rental van in his own name, parked nearby</text>
+    <text x="480" y="382">• An employee next door who noticed it</text>
+    <text x="480" y="402">• Wiretaps on a crew that talked on the phone</text>
+    <text x="480" y="422">• Hundreds of hours of his own heist videotapes</text>
+  </g>
+  <text x="40" y="462" font-size="11" fill="#64748b">Sources: Bearman, Wired (2010); Globe and Mail (2007, 2017); Salon (2023). Diagram: Savvy Security LLC.</text>
+</svg>
