@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#161b26" stroke-width="1"/></pattern></defs>
+  <rect width="800" height="450" fill="#0b0e15"/><rect width="800" height="450" fill="url(#g)"/>
+
+  <rect x="80" y="160" width="190" height="120" rx="10" fill="#1e2635" stroke="#334155" stroke-width="3"/>
+  <rect x="96" y="176" width="158" height="84" rx="4" fill="#0b0e15"/>
+  <text x="175" y="222" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="normal" fill="#4ade80">$ _</text>
+  <rect x="60" y="280" width="230" height="14" rx="5" fill="#334155"/>
+  <path d="M290 230 H 340" stroke="#e5e7eb" stroke-width="5"/>
+  <rect x="340" y="200" width="130" height="60" rx="10" fill="#1e2635" stroke="#22d3ee" stroke-width="3"/>
+  <text x="405" y="236" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="normal" fill="#22d3ee">implant</text>
+  <path d="M470 230 H 560" stroke="#e5e7eb" stroke-width="5"/>
+  <rect x="560" y="190" width="90" height="80" rx="6" fill="#1e2635" stroke="#334155" stroke-width="3"/>
+  <rect x="585" y="215" width="40" height="32" rx="3" fill="#0b0e15" stroke="#94a3b8"/>
+  <text x="605" y="300" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#94a3b8">wall jack</text>
+  <path d="M405 200 C 405 120, 560 100, 690 110" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="7 6"/>
+  <circle cx="700" cy="110" r="18" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <text x="700" y="150" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#fbbf24">remote</text>
+  <text x="400" y="370" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="normal" fill="#e5e7eb">Inline between a machine and the network: a covert remote-access test.</text>
+
+  <text x="776" y="428" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#94a3b8" letter-spacing="2">NETWORK IMPLANT</text>
+</svg>

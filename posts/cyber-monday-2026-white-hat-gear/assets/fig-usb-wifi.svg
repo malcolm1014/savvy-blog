@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#161b26" stroke-width="1"/></pattern></defs>
+  <rect width="800" height="450" fill="#0b0e15"/><rect width="800" height="450" fill="url(#g)"/>
+
+  <rect x="300" y="200" width="200" height="100" rx="12" fill="#1e2635" stroke="#334155" stroke-width="3"/>
+  <line x1="320" y1="200" x2="300" y2="70" stroke="#e5e7eb" stroke-width="9" stroke-linecap="round"/>
+  <line x1="480" y1="200" x2="500" y2="70" stroke="#e5e7eb" stroke-width="9" stroke-linecap="round"/>
+  <rect x="380" y="300" width="40" height="28" rx="4" fill="#cbd5e1"/>
+  <path d="M400 328 C 400 360, 300 360, 260 365" fill="none" stroke="#94a3b8" stroke-width="5"/>
+  <text x="400" y="258" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="bold" fill="#22d3ee">2.4 + 5 GHz</text>
+  <path d="M275.6 103.9 A26 26 0 0 1 295.5 69.4" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" opacity="1.00"/>
+<path d="M254.9 111.4 A48 48 0 0 1 291.7 47.7" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <path d="M504.5 69.4 A26 26 0 0 1 524.4 103.9" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" opacity="1.00"/>
+<path d="M508.3 47.7 A48 48 0 0 1 545.1 111.4" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <text x="400" y="392" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="normal" fill="#e5e7eb">The classic first add-on for a Wi-Fi testing laptop.</text>
+
+  <text x="776" y="428" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#94a3b8" letter-spacing="2">USB WI-FI ADAPTER</text>
+</svg>

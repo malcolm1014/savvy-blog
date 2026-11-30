@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#161b26" stroke-width="1"/></pattern></defs>
+  <rect width="800" height="450" fill="#0b0e15"/><rect width="800" height="450" fill="url(#g)"/>
+
+  <path d="M300 120 H500 V320 Q500 340 480 340 H320 Q300 340 300 320 Z" fill="#111827" stroke="#334155" stroke-width="3"/>
+  <path d="M300 120 H500 V150 H300 Z" fill="#1f2937"/>
+  <path d="M320 165 H480 M320 195 H480 M320 225 H480 M320 255 H480 M320 285 H480" stroke="#1e293b" stroke-width="2"/>
+  <rect x="360" y="180" width="80" height="130" rx="10" fill="#1e2635" stroke="#94a3b8" stroke-width="2" opacity=".7"/>
+  <path d="M559.9 213.3 A26 26 0 0 1 559.9 246.7" fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round" opacity="1.00"/>
+<path d="M578.3 197.9 A50 50 0 0 1 578.3 262.1" fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+<path d="M596.7 182.4 A74 74 0 0 1 596.7 277.6" fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round" opacity="0.50"/>
+  <line x1="520" y1="195" x2="590" y2="265" stroke="#f87171" stroke-width="5"/>
+  <path d="M240.1 246.7 A26 26 0 0 1 240.1 213.3" fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round" opacity="1.00"/>
+<path d="M221.7 262.1 A50 50 0 0 1 221.7 197.9" fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+<path d="M203.3 277.6 A74 74 0 0 1 203.3 182.4" fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round" opacity="0.50"/>
+  <line x1="280" y1="195" x2="210" y2="265" stroke="#f87171" stroke-width="5"/>
+  <text x="400" y="395" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="normal" fill="#e5e7eb">Signals in, signals out: blocked. Evidence and keys stay quiet.</text>
+
+  <text x="776" y="428" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#94a3b8" letter-spacing="2">FARADAY SHIELDING</text>
+</svg>

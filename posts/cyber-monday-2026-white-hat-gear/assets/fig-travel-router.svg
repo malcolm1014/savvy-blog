@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#161b26" stroke-width="1"/></pattern></defs>
+  <rect width="800" height="450" fill="#0b0e15"/><rect width="800" height="450" fill="url(#g)"/>
+
+  <rect x="110" y="190" width="150" height="80" rx="16" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+  <circle cx="140" cy="230" r="6" fill="#4ade80"/>
+  <text x="195" y="236" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#334155">router</text>
+  <path d="M165.9 179.0 A22 22 0 0 1 204.1 179.0" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" opacity="1.00"/>
+<path d="M148.6 169.0 A42 42 0 0 1 221.4 169.0" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <path d="M260 230 C 380 150, 460 150, 560 220" fill="none" stroke="#4ade80" stroke-width="16" opacity=".25"/>
+  <path d="M260 230 C 380 150, 460 150, 560 220" fill="none" stroke="#4ade80" stroke-width="4"/>
+  <text x="410" y="150" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#4ade80">encrypted tunnel (WireGuard / OpenVPN)</text>
+  <path d="M560 250 a40 40 0 0 1 20 -70 a52 52 0 0 1 96 6 a34 34 0 0 1 4 64 z" fill="#1e2635" stroke="#334155" stroke-width="3"/>
+  <text x="625" y="228" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#94a3b8">home / lab</text>
+  <text x="185" y="310" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="normal" fill="#f87171">hotel Wi-Fi</text>
+  <text x="400" y="380" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="normal" fill="#e5e7eb">Untrusted network in, your own encrypted path out.</text>
+
+  <text x="776" y="428" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#94a3b8" letter-spacing="2">TRAVEL ROUTER</text>
+</svg>
