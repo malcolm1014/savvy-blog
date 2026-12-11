@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="The Whistle That Broke the Phone System — a toy whistle emitting a 2600 Hz waveform across a dark field">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f0b"/>
+      <stop offset="1" stop-color="#14100a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="24" y="24" width="1152" height="582" fill="none" stroke="#2c2e24" stroke-width="2"/>
+  <!-- waveform -->
+  <g stroke="#e0a256" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M120 400 Q 160 300 200 400 T 280 400 T 360 400 T 440 400 T 520 400 T 600 400 T 680 400 T 760 400 T 840 400 T 920 400 T 1000 400 T 1080 400"/>
+  </g>
+  <g stroke="#7fa6c2" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round">
+    <path d="M120 470 Q 150 430 180 470 T 240 470 T 300 470 T 360 470 T 420 470 T 480 470 T 540 470 T 600 470 T 660 470 T 720 470 T 780 470 T 840 470 T 900 470 T 960 470 T 1020 470 T 1080 470"/>
+  </g>
+  <!-- whistle glyph -->
+  <g transform="translate(95,150)">
+    <rect x="0" y="0" width="120" height="46" rx="10" fill="#166534"/>
+    <path d="M120 10 h34 a10 10 0 0 1 10 10 v16 a10 10 0 0 1 -10 10 h-34 z" fill="#166534"/>
+    <circle cx="36" cy="23" r="9" fill="#0a0f0b"/>
+  </g>
+  <text x="95" y="300" font-family="'IBM Plex Mono',monospace" font-size="26" fill="#a86a22" letter-spacing="6">2600 Hz</text>
+  <text x="95" y="235" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="74" fill="#e8e5d8">The Whistle</text>
+  <text x="95" y="130" font-family="'IBM Plex Mono',monospace" font-size="22" fill="#7fa6c2" letter-spacing="4">SAVVY SECURITY LLC &#183; HISTORY</text>
+  <text x="95" y="560" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="30" fill="#a49c87">that broke the phone system</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="What the Law Lets You Touch — a section symbol and a drawn line over a dark field">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f12"/>
+      <stop offset="1" stop-color="#11130f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg2)"/>
+  <rect x="24" y="24" width="1152" height="582" fill="none" stroke="#2c2e24" stroke-width="2"/>
+  <!-- the line -->
+  <line x1="95" y1="430" x2="1105" y2="430" stroke="#a86a22" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <text x="95" y="470" font-family="'IBM Plex Mono',monospace" font-size="20" fill="#7fa6c2" letter-spacing="4">AUTHORIZED &#9664; THE LINE &#9654; UNAUTHORIZED</text>
+  <!-- section symbol -->
+  <text x="930" y="300" font-family="Georgia,'Times New Roman',serif" font-size="320" fill="#2f5568" opacity="0.45" text-anchor="middle">&#167;</text>
+  <text x="95" y="135" font-family="'IBM Plex Mono',monospace" font-size="22" fill="#7fa6c2" letter-spacing="4">SAVVY SECURITY LLC &#183; THE LAW</text>
+  <text x="95" y="240" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="76" fill="#e8e5d8">What the Law</text>
+  <text x="95" y="320" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="76" fill="#e8e5d8">Lets You Touch</text>
+  <text x="95" y="372" font-family="'IBM Plex Mono',monospace" font-size="21" fill="#a86a22" letter-spacing="3">The CFAA, Van Buren, and the researcher's line</text>
+</svg>
