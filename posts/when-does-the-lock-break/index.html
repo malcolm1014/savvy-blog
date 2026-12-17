@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Does the Lock Break? Quantum Computers vs. Bitcoin and RSA</title>
+<meta name="description" content="When will quantum computers break Bitcoin's keys and RSA? The strongest case for soon, the strongest case for later, the fallout, and what to do now.">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="When Does the Lock Break? Quantum Computers vs. Bitcoin and RSA">
+<meta property="og:description" content="Bitcoin's keys fall before RSA. The first break could come in the early 2030s or the 2040s. Here's the debate, the fallout, and what to do now.">
+<meta property="og:image" content="https://malcolm1014.github.io/savvy-blog/posts/when-does-the-lock-break/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://malcolm1014.github.io/savvy-blog/posts/when-does-the-lock-break/">
+<meta property="og:site_name" content="Savvy Security LLC">
+<meta property="article:author" content="Malcolm R. Smith">
+
+<!-- Twitter Card (harmless to include, some FB paths fall back to it) -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When Does the Lock Break? Quantum Computers vs. Bitcoin and RSA">
+<meta name="twitter:description" content="When will quantum computers break Bitcoin's keys and RSA? The strongest case for soon, the strongest case for later, the fallout, and what to do now.">
+<meta name="twitter:image" content="https://malcolm1014.github.io/savvy-blog/posts/when-does-the-lock-break/assets/cover.png">
+
+<style>
+  :root{
+    --bg:#f8fafc; --fg:#0f172a; --muted:#475569; --rule:#e2e8f0;
+    --accent:#2563eb; --card:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8; --rule:#1e293b; --accent:#60a5fa; --card:#0f172a; }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.65;
+  }
+  .hero{
+    background:#0b1220 url('assets/cover.png') center/cover no-repeat;
+    aspect-ratio:1200/630; width:100%;
+  }
+  main{max-width:720px; margin:0 auto; padding:40px 20px 80px;}
+  .kicker{color:var(--accent); font-weight:700; letter-spacing:.08em; font-size:.8rem; text-transform:uppercase; margin:0 0 8px;}
+  h1{font-size:1.9rem; line-height:1.25; margin:0 0 6px;}
+  .dek{font-size:1.05rem; color:var(--muted); font-style:italic; margin:0 0 10px;}
+  .byline{color:var(--muted); font-size:.95rem; margin:0 0 32px;}
+  h2{font-size:1.35rem; margin:44px 0 12px; border-bottom:1px solid var(--rule); padding-bottom:8px;}
+  h3{font-size:1.08rem; margin:28px 0 10px; color:var(--fg);}
+  p{margin:0 0 18px;}
+  ul,ol{margin:0 0 18px; padding-left:22px;}
+  li{margin-bottom:8px;}
+  hr{border:none; border-top:1px solid var(--rule); margin:32px 0;}
+  strong{color:var(--fg);}
+  em{color:var(--fg);}
+  a{color:var(--accent); word-break:break-word;}
+  .abstract{
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent);
+    border-radius:8px; padding:20px 22px; margin:0 0 32px; font-size:.98rem;
+  }
+  .abstract p{margin:0 0 12px;}
+  .abstract p:last-child{margin-bottom:0;}
+  blockquote{
+    margin:0 0 18px; padding:14px 20px; border-left:3px solid var(--accent);
+    background:var(--card); border-radius:0 8px 8px 0; font-style:italic;
+  }
+  blockquote p{margin:0;}
+  table{width:100%; border-collapse:collapse; margin:0 0 18px; font-size:.88rem; display:block; overflow-x:auto;}
+  th,td{border:1px solid var(--rule); padding:9px 11px; text-align:left; vertical-align:top;}
+  th{background:var(--card); font-weight:600;}
+  .refs{font-size:.85rem; color:var(--muted); padding-left:26px;}
+  .refs li{margin-bottom:10px; word-break:break-word;}
+  .tiers h3{margin-top:22px;}
+  .note{
+    background:var(--card); border:1px solid var(--rule); border-radius:8px;
+    padding:18px 20px; margin:0 0 18px; font-size:.92rem; color:var(--muted);
+  }
+  .cta{
+    margin-top:48px; padding:24px; border:1px solid var(--rule); border-radius:10px;
+    background:var(--card);
+  }
+  .cta p{margin:0 0 14px;}
+  footer{color:var(--muted); font-size:.85rem; text-align:center; padding:24px 20px 40px;}
+</style>
+</head>
+<body>
+
+<div class="hero" role="img" aria-label="When Does the Lock Break? Quantum computers versus Bitcoin and RSA"></div>
+
+<main>
+  <p><a href="../../">&larr; All articles</a></p>
+  <p class="kicker">Savvy Security LLC &middot; Cryptography</p>
+  <h1>When Does the Lock Break?</h1>
+  <p class="dek">Quantum computers versus Bitcoin and RSA: the strongest case for "soon," the strongest case for "not for decades," and what the fallout looks like either way.</p>
+  <p class="byline">By Malcolm R. Smith &mdash; Savvy Security LLC &middot; December 17, 2026</p>
+
+  <div class="abstract">
+    <p>Two weeks ago a government statement that named no algorithm and described no attack knocked Bitcoin to its lowest price since August 2024. A week after that, Google researchers published a paper modeling how a fleet of future quantum computers could pull a Bitcoin private key out of a public key in about 21 seconds. Nobody has built that fleet. Nobody has factored even a small RSA number with Shor's algorithm in a way that impresses cryptographers. Both of those facts are true at once, and that tension is the whole debate.</p>
+    <p>This article lays out the debate as fairly as I can. Part 1 says what is actually at risk. Parts 2 and 3 give the numbers: what it would take to break today's keys, and what exists today. Part 4 makes the strongest case that the break comes around 2030. Part 5 makes the strongest case that it comes in the 2040s or later. Part 6 is my verdict. Part 7 walks through the fallout, for Bitcoin and for the RSA and elliptic-curve keys that run the rest of the internet. Part 8 is what to do now.</p>
+    <p><strong>The short version:</strong> elliptic-curve keys, the kind Bitcoin uses, will fall before RSA-2048, because they are roughly a hundred times cheaper to attack. The honest range for the first break is the early 2030s to the 2040s, and the experts' own odds are close to a coin flip for the next ten years. That range is too wide to plan around a date, and it doesn't need to be narrower. The decision that matters, whether to start moving off RSA and elliptic curves, already has the same answer under both the optimist's timeline and the skeptic's.</p>
+  </div>
+
+  <p>This is a companion to an earlier piece, <a href="../q-day-and-the-archive/">Q-Day and the Archive</a>, which tested the "harvest now, decrypt later" threat against the historical and legal record. That article asked <em>what</em> a quantum computer would expose. This one asks <em>when</em>, and what happens next.</p>
+
+  <h2>1. What a quantum computer actually breaks</h2>
+  <p>"Quantum breaks encryption" is too loose to argue about, so it's worth being exact first.</p>
+  <p>In 1994 Peter Shor showed that a large, error-corrected quantum computer could solve two math problems quickly: factoring big numbers, and finding discrete logarithms. Those two problems are the entire foundation of the public-key cryptography the world uses today. RSA rests on factoring. Elliptic-curve cryptography (ECC), which includes the ECDSA and Schnorr signatures that secure Bitcoin on the curve called secp256k1, and the ECDH key exchange inside most HTTPS connections, rests on discrete logarithms. Shor doesn't weaken these systems. Once the machine exists, it breaks them outright.</p>
+  <p>Other cryptography fares very differently:</p>
+
+  <table>
+    <thead>
+      <tr><th>What it protects</th><th>Algorithm</th><th>Quantum threat</th><th>Verdict</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Bitcoin ownership (signatures)</td><td>ECDSA / Schnorr on secp256k1</td><td>Shor</td><td><strong>Broken</strong> once a large enough machine exists</td></tr>
+      <tr><td>Web, VPN and SSH key exchange</td><td>RSA, ECDH, Diffie&ndash;Hellman</td><td>Shor</td><td><strong>Broken</strong>, and recorded traffic can be opened later</td></tr>
+      <tr><td>Certificates, code and firmware signing</td><td>RSA, ECDSA</td><td>Shor</td><td><strong>Broken</strong>: forged identities and forged updates</td></tr>
+      <tr><td>Bulk encryption of data</td><td>AES-256</td><td>Grover (square-root speedup)</td><td>Safe at 256-bit keys</td></tr>
+      <tr><td>Hashing, Bitcoin mining</td><td>SHA-256</td><td>Grover</td><td>Weakened on paper, not a practical threat</td></tr>
+      <tr><td>New post-quantum standards</td><td>ML-KEM, ML-DSA, SLH-DSA</td><td>No known practical attack</td><td>Designed to replace RSA and ECC</td></tr>
+    </tbody>
+  </table>
+
+  <p>So the question "when will quantum crack Bitcoin and RSA" is really one question: <strong>when will someone build a fault-tolerant quantum computer big enough to run Shor's algorithm against a 256-bit elliptic-curve key or a 2048-bit RSA key?</strong> The field calls that machine a CRQC, a cryptographically relevant quantum computer. Everything below is an argument about when the first one switches on.</p>
+
+  <h2>2. The price tag: what breaking a key would take</h2>
+  <p>Researchers can't build a CRQC yet, but they can cost one out. A resource estimate works like an architect's bill of materials: how many qubits, how many operations, and how long it runs, given stated assumptions about hardware quality. Those estimates have dropped steeply, and 2026 alone produced four major ones.</p>
+
+  <table>
+    <thead>
+      <tr><th>Published</th><th>Who</th><th>Target</th><th>Machine</th><th>Runtime</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2019</td><td>Gidney &amp; Eker&aring;</td><td>RSA-2048</td><td>~20 million noisy qubits</td><td>~8 hours</td></tr>
+      <tr><td>May 2025</td><td>Gidney, Google [1]</td><td>RSA-2048</td><td>Under 1 million noisy qubits</td><td>Under a week</td></tr>
+      <tr><td>Mar 2026</td><td>Google Quantum AI [2]</td><td>ECC-256 (secp256k1)</td><td>Under 500,000 physical qubits; 1,200&ndash;1,450 logical</td><td>A few minutes</td></tr>
+      <tr><td>Sep 2026</td><td>IonQ [3]</td><td>secp256k1</td><td>~20,000 trapped-ion qubits; 1,457 logical</td><td>~26 days</td></tr>
+      <tr><td>Oct 2026</td><td>Alice &amp; Bob [4]</td><td>secp256k1 / RSA-2048</td><td>~30,000 / ~22,600 "cat" qubits</td><td>~1 hour / ~3.1 days</td></tr>
+      <tr><td>Dec 2026</td><td>Google Quantum AI and KTH [5]</td><td>secp256k1</td><td>A fleet of 13 to 37 networked fast machines</td><td>~21 seconds</td></tr>
+    </tbody>
+  </table>
+
+  <p>Three things jump out of that table.</p>
+  <p><strong>Elliptic curves fall first.</strong> Google's elliptic-curve circuits need 70 to 90 million Toffoli gates (the expensive operation in these circuits) [2]. The best RSA-2048 construction needs billions [1]. That gap is why every recent estimate puts Bitcoin-style keys ahead of RSA in the line. Bitcoin is not a side story in this debate. It is the likely first target.</p>
+  <p><strong>The target has a size now.</strong> Across very different hardware, the estimates converge on roughly 1,200 to 1,500 <em>logical</em> qubits running tens of millions of operations for an elliptic-curve key [2][3][4]. A logical qubit is a reliable qubit built out of many noisy physical ones by error correction. That convergence is new, and it gives both sides of the debate a concrete finish line to argue about.</p>
+  <p><strong>The numbers trade one hard problem for another.</strong> Fewer qubits usually means a longer runtime (IonQ's 26 days), exotic hardware (Alice &amp; Bob's estimate assumes its cat qubits essentially never suffer one kind of error, which it models as about a hundred years between bit-flips [4]), or networking nobody has built (the 21-second fleet needs quantum links that the paper itself calls "an unresolved engineering challenge" [5]). Every one of these is a paper machine under stated assumptions. None is a demonstration.</p>
+
+  <h2>3. Where the hardware actually is</h2>
+  <p>Now hold that finish line against reality.</p>
+  <ul>
+    <li><strong>Physical qubits:</strong> the largest arrays are in the thousands. Caltech trapped about 6,100 atoms in 2025, and IBM's Condor chip had 1,121 superconducting qubits in 2023 [8].</li>
+    <li><strong>Logical qubits:</strong> progress trackers put the 2026 record near 96 logical qubits, in neutral-atom experiments from QuEra and Harvard [8]. That's a real milestone. It's also roughly a fifteenth of the 1,200 to 1,500 needed, and those demonstrations don't run anything like tens of millions of operations back to back.</li>
+    <li><strong>Error correction works:</strong> Google's Willow chip showed in late 2024 that adding qubits can push errors down rather than up, the threshold the whole field had been waiting for [8].</li>
+    <li><strong>Roadmaps:</strong> IBM says its Starling machine will run 200 logical qubits and 100 million gates by 2029 [7]. IonQ ties its elliptic-curve estimate to its own roadmap around 2028 [3]. QuEra's roadmap points to fault tolerance in 2028 [24].</li>
+  </ul>
+  <p>Read the IBM line closely, because it is the strongest single fact for the optimist. Starling's promised <em>operation count</em>, 100 million gates, is already the same order of magnitude as Google's elliptic-curve attack. Its promised <em>qubit count</em>, 200 logical, is six or seven times too small. If a company can hit one of those numbers by 2029, the question becomes how many more years it takes to multiply the other by seven.</p>
+
+  <h2>4. The case for soon: Q-Day around 2030</h2>
+  <p>Here is the optimist's argument, which is really the alarmist's argument, made as strongly as I can make it.</p>
+
+  <h3>4.1 The cost curve only goes one way</h3>
+  <p>In seven years the estimated machine for RSA-2048 went from 20 million noisy qubits [1] to around 23,000 cat qubits on a different architecture [4], and the elliptic-curve attack went from "a few minutes on half a million qubits" in March [2] to "21 seconds on a networked fleet" in December [5]. Hardware progress and algorithm progress multiply each other. A skeptic who says "we are a thousand times short" has to explain why the next thousand-fold improvement won't arrive the way the last one did.</p>
+
+  <h3>4.2 The finish line is now in the roadmaps</h3>
+  <p>Ten years ago, nobody's product roadmap contained a machine within an order of magnitude of a CRQC. Today IBM's 2029 machine matches the attack's gate budget [7], and IonQ publicly maps a Bitcoin-key attack onto hardware it says it will ship around 2028 [3]. Roadmaps slip, but they are no longer pointing at a different universe.</p>
+
+  <h3>4.3 The people with the best view are acting like it's close</h3>
+  <p>Watch what organizations do, not what they say. Google moved its own post-quantum migration deadline to 2029, citing progress in hardware, error correction and factoring estimates [9]. Cloudflare set the same 2029 target [10]. The U.S. government, in Executive Order 14412, ordered its highest-value systems onto post-quantum key exchange by December 31, 2030 and post-quantum signatures by December 31, 2031 [11]. NIST's final transition plan disallows RSA, ECDSA and ECDH for federal use after 2035 [12]. The world's securities regulators, in a November 2026 IOSCO report, called a CRQC plausible between 2030 and 2035 [20]. Google runs one of the most advanced quantum programs on earth. When it tells its own engineers to finish by 2029, that is information.</p>
+
+  <h3>4.4 The researchers are treating results like weapons</h3>
+  <p>In March, Google did not publish its elliptic-curve attack circuits. It published a zero-knowledge proof that the circuits exist and meet the stated cost, so others could check the claim without learning the attack, and it briefed the U.S. government first [2]. IonQ also withheld its circuits and says it shared advance copies with government and industry partners [3]. That is how people handle vulnerability disclosures, not academic curiosities.</p>
+
+  <h3>4.5 The first CRQC may not announce itself</h3>
+  <p>A government that builds a code-breaking machine has every reason to keep it secret, as I argued in <a href="../q-day-and-the-archive/">Q-Day and the Archive</a>. If the public estimate is "around 2032," the classified reality could be earlier. In security, you plan for the adversary you can't see.</p>
+
+  <h3>4.6 A new accelerant: AI doing the math</h3>
+  <p>The biggest change of the last month has nothing to do with qubits. On December 2, the National Cyber Director, the NSA and CISA issued a joint statement saying American AI companies had "disclosed discoveries that impact the security of some cryptography currently in use," while adding that these "do not present an immediate and widespread threat" [13]. The NSA told national security system owners to "immediately accelerate" their move to post-quantum cryptography, and suggested 3,072-bit RSA as a stopgap where systems can't move yet [14]. On December 5, OpenAI and Anthropic said their researchers had separately found weaknesses "in the underlying mathematics" of some cryptography, that these weren't an immediate public threat, and that the new post-quantum standards rest on different math [15]. Neither company published its methods.</p>
+  <p>The optimist's point is simple. If AI systems can find new shortcuts in old math, the cost curve in Part 2 can fall faster than hardware improves, and no one outside a handful of labs gets to see the new numbers first.</p>
+
+  <h3>4.7 The experts give it real odds</h3>
+  <p>The Global Risk Institute's long-running survey of 26 experts put the chance of a CRQC within ten years at 28 to 49 percent, and within fifteen years at 51 to 70 percent [6]. That survey was taken before most of the 2026 estimates above. If the experts' numbers move at all, they are likely to move earlier.</p>
+
+  <blockquote><p><strong>The optimist's bottom line:</strong> a well-funded lab breaks its first 256-bit elliptic-curve key around 2030 to 2032, possibly in secret, and RSA-2048 follows within a few years.</p></blockquote>
+
+  <h2>5. The case for later: the 2040s, or not on this path</h2>
+  <p>Now the other side, made just as hard.</p>
+
+  <h3>5.1 Nobody has factored anything yet</h3>
+  <p>Thirty-two years after Shor, there is no convincing demonstration of his algorithm factoring a number that a schoolchild couldn't. The published "quantum factoring records" are so weak that in 2025 Peter Gutmann and Stephan Neuhaus matched them using a 1981 VIC-20 home computer, an abacus, and a dog [22]. It's a joke paper with a serious point: the headline records use tricks that bake the answer into the setup. On the cryptography mailing list this August, Jon Callas answered a question about breaking 4,096-bit RSA with a sharper one: when will a quantum computer break a 32-bit key? Callas's own guess for RSA-3072 or RSA-4096 was around 2050 [23].</p>
+
+  <h3>5.2 The estimates are paper machines</h3>
+  <p>Every number in Part 2 assumes hardware that doesn't exist. Gidney's sub-million-qubit RSA attack assumes a 0.1 percent error rate on every gate across a million qubits, error-correction cycles every microsecond, and control electronics that react in ten microseconds, all held for a week straight [1]. The cat-qubit estimate assumes about a century between bit-flips [4]. The 21-second fleet assumes quantum networking between superconducting machines, which no one has made work at scale [5]. A skeptic doesn't need to doubt the math. They only need to point out that each assumption is a separate engineering miracle, and that the estimates get smaller mostly by asking for harder miracles.</p>
+
+  <h3>5.3 Scale is the hard part, and it doesn't grow on a curve</h3>
+  <p>Going from 96 logical qubits in a lab demonstration to 1,500 logical qubits running continuously for hours or days is not a fifteen-fold scale-up. It means cooling, wiring, control electronics, error decoding in real time, and manufacturing yield, all at once, with every part working simultaneously for the whole run. Classical chips followed Moore's law because shrinking transistors made everything easier at once. Nothing about quantum hardware is known to work that way.</p>
+
+  <h3>5.4 Follow the incentives</h3>
+  <p>Many of the most dramatic estimates come from companies selling quantum hardware, sometimes mapped onto their own product roadmaps [3]. That doesn't make them wrong. It does mean a "we could break Bitcoin" headline helps raise money, and that roadmap dates in this industry have slipped before.</p>
+
+  <h3>5.5 The December scare proved the skeptic's point</h3>
+  <p>The December 2 statement named no algorithm, described no attack, and said outright that there was no "immediate and widespread threat" [13]. Bitcoin still fell to roughly $50,800 on December 3, and more than $1 billion of leveraged bets were liquidated on the way down [17]. Jonas Nick, a co-author of Bitcoin's Schnorr signature standard, called the evidence "very thin." The UK's National Cyber Security Centre said its advice to organizations was unchanged [17]. Even Anthropic's own lattice papers, published November 30, turned out to be what cryptographers call "galactic": an independent review group of cryptographers said the attack "falls far short of compromising the current NIST standards" [16]. Fear is moving faster than physics.</p>
+
+  <h3>5.6 Even the experts' odds are a coin flip</h3>
+  <p>The same survey the optimist quotes puts the ten-year odds at 28 to 49 percent [6]. Read the other way, that's a 51 to 72 percent chance that no CRQC exists in 2036. That isn't a countdown. It's uncertainty.</p>
+
+  <blockquote><p><strong>The skeptic's bottom line:</strong> the first elliptic-curve key falls in the late 2030s or the 2040s, RSA-2048 later, and there's a real chance that today's hardware approaches stall before reaching either.</p></blockquote>
+
+  <h2>6. My verdict</h2>
+  <p>Both cases are stronger than their opponents usually admit. Here is where I come down, and why.</p>
+  <p><strong>The order is settled even if the date isn't.</strong> Elliptic-curve keys go first. Bitcoin, Ethereum and every other ECC-based system face the threat before RSA-2048 does, by roughly a factor of a hundred in cost [1][2]. Anyone planning for "RSA falls first" has it backwards.</p>
+  <p><strong>The skeptic wins on the evidence, and the optimist wins on the trend.</strong> Today there is no demonstration, and there is a fifteen-fold gap in logical qubits plus a huge gap in sustained operation. But the cost curve, the roadmaps, and the behavior of the best-informed organizations all point the same direction, and the skeptic has no comparable trend on their side, only the absence of a result so far.</p>
+  <p><strong>My central estimate</strong> is in line with the expert survey: roughly even odds that someone, most likely a state or a state-backed lab, can break a single 256-bit elliptic-curve key by the mid-2030s, with RSA-2048 a few years behind. I would not bet heavily on before 2030. I would not bet heavily on after 2045. And I'd keep real weight on the AI wildcard, because it is the one input that could move the date without anyone building a bigger machine first.</p>
+  <p><strong>The date matters less than people think.</strong> Michele Mosca's rule, which I covered in the earlier piece, settles the decision without settling the date: if the years your data must stay secret, plus the years your migration will take, add up to more than the years until a CRQC, you are already exposed. A business that needs five years to migrate and holds data that must stay private for ten is exposed under the skeptic's timeline too. The optimist and the skeptic disagree about the calendar. They agree about the to-do list.</p>
+  <p><strong>The signal to watch</strong> is not a press release. It is a credible public run of Shor's algorithm against a small but real elliptic-curve or RSA key, even 32 bits, done without tricks. Google's March paper made the uncomfortable point that once that happens, the climb to 256 bits may be faster than any migration can respond [2]. By the time the demo exists, it is late to start.</p>
+
+  <h2>7. The fallout</h2>
+  <p>Q-Day won't be one day. It will be a sequence, and it will hit different systems in a different order.</p>
+
+  <h3>7.1 Bitcoin: the coins that are already exposed</h3>
+  <p>A Bitcoin address normally hides its public key behind a hash until the owner spends from it. That hiding is a quantum defense. But many coins have already given up their public key:</p>
+  <ul>
+    <li><strong>By design:</strong> the earliest "pay-to-public-key" outputs from Bitcoin's first years, bare multisig, and Taproot addresses all put the public key on the blockchain. Glassnode counts about 1.92 million BTC in this group [19].</li>
+    <li><strong>By habit:</strong> reusing an address exposes its key after the first spend. Glassnode counts another 4.12 million BTC exposed this way, about 1.6 million of it on exchanges [19].</li>
+  </ul>
+  <p>That's about 6.04 million BTC, roughly 30 percent of all bitcoin issued, sitting with its public key visible as of May 2026 [19]. For these coins an attacker doesn't need to be fast. A slow machine that takes 26 days per key still works, because the coins aren't going anywhere. The juiciest targets are dormant: Chainalysis counts about 2 million long-unmoved "lost" BTC in vulnerable addresses and attributes more than half of that to Satoshi-era mining [18].</p>
+  <p>Here's the part that worries me most. When a 2009-era coin moves, nobody can tell from the blockchain whether the owner woke up or a quantum computer did. During the December scare, Chainalysis saw a coin from a May 2009 mining reward move for the first time in 17 years [18]. It was very likely the owner. But on the day it isn't, the first sign of Q-Day may be exactly that kind of transaction, and the market will have to decide whether it believes the owner.</p>
+
+  <h3>7.2 Bitcoin: the race to spend</h3>
+  <p>The faster attack is the "on-spend" attack. When you send bitcoin from a fresh address, your public key appears in the network's waiting room, the mempool, until a miner confirms the transaction. An attacker who can derive your private key before the block lands can broadcast a competing transaction that sends your coins to the attacker instead. The December Google and KTH paper estimates that a networked fleet of fast machines could win that race about 96 to 97 percent of the time on Bitcoin, and for the first time make the attack plausible on Ethereum [5]. That is the scenario where hiding your key behind a hash stops helping, and only new signature types will.</p>
+
+  <h3>7.3 Bitcoin: the governance fight nobody wants</h3>
+  <p>Bitcoin can't patch itself by decree. Changes need broad agreement from users, miners and developers, and the post-quantum proposals are still drafts.</p>
+  <ul>
+    <li><strong>BIP-360, Pay-to-Merkle-Root,</strong> was merged into the official proposals repository as a draft in February 2026. It adds a new address type that doesn't expose a public key at rest. It doesn't add post-quantum signatures, and it doesn't move anyone's coins for them [20][21].</li>
+    <li><strong>BIP-361,</strong> co-authored by Jameson Lopp, proposes phasing out the old signatures: first blocking new deposits to vulnerable addresses, then restricting spends from them, with a rescue path for owners. Its deployment section was pulled until the community settles on a post-quantum signature scheme [20][21].</li>
+  </ul>
+  <p>BIP-361 exposes the real dilemma. If Bitcoin freezes old, unmigrated coins, it breaks the promise that nobody can touch your coins but you. If it doesn't, it lets whoever builds the first CRQC take millions of them, possibly including Satoshi's, and dump them on the market. There is no option that keeps both property rights and price stability intact. That is a political fight, not a technical one, and the longer it waits the harder it gets.</p>
+  <p>The early signs of the market's answer are already visible. In the week after the December 2 statement, Chainalysis tracked more than $30 billion of bitcoin moving out of quantum-vulnerable addresses across more than 610,000 transactions, cutting the vulnerable share from 35.9 to 33 percent by its count [18]. People migrate when they're scared. Nobody migrates for coins whose owners are gone.</p>
+
+  <h3>7.4 RSA and the rest of the internet</h3>
+  <p>For everything outside crypto, the fallout comes in two waves.</p>
+  <p><strong>Wave one is already happening.</strong> Anyone recording encrypted traffic today can open it once a CRQC exists, because the key exchange that protects it is ECDH or RSA. That's the "harvest now, decrypt later" problem, and it's why the urgency is about secrets with a long shelf life: health records, legal files, trade secrets, government data. The good news is that the fix for this wave is well underway. Cloudflare reports that more than two-thirds of browser traffic to its network already uses post-quantum key agreement [10].</p>
+  <p><strong>Wave two arrives with the machine itself:</strong> forged signatures. A CRQC can forge an RSA or ECDSA signature, which means fake website certificates, fake software updates, fake firmware, fake signed documents, and fake device identities. Cloudflare's assessment is blunt: encryption migration is well along, but authentication "has only just begun" [10]. This is the wave that should worry a small business, because the systems that check signatures (routers, cameras, door controllers, payment terminals, old VPN boxes) are the ones nobody updates.</p>
+  <p><strong>Wave three is trust itself.</strong> December showed the market reacting to a statement, not an attack [17]. A credible public break would do far more, to crypto prices and to confidence in any system still on old keys. The organizations that have already migrated will be able to say so. Everyone else will be answering questions.</p>
+
+  <h3>7.5 What doesn't fall</h3>
+  <p>Balance matters here too. AES-256 survives, which is why the NSA's own post-quantum suite keeps it. SHA-256, and therefore Bitcoin mining, survives in any practical sense. And the new post-quantum standards survive: NIST's ML-KEM (FIPS 203) for key exchange, ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for signatures, with HQC and FN-DSA on the way [12]. Anthropic's November lattice papers did lower some confidence in structured lattices over the very long term, and the review group's advice afterward is worth repeating: keep migrating, use the highest security level you can afford, combine schemes with different math, and build systems that can swap algorithms quickly [16]. That's called crypto agility, and it's the real lesson of 2026.</p>
+
+  <h2>8. What to do now</h2>
+
+  <h3>If you hold bitcoin</h3>
+  <ul>
+    <li><strong>Stop reusing addresses.</strong> Use a wallet that generates a fresh address for every receive. A reused address shows its public key forever.</li>
+    <li><strong>Know which coins are exposed.</strong> Coins on an address you've spent from before, and coins in Taproot addresses, have a visible public key. Moving them to a fresh, unspent address of a type that hides the key reduces at-rest exposure. It doesn't protect against the on-spend race in Part 7.2.</li>
+    <li><strong>Ask your exchange or custodian</strong> what its quantum plan is. Glassnode found large differences in how exposed different exchanges' wallets are [19].</li>
+    <li><strong>Watch BIP-360.</strong> When a post-quantum address type activates, plan to move.</li>
+    <li><strong>Ignore "quantum-proof coin" pitches.</strong> IOSCO specifically warned about "quantum washing" [20]. A scare is the best season for scams.</li>
+  </ul>
+
+  <h3>If you run a small business</h3>
+  <ol>
+    <li><strong>Make a list.</strong> Where do you use RSA or elliptic-curve keys? Website certificates, VPN, SSH, email signing, code signing, the vendor portals you log into, and the devices on your network. You can't migrate what you haven't found.</li>
+    <li><strong>Sort your data by shelf life.</strong> Anything that must stay private for ten years or more is already in the "harvest now" window. Protect that first.</li>
+    <li><strong>Turn on what's already free.</strong> Current browsers and many web platforms already negotiate a hybrid post-quantum key exchange [10], and recent OpenSSH releases do the same by default. Keep software current so you get these upgrades without a project.</li>
+    <li><strong>Ask every vendor</strong> one written question: when will your product support ML-KEM and ML-DSA? Put the answer in your next renewal.</li>
+    <li><strong>Buy for agility.</strong> When you replace a firewall, VPN, camera system or payment terminal, prefer gear that can update its cryptography. Hardware that can't change will be the last thing still exposed.</li>
+    <li><strong>Use AES-256</strong> for anything stored or backed up.</li>
+    <li><strong>Plan for signatures, not just encryption.</strong> The federal deadlines put signatures only a year behind key exchange for a reason [11].</li>
+  </ol>
+  <p>At Savvy Security we work with post-quantum signing in our own research, and the most consistent lesson so far is that the algorithms are the easy part. The hard part is finding every place an old key hides and building systems that can change their cryptography without being rebuilt. Start that inventory now and you're ready under either timeline.</p>
+
+  <h2>9. What to watch in 2027</h2>
+  <ul>
+    <li>A clean public demonstration of Shor's algorithm on a real key of any size. This is the single most important signal.</li>
+    <li>Logical-qubit counts crossing a few hundred while running long, deep circuits, not just holding still.</li>
+    <li>IBM, IonQ and QuEra hitting, or missing, their 2028 and 2029 milestones.</li>
+    <li>Whether the AI labs publish anything more specific about the weaknesses they reported in December.</li>
+    <li>BIP-360 moving from draft toward activation, and whether Bitcoin's community agrees on a post-quantum signature scheme.</li>
+    <li>The next edition of the Global Risk Institute survey, the first taken after this year's estimates.</li>
+  </ul>
+
+  <h2>Conclusion</h2>
+  <p>"When will quantum break encryption?" has a real answer, and it's a range: probably not before 2030, plausibly in the early-to-mid 2030s, possibly not until the 2040s. Bitcoin's elliptic-curve keys are first in line, RSA-2048 is a few years behind, and the first break may happen quietly. The fallout for Bitcoin is a governance crisis over coins whose owners can't or won't move them. The fallout for everyone else is forged identities on systems nobody remembered to update.</p>
+  <p>The optimist and the skeptic will keep arguing about the date. Neither of them is arguing about what to do in the meantime.</p>
+
+  <hr>
+
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li>Gidney, C. (May 2025). <em>How to factor 2048 bit RSA integers with less than a million noisy qubits</em>. arXiv:2505.15917. <a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener">arxiv.org/abs/2505.15917</a></li>
+    <li>Babbush, R. &amp; Neven, H., Google Research (March 31, 2026). <em>Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly</em>, with whitepaper arXiv:2603.28846. <a href="https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/" target="_blank" rel="noopener">research.google</a> &middot; <a href="https://arxiv.org/abs/2603.28846" target="_blank" rel="noopener">arxiv.org/abs/2603.28846</a></li>
+    <li>The Quantum Insider (September 8, 2026). <em>IonQ Estimates 20,000-Qubit Machine Could Break Bitcoin's secp256k1 in 26 Days</em> (reporting IonQ's own claims). <a href="https://thequantuminsider.com/2026/09/08/ionq-estimates-20000-qubit-machine-could-break-bitcoin-secp256k1-26-days/" target="_blank" rel="noopener">thequantuminsider.com</a></li>
+    <li>Pappalardo, A. et al., Alice &amp; Bob (October 2026). <em>Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days</em>. IACR ePrint 2026/2665. <a href="https://eprint.iacr.org/2026/2665" target="_blank" rel="noopener">eprint.iacr.org/2026/2665</a></li>
+    <li>Khattar, T., Zalcman, A., Eker&aring;, M., Babbush, R. &amp; Gidney, C. (December 9, 2026). <em>Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies</em>. arXiv:2612.13694 (preprint, not peer reviewed). <a href="https://arxiv.org/abs/2612.13694" target="_blank" rel="noopener">arxiv.org/abs/2612.13694</a>. Coverage: <a href="https://thequantuminsider.com/2026/12/09/quantum-computing-study-cuts-bitcoin-key-recovery-estimate-to-21-seconds/" target="_blank" rel="noopener">The Quantum Insider</a></li>
+    <li>Mosca, M. &amp; Piani, M., Global Risk Institute. <em>Quantum Threat Timeline Report 2025</em> (26 experts). <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/" target="_blank" rel="noopener">globalriskinstitute.org</a></li>
+    <li>IBM Quantum (June 10, 2025). <em>Starling: large-scale fault-tolerant quantum computing</em>. <a href="https://www.ibm.com/quantum/blog/large-scale-ftqc" target="_blank" rel="noopener">ibm.com</a></li>
+    <li>Frontier Milestones (September 2026). <em>Quantum computing: where the field actually stands</em> (progress tracker; figures not independently verified here). <a href="https://news.frontiermilestones.org/articles/state-quantum-2026/" target="_blank" rel="noopener">frontiermilestones.org</a></li>
+    <li>Adkins, H. &amp; Schmieg, S., Google (March 25, 2026). <em>Quantum frontiers may be closer than they appear</em>. <a href="https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/" target="_blank" rel="noopener">blog.google</a></li>
+    <li>Cloudflare (2026). <em>The White House's post-quantum executive order is an important milestone. It's time to get to work</em>. <a href="https://blog.cloudflare.com/post-quantum-eo-2026" target="_blank" rel="noopener">blog.cloudflare.com</a></li>
+    <li>The White House (June 22, 2026). <em>Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks</em>. <a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/" target="_blank" rel="noopener">whitehouse.gov</a></li>
+    <li>NIST. <em>IR 8547, Transition to Post-Quantum Cryptography Standards</em> (final), as summarized by Quantum Computing Report (October 27, 2026); and NIST's Post-Quantum Cryptography project. <a href="https://quantumcomputingreport.com/nist-releases-final-ir-8547-establishing-definitive-post-quantum-cryptography-transition-timeline-and-deprecation-schedules/" target="_blank" rel="noopener">quantumcomputingreport.com</a> &middot; <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">csrc.nist.gov</a></li>
+    <li>Office of the National Cyber Director, NSA and CISA (December 2, 2026). Joint statement on encryption. <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf" target="_blank" rel="noopener">whitehouse.gov (PDF)</a></li>
+    <li>The Record (December 2026). <em>Feds: AI firms disclosed 'recent discoveries' on cryptography; NSA wants quicker move to quantum resistance</em>. <a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" target="_blank" rel="noopener">therecord.media</a></li>
+    <li>TechCrunch (December 5, 2026). <em>OpenAI and Anthropic say newfound cryptography vulnerabilities 'aren't an immediate threat'</em>. <a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/" target="_blank" rel="noopener">techcrunch.com</a></li>
+    <li>Cryptography Incident Review Group (November 30, 2026). Statement 1, initial assessment of Anthropic's lattice papers. <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">cirg.org</a>. Overview: <a href="https://www.qtransitionlabs.com/news/2026-11-30-anthropic-galactic-quantum-algorithms-lattices/" target="_blank" rel="noopener">Quantum Transition Labs</a></li>
+    <li>CoinDesk (December 3, 2026). <em>Bitcoin slid on a cryptography warning that never said which systems were at risk</em>. <a href="https://www.coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk" target="_blank" rel="noopener">coindesk.com</a></li>
+    <li>Chainalysis (December 11, 2026). <em>$30B in quantum-vulnerable bitcoin moved in a week</em>. <a href="https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/" target="_blank" rel="noopener">chainalysis.com</a></li>
+    <li>Glassnode Research (May 20, 2026). <em>Measuring Bitcoin's Quantum-Exposed Supply</em>. <a href="https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/" target="_blank" rel="noopener">research.glassnode.com</a></li>
+    <li>TFTC (November 21, 2026). <em>IOSCO Flags Quantum Threat to Blockchains as Bitcoin's BIP-360 Sits in Draft</em>. <a href="https://www.tftc.io/iosco-quantum-risk-report-bitcoin-bip-360-post-quantum" target="_blank" rel="noopener">tftc.io</a></li>
+    <li>Nacionale (November 30, 2026). <em>Is Bitcoin quantum-proof? Not yet: what BIP-360 would change</em>. <a href="https://www.nacionale.com/en/articles/is-bitcoin-quantum-proof-bip-360-bip-361-anthropic-lattice-ml-dsa-exposed-coins" target="_blank" rel="noopener">nacionale.com</a></li>
+    <li>Gutmann, P. &amp; Neuhaus, S. (2025). <em>Replication of Quantum Factorisation Records with an 8-bit Home Computer, an Abacus, and a Dog</em>. IACR ePrint 2025/1237. <a href="https://eprint.iacr.org/2025/1237" target="_blank" rel="noopener">eprint.iacr.org/2025/1237</a></li>
+    <li>Callas, J. (August 4, 2026). Post to the Cryptography mailing list, "Why full-fledged quantum computers might always be five years away." <a href="https://www.metzdowd.com/pipermail/cryptography/2026-August/039736.html" target="_blank" rel="noopener">metzdowd.com</a></li>
+    <li>QuEra Computing (January 11, 2026). <em>The core architecture is validated. Now we go.</em> <a href="https://www.quera.com/blog-posts/the-core-architecture-is-validated-now-we-go" target="_blank" rel="noopener">quera.com</a></li>
+  </ol>
+
+  <div class="note">
+    <p><strong>How to read the sources.</strong> Items 1, 2, 4, 5 and 22 are papers or preprints from named researchers; preprints are not yet peer reviewed. Items 11 and 13 are government documents. Items 3 and 8 report company claims and tracker figures that I could not check against primary sources, and the text treats them that way. Bitcoin exposure counts differ by method: Glassnode's 30.2 percent (May 2026) and Chainalysis's 35.9 and 33 percent (December 2026) measure slightly different things and shouldn't be compared directly.</p>
+    <p style="margin-bottom:0"><strong>Not financial or legal advice.</strong> Nothing here is a recommendation to buy, sell or hold any asset. The timeline in Part 6 is my judgment from the public record as of December 17, 2026, not a prediction anyone should trade on.</p>
+  </div>
+
+</main>
+
+<footer>Savvy Security LLC · Malcolm R. Smith</footer>
+
+</body>
+</html>
