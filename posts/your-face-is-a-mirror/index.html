@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Face Is a Mirror</title>
+<meta name="description" content="How AI reads your screen from reflections in your eyes, glasses and skin, and how a phone next to your laptop can pick up your keystrokes. The optics, the acoustics, the real numbers from the research, where each attack breaks, and how to shut them down.">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Your Face Is a Mirror: How AI Reads Your Screen From Your Eyes, and Your Keys From Your Phone">
+<meta property="og:description" content="An AI named the app on a person&rsquo;s screen 99% of the time from the light on their face. A phone beside a laptop let an AI identify keystrokes 95% of the time. The science, the limits, and the cheap fixes.">
+<meta property="og:image" content="https://malcolm1014.github.io/savvy-blog/posts/your-face-is-a-mirror/assets/cover.png">
+<meta property="og:image:secure_url" content="https://malcolm1014.github.io/savvy-blog/posts/your-face-is-a-mirror/assets/cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your Face Is a Mirror: an eye with a laptop screen reflected in the iris, inside a green scanning box labeled APP: OFFICE 99.3%.">
+<meta property="og:url" content="https://malcolm1014.github.io/savvy-blog/posts/your-face-is-a-mirror/">
+<meta property="og:site_name" content="Savvy Security LLC">
+<meta property="og:locale" content="en_US">
+<meta property="article:author" content="Malcolm R. Smith">
+<meta property="article:section" content="Analysis">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-17">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your Face Is a Mirror: How AI Reads Your Screen From Your Eyes, and Your Keys From Your Phone">
+<meta name="twitter:description" content="Your webcam films your screen&rsquo;s reflection. Your phone hears your keyboard. What the research can really recover, and how to stop it.">
+<meta name="twitter:image" content="https://malcolm1014.github.io/savvy-blog/posts/your-face-is-a-mirror/assets/cover.png">
+<meta name="twitter:image:alt" content="Your Face Is a Mirror: an eye with a laptop screen reflected in the iris, inside a green scanning box.">
+
+<link rel="canonical" href="https://malcolm1014.github.io/savvy-blog/posts/your-face-is-a-mirror/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#f6f3ea; --fg:#1a1712; --muted:#5d5545; --rule:#ddd6c4;
+    --accent:#a86a22; --accent2:#2f5568; --card:#fbf8f0; --term:#166534;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#11130f; --fg:#e8e5d8; --muted:#a49c87; --rule:#2c2e24; --accent:#e0a256; --accent2:#7fa6c2; --card:#191b15; --term:#4ade80; }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:'Source Serif 4','Noto Serif',Georgia,'Times New Roman',serif;
+    line-height:1.68; font-size:17px;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .hero{
+    background:#0d110d url('assets/cover.png') center/cover no-repeat;
+    aspect-ratio:1200/630; width:100%;
+  }
+  main{max-width:760px; margin:0 auto; padding:42px 20px 90px;}
+  .backlink{font-family:'IBM Plex Mono',monospace; font-size:.78rem;}
+  .kicker{color:var(--accent); font-weight:700; letter-spacing:.09em; font-size:.76rem; text-transform:uppercase; margin:26px 0 10px; font-family:'IBM Plex Mono',monospace;}
+  h1{font-size:2.15rem; line-height:1.18; margin:0 0 10px; font-weight:700;}
+  .dek{font-size:1.08rem; color:var(--muted); font-style:italic; margin:0 0 16px;}
+  .byline{color:var(--muted); font-size:.92rem; margin:0 0 28px; font-family:'IBM Plex Mono',monospace;}
+
+  .partnav{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 34px; padding:18px 0; border-top:2px solid var(--rule); border-bottom:2px solid var(--rule);}
+  .partnav a{
+    font-family:'IBM Plex Mono',monospace; font-size:.72rem; font-weight:700; text-decoration:none;
+    color:var(--accent2); border:1px solid var(--rule); border-radius:20px; padding:6px 13px; letter-spacing:.02em;
+  }
+  .partnav a:hover{border-color:var(--accent2); background:var(--card);}
+
+  h2{font-size:1.5rem; margin:54px 0 6px; padding-bottom:10px; border-bottom:2px solid var(--accent); font-weight:700; scroll-margin-top:16px;}
+  h3{font-size:1.14rem; margin:32px 0 10px; color:var(--fg); font-weight:700;}
+  p{margin:0 0 17px;}
+  ul,ol{margin:0 0 17px; padding-left:23px;}
+  li{margin-bottom:7px;}
+  hr{border:none; border-top:1px solid var(--rule); margin:38px 0;}
+  strong{color:var(--fg); font-weight:700;}
+  em{color:var(--fg);}
+  a{color:var(--accent2); word-break:break-word;}
+
+  .framing{
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent2);
+    border-radius:4px; padding:22px 24px; margin:20px 0 32px; font-size:.98rem;
+  }
+  .framing h3{margin-top:0; font-size:1rem; text-transform:uppercase; letter-spacing:.05em; font-family:'IBM Plex Mono',monospace; color:var(--accent2); font-weight:700;}
+  .framing p{margin:0 0 12px;} .framing p:last-child{margin-bottom:0;}
+
+  .secread{
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent);
+    border-radius:0 4px 4px 0; padding:18px 22px; margin:20px 0 26px;
+  }
+  .secread .tag{display:block; font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:9px;}
+  .secread p{font-size:.96rem; margin:0 0 12px;} .secread p:last-child{margin-bottom:0;}
+
+  figure{margin:28px 0 8px;}
+  figure img{width:100%; display:block; border-radius:4px; border:1px solid var(--rule);}
+  figcaption{font-size:.83rem; color:var(--muted); margin:9px 0 28px; line-height:1.55;}
+  figcaption .credit{display:block; font-family:'IBM Plex Mono',monospace; font-size:.7rem; margin-top:4px;}
+
+  .pullquote{
+    margin:10px 0 32px; padding:22px 8px; border-top:1px solid var(--accent2); border-bottom:1px solid var(--accent2);
+    font-size:1.28rem; line-height:1.45; color:var(--fg); text-align:center; font-weight:600;
+  }
+
+  blockquote{
+    margin:22px 0 26px; padding:4px 0 4px 22px; border-left:3px solid var(--accent);
+    font-size:1.02rem; color:var(--fg);
+  }
+  blockquote p{margin:0 0 10px;} blockquote p:last-child{margin-bottom:0;}
+  blockquote cite{display:block; margin-top:10px; font-style:normal; font-size:.84rem; color:var(--muted); font-family:'IBM Plex Mono',monospace;}
+
+  pre.term{
+    background:#0d1410; color:#d7cbb0; border:1px solid var(--rule); border-radius:5px;
+    padding:16px 18px; overflow-x:auto; font-family:'IBM Plex Mono',monospace;
+    font-size:.8rem; line-height:1.6; margin:22px 0 10px;
+  }
+  pre.term .g{color:#86efac;} pre.term .a{color:#f0b429;} pre.term .r{color:#f08c7a;}
+  pre.term .b{color:#7fa6c2;} pre.term .d{color:#7d7363;} pre.term b{color:#e8e5d8; font-weight:600;}
+  .caption-under{font-size:.83rem; color:var(--muted); margin:0 0 28px;}
+
+  .lessons{list-style:none; margin:0 0 22px; padding:0; counter-reset:lesson;}
+  .lessons li{
+    counter-increment:lesson; position:relative; margin:0 0 14px; padding:14px 18px 14px 54px;
+    background:var(--card); border:1px solid var(--rule); border-radius:6px; font-size:.96rem;
+  }
+  .lessons li::before{
+    content:counter(lesson); position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    width:26px; height:26px; border-radius:50%; background:var(--accent2); color:var(--bg);
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:.82rem; display:flex; align-items:center; justify-content:center;
+  }
+
+  .ledger{width:100%; border-collapse:collapse; margin:20px 0 8px; font-size:.9rem;}
+  .ledger th{text-align:left; font-family:'IBM Plex Mono',monospace; font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:8px 10px; border-bottom:2px solid var(--rule); vertical-align:bottom;}
+  .ledger td{padding:11px 10px; border-bottom:1px solid var(--rule); vertical-align:top; line-height:1.5;}
+  .ledger td:first-child{font-weight:700;}
+  .tagpill{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.62rem; letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:3px; white-space:nowrap;}
+  .tagpill.ok{background:rgba(22,101,52,.16); color:var(--term); border:1px solid rgba(22,101,52,.4);}
+  .tagpill.bet{background:rgba(168,106,34,.14); color:var(--accent); border:1px solid rgba(168,106,34,.4);}
+  .tablewrap{overflow-x:auto;}
+
+  .getcode{
+    background:var(--card); border:1px solid var(--accent); border-radius:6px;
+    padding:22px 24px; margin:26px 0 30px;
+  }
+  .getcode h3{margin:0 0 10px; font-family:'IBM Plex Mono',monospace; font-size:1rem; text-transform:uppercase; letter-spacing:.05em; color:var(--accent);}
+  .getcode p{margin:0 0 12px; font-size:.96rem;} .getcode p:last-child{margin-bottom:0;}
+  .getcode .files{font-family:'IBM Plex Mono',monospace; font-size:.8rem; color:var(--muted);}
+  .btnrow{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 4px;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace; font-size:.78rem; font-weight:600; text-decoration:none;
+    color:var(--bg); background:var(--accent2); border-radius:6px; padding:9px 16px; display:inline-block;
+  }
+  .btn.alt{background:transparent; color:var(--accent2); border:1px solid var(--accent2);}
+
+  .note{background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:18px 22px; margin:22px 0 24px; font-size:.92rem; color:var(--muted);}
+  .note p{margin:0 0 10px;} .note p:last-child{margin-bottom:0;}
+  .note strong{color:var(--fg);}
+
+  .refs{font-size:.85rem; color:var(--muted); padding-left:20px;}
+  .refs li{margin-bottom:7px;}
+  .refs-group{font-family:'IBM Plex Mono',monospace; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent2); font-weight:700; margin:22px 0 8px;}
+
+  .signoff{font-style:italic; color:var(--muted); margin-top:36px;}
+  footer{color:var(--muted); font-size:.85rem; text-align:center; padding:24px 20px 40px; font-family:'IBM Plex Mono',monospace; letter-spacing:.05em; text-transform:uppercase;}
+</style>
+</head>
+<body>
+
+<div class="hero" role="img" aria-label="Your Face Is a Mirror: an eye with a laptop screen reflected in the iris, inside a green scanning box labeled APP: OFFICE 99.3%."></div>
+
+<main>
+  <p class="backlink"><a href="../../">&larr; All articles</a></p>
+  <p class="kicker">Savvy Security LLC &middot; Analysis</p>
+  <h1>Your Face Is a Mirror</h1>
+  <p class="dek">Every TV detective has zoomed into somebody&rsquo;s eye to see what they saw. For years that was a joke. AI has made part of it real. And the phone lying next to your laptop has been listening to your keyboard the whole time.</p>
+  <p class="byline">By Malcolm R. Smith &mdash; Savvy Security LLC &middot; December 2026 &middot; Updated December 17, 2026</p>
+
+  <div class="partnav mono">
+    <a href="#physics">1 &middot; The physics</a>
+    <a href="#enhance">2 &middot; Zoom and enhance</a>
+    <a href="#room">3 &middot; AI builds the room</a>
+    <a href="#glasses">4 &middot; Your glasses</a>
+    <a href="#skin">5 &middot; Your skin</a>
+    <a href="#phone">6 &middot; The phone on your desk</a>
+    <a href="#good">7 &middot; The good side</a>
+    <a href="#limits">Where the hype breaks</a>
+    <a href="#defend">Shut it down</a>
+    <a href="#refs">Sources</a>
+  </div>
+
+  <div class="framing">
+    <h3>The short version</h3>
+    <p>Your computer leaks in two ways most people never think about: <strong>light</strong> and <strong>vibration</strong>.</p>
+    <p>The screen throws light onto your eyes, your glasses and your face, and your webcam films all three. Researchers have pulled faces out of eye reflections, read large text off eyeglasses through a 720p webcam, and in 2026 showed an AI can tell <strong>which app you have open about 99% of the time from the glow on your skin alone</strong>.</p>
+    <p>Your keyboard makes sound and shakes the desk. A phone set down beside a laptop recorded keystrokes that an AI identified <strong>95% of the time</strong>. Back in 2011, a phone&rsquo;s motion sensor, which apps could read without asking, recovered up to 80% of typed words from desk vibrations alone.</p>
+    <p>None of this is magic, and all of it has limits. Below is the real science, the real numbers from the real papers, where each attack falls apart, and the cheap habits that shut them down. There are two small scripts you can run yourself.</p>
+  </div>
+
+  <p>Cops on TV have a move. They pull up a grainy security frame, point at a reflection, and tell the tech to &ldquo;enhance.&rdquo; The picture sharpens until the killer&rsquo;s face appears in somebody&rsquo;s pupil. Real investigators have laughed at that scene for decades, because you cannot add detail the camera never captured.</p>
+  <p>That is still true. But three things changed. Cameras got far sharper. Microphones and motion sensors ended up in every pocket. And AI got very good at two jobs: combining many weak, blurry signals into one strong one, and spotting patterns in noise that no human could hear or see. The joke became a research field.</p>
+
+  <h2 id="physics">1 &middot; The physics: what a side channel is</h2>
+  <p>Security people call this family of attacks <em>side channels</em>. You don&rsquo;t break the lock. You watch what the lock gives off while it works: how long it takes, how much power it draws, the radio noise it makes, the sound, the light. Nobody has ever built a computer that gives off nothing, so the question is always how much leaks and who is close enough to catch it.</p>
+
+  <h3>Your eye is a tiny curved mirror</h3>
+  <p>The clear dome on the front of your eye is the <strong>cornea</strong>. It is wet and smooth, so it reflects like glass. The Maryland team behind the 3D work in Part 3 modeled it as part of an ellipsoid with a curve radius of about 7.8 mm at its tip and a base about 11 mm across, roughly the same in every healthy adult (Alzayer et al., 2023).</p>
+  <p>Two facts make it a decent mirror and a terrible camera at the same time:</p>
+  <ul>
+    <li><strong>It only reflects a little light.</strong> The cornea&rsquo;s refractive index is about 1.376. Plug that into the standard Fresnel formula for light hitting a surface straight on and you get roughly 2.5% reflected. That faint image only shows up because the dark iris and pupil sit right behind it. Jenkins, who ran the 2013 study below, called the pupil a <em>&ldquo;black mirror.&rdquo;</em></li>
+    <li><strong>It is curved outward, which shrinks everything.</strong> A curved-out (convex) mirror has a focal length of half its curve radius, about 3.9 mm here. For an object 60 cm away, that shrinks the image about 155 times. Your whole laptop screen becomes a picture about 2.3 mm wide floating inside your eye.</li>
+  </ul>
+
+  <figure>
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Iris%20Macro%2C%20Eye%20close-up%20%2811622304153%29.jpg?width=1200" alt="Macro photograph of a human eye, showing the iris texture and the shiny curved surface of the cornea.">
+    <figcaption>A macro photo of a human eye. The cornea is a wet, convex mirror over a dark background, which is what makes reflections in it visible at all. Any bright shapes on its surface are the room and the lights, shrunk and bent. <span class="credit">Photo: Matt Ming, &ldquo;Iris Macro, Eye close-up,&rdquo; via <a href="https://commons.wikimedia.org/wiki/File:Iris_Macro,_Eye_close-up_(11622304153).jpg">Wikimedia Commons</a>. CC BY 2.0.</span></figcaption>
+  </figure>
+
+  <h3>The pixel budget</h3>
+  <p>Here is the question that decides almost every attack in this article: <strong>after all that shrinking, how many camera pixels does your screen actually land on?</strong> I wrote a short script to work it out for a normal laptop setup.</p>
+<pre class="term"><b>import math</b>
+
+SCREEN_WIDTH_MM = 350      # a 15-16 inch laptop screen
+SCREEN_DIST_MM = 600       # screen to face
+CAMERA_FOV_DEG = 70        # typical laptop webcam, horizontal
+SURFACES = {
+    "cornea (R = 7.8 mm)": 7.8,                 # average adult cornea
+    "glasses lens (R ~ 88 mm)": 0.53 / 6 * 1000,  # 6-diopter front curve, n = 1.53
+}
+WEBCAMS = {"720p": 1280, "1080p": 1920, "4K": 3840}
+
+frame_width_mm = 2 * SCREEN_DIST_MM * math.tan(math.radians(CAMERA_FOV_DEG / 2))
+
+<b>for name, R in SURFACES.items():</b>
+    f = R / 2
+    m = f / (f + SCREEN_DIST_MM)
+    image_mm = SCREEN_WIDTH_MM * m
+    print(f"\n{name}: screen shrinks {1/m:,.0f}x to {image_mm:.1f} mm")
+<b>    for cam, px in WEBCAMS.items():</b>
+        px_per_mm = px / frame_width_mm
+        print(f"  {cam:&gt;5}: whole screen = {image_mm * px_per_mm:5.1f} px wide,"
+              f" 10 mm headline = {10 * m * px_per_mm:4.2f} px tall")</pre>
+  <p class="caption-under">From <span class="mono">pixel_budget.py</span>. Assumes a 35 cm screen 60 cm from the face and a 70&deg; laptop webcam. Rough optics, not a measurement.</p>
+
+  <figure>
+    <img src="assets/fig-pixel-budget.svg" alt="Bar chart. Width of the whole reflected screen in webcam pixels. Cornea: 3.4 pixels at 720p, 5.2 at 1080p, 10.3 at 4K. Glasses lens: 36.6 pixels at 720p, 54.8 at 1080p, 109.7 at 4K.">
+    <figcaption>In a normal webcam frame, the reflection of your entire screen in your eye is about three pixels wide. In a glasses lens it is closer to forty. <span class="credit">Chart: Savvy Security LLC estimate. Run <a href="code/pixel_budget.py">pixel_budget.py</a> to change the numbers.</span></figcaption>
+  </figure>
+
+  <p>That one chart explains most of what follows. On a video call, your eye cannot show anyone your password. There are not enough pixels. Glasses are about ten times better for an attacker because a lens is a much flatter mirror. And every jump in webcam resolution doubles what leaks. To get past the pixel budget, attackers need one of two things: <strong>a much better camera</strong>, or <strong>many frames combined</strong>. The research below is the story of both.</p>
+
+  <h2 id="enhance">2 &middot; Zoom and enhance, for real (2013)</h2>
+  <p>The first serious test used a much better camera. Psychologists Rob Jenkins, then at the University of York, and Christie Kerr at the University of Glasgow photographed eight volunteers in a studio while others stood behind the photographer, then cropped the reflections out of the subjects&rsquo; eyes (Jenkins &amp; Kerr, 2013).</p>
+  <p>This was nothing like a webcam. They shot with a 39-megapixel Hasselblad and a 120 mm macro lens from about a meter away, producing images 5,412 by 7,216 pixels, with the main lights aimed so they would not glare in the eye. Even so, the bystanders&rsquo; faces in the cornea were only about 27 to 36 pixels wide. Jenkins estimated a face recovered this way is around 30,000 times smaller than the subject&rsquo;s own face.</p>
+  <p>The results were still striking. In a matching test where guessing scores 50%, people who had never seen the bystanders matched them correctly 71% of the time. People who knew them reached 84%. In a second test, people who had known Jenkins for years picked his reflected face out of a lineup 90% of the time.</p>
+
+  <div class="secread">
+    <span class="tag">The science of why it worked</span>
+    <p>Humans are extraordinary at recognizing faces we already know, even from a few dozen pixels. The camera supplied barely enough detail; familiar human brains did the rest. The upscaling the researchers used added no information. It just made the tiny crop big enough to look at.</p>
+    <p>That is also the warning for anyone who posts close-up selfies: whoever and whatever is in front of you may be in your eyes.</p>
+  </div>
+
+  <h2 id="room">3 &middot; AI builds the room (2023)</h2>
+  <p>One eye photo gives you one tiny, bent picture. In 2023 a University of Maryland team asked what happens if you have dozens of them from a moving head. Hadi Alzayer, Kevin Zhang, Brandon Feng, Christopher Metzler and Jia-Bin Huang fed eye reflections from a short video into a <strong>neural radiance field</strong>, or NeRF (Alzayer et al., 2023).</p>
+
+  <h3>How a NeRF works, simply</h3>
+  <p>A NeRF is a small neural network that learns a 3D scene. You ask it, &ldquo;what color and how solid is the space at this point, seen from this direction?&rdquo; It answers. To train it, you trace imaginary rays from the camera into the scene and adjust the network until the rays reproduce the photos you actually took. Normally the rays go straight out. Here, each ray hits the cornea and <em>bounces</em>, so the scene it learns is the one behind the camera, the one the person is looking at.</p>
+
+  <figure>
+    <img loading="lazy" src="https://arxiv.org/html/2306.09348v2/images/cornea_shape.png" alt="Diagram from the research paper showing the cornea modeled as a section of an ellipsoid, with its apex radius and base radius labeled.">
+    <figcaption>The trick that makes it work: the cornea has nearly the same shape in every adult, so its size in the image tells you where the eye is and which way it points. <span class="credit">Figure: Alzayer et al., &ldquo;Seeing the World through Your Eyes,&rdquo; <a href="https://arxiv.org/abs/2306.09348">arXiv:2306.09348</a>. CC BY 4.0.</span></figcaption>
+  </figure>
+
+  <p>The hard part was that eyes are small and hard to locate exactly, and the iris pattern underneath gets mixed up with the reflection. The team solved both at once:</p>
+  <ul>
+    <li><strong>Pose refinement.</strong> The network adjusts its guess of each eye&rsquo;s exact position and angle while it trains, frame by frame.</li>
+    <li><strong>Iris texture separation.</strong> The iris stays the same from frame to frame while the reflection changes, so the system learns them separately. A rule that iris patterns run in rings stops room detail from being absorbed into the &ldquo;iris.&rdquo;</li>
+  </ul>
+  <p>It worked, roughly. In the lab they rebuilt a blurry but recognizable 3D model of a toy in front of the subject, and a rough version of a real room. But look at the numbers: the cornea covered about 0.1% of each image, the reflected object only around 20 by 20 pixels, shot on a high-end Sony camera with two area lights aimed at the eyes. When they tried footage from music videos, results got much worse. The authors themselves expect video calls to be harder because of sensor limits, motion blur and lighting.</p>
+
+  <p class="pullquote">You can&rsquo;t enhance one blurry frame. You can combine a thousand of them. That is the whole shift.</p>
+
+  <h2 id="glasses">4 &middot; Your glasses are a second monitor (2022&ndash;2023)</h2>
+  <p>The pixel budget says glasses leak about ten times more than eyes. A team led by Yan Long and Kevin Fu at the University of Michigan, with researchers at Zhejiang University, tested exactly that and named it the <strong>webcam peeking attack</strong> (Long et al., 2023). It was published at the 2023 IEEE Symposium on Security and Privacy, one of the top venues in the field.</p>
+  <p>The attacker is simply someone else on the call who records it. The key technique is <strong>multi-frame super-resolution</strong>. Your head never holds perfectly still, so each video frame catches the reflection shifted by a fraction of a pixel. Line many frames up precisely and you can recover detail finer than any single frame holds. That is how they beat the roughly one-pixel-tall headline my script predicts for one 720p frame.</p>
+  <ul>
+    <li><strong>On a 720p webcam,</strong> they reconstructed screen text as small as about 10 mm tall, a big headline, with over 75% accuracy in the lab.</li>
+    <li><strong>On popular websites,</strong> people guessing which of the top 100 sites was on screen got up to 94% right, with no machine learning.</li>
+    <li><strong>On future 4K webcams,</strong> their models predict most website headers would become readable.</li>
+  </ul>
+  <p>Normal body text stayed out of reach. But headlines, logos and the layout of a page can tell an attacker a great deal. The team also built a prototype that blurs the eyeglass area of your video, which is the idea behind the <a href="#script">eye-blur script</a> later in this article.</p>
+
+  <h2 id="skin">5 &middot; No glasses required (2026)</h2>
+  <p>This is the newest result. In August 2026 at the USENIX Security Symposium in Baltimore, a team from Zhengzhou University and Durham University presented <strong>FaceTell</strong> (Huang et al., 2026). Their argument: not everyone wears glasses, but everyone on a video call has a face, and that face is lit by the screen.</p>
+
+  <h3>Why skin works when it isn&rsquo;t a mirror</h3>
+  <p>Skin doesn&rsquo;t reflect a picture. It scatters light in all directions, so the best it can do is change brightness and tint. But that change follows what is on your screen. A white spreadsheet, a dark code editor and a colorful video each throw a different amount and color of light on your cheeks and forehead, and the pattern shifts when you switch. Your eyes can&rsquo;t see it. A neural network trained on hours of it can.</p>
+  <p>That also tells you where it breaks. The screen&rsquo;s light is competing with the room&rsquo;s light. Turn the room up and the screen&rsquo;s share of the light on your face shrinks toward nothing. Move farther away and the screen&rsquo;s light falls off fast with distance. Smooth the skin with a filter and the faint pattern gets wiped out.</p>
+
+  <h3>How it works, in four steps</h3>
+<pre class="term"><b>1. grab a frame every 0.5 s</b> <span class="d"># from the recorded call</span>
+<b>2. cut out the face</b>          <span class="d"># standard face detection</span>
+<b>3. upscale + classify</b>        <span class="d"># super-resolution, then a neural net:</span>
+                              <span class="d">#   category (web / office / coding / video ...)</span>
+                              <span class="d">#   then the exact app (1 of 28)</span>
+<b>4. smooth the guesses</b>       <span class="d"># people stay in one app for a while</span>
+
+<span class="g">result:</span> <b>99.32%</b> correct app   <span class="d"># 24 people, 13 rooms, 12+ hours of video</span>
+<span class="g">speed:</span>  ~124 ms per frame      <span class="d"># fast enough to run live</span></pre>
+  <p class="caption-under">Simplified from Huang et al. (2026). Tested on Zoom, Teams, Skype and WeChat with ASUS, Lenovo and HP laptops.</p>
+
+  <p>Glasses and face masks didn&rsquo;t save anyone; accuracy stayed above 99%. Gender made no real difference. Sitting half a meter to a meter away, at three angles, still gave at least 96.81%.</p>
+  <p>What FaceTell <strong>cannot</strong> do matters just as much. It doesn&rsquo;t read text. It tells the attacker <em>which app</em> you are in and <em>when you switch</em>. That still leaks plenty: a job interview where the other side sees you flip to a salary site, a negotiation where they see you open a chat app every time they name a number, or a remote exam where someone wants to know whether you opened a browser.</p>
+
+  <figure>
+    <img src="assets/fig-facetell-limits.svg" alt="Bar chart of FaceTell accuracy under different conditions. Normal call 99.32 percent. With glasses or a mask above 99 percent. At 50 to 100 centimeters at least 96.81 percent. Dim room up to about 130 lux 96 to 99 percent. Dark mode, for app category, 64.13 percent. Bright room over about 300 lux under 30 percent. Sitting 150 centimeters back 25.65 percent. Skin-smoothing filter 17.91 percent. Two screens 15.09 percent. Outdoor sunlight 13.99 percent.">
+    <figcaption>Strong in a dim room in front of one screen, weak almost everywhere else. Every amber bar is a defense you can use today. <span class="credit">Chart: Savvy Security LLC, from figures in Huang et al. (2026).</span></figcaption>
+  </figure>
+
+  <h2 id="phone">6 &middot; The phone on your desk is listening to your keyboard</h2>
+  <p>Everything so far is about light leaving your screen. This part is about vibration leaving your hands. Every key you press makes a click and shakes the desk a little. Put a phone on that desk and it picks up both: the sound through its microphone, the shaking through its motion sensors.</p>
+
+  <figure>
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Laptop%20on%20a%20desk%20%28Unsplash%29.jpg?width=1200" alt="A laptop on a wooden desk with a smartphone lying beside it and notebooks nearby.">
+    <figcaption>The most ordinary setup in the world, and the exact threat model in two of the studies below: a phone resting a few inches from a keyboard. <span class="credit">Photo: Aleksi Tappura, &ldquo;Laptop on a desk,&rdquo; via <a href="https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_(Unsplash).jpg">Wikimedia Commons</a> (Unsplash). CC0.</span></figcaption>
+  </figure>
+
+  <h3>Why every key sounds different</h3>
+  <p>To your ear, all keys click the same. To a microphone they don&rsquo;t. Each key sits at a different spot on the keyboard&rsquo;s plate and frame, so each one rings the plate a little differently, like tapping a drum in different places. Each key is also a different distance and angle from the mic. The differences are tiny, but they are consistent, and consistency is what machine learning feeds on.</p>
+  <p>The first people to prove it were IBM researchers Dmitri Asonov and Rakesh Agrawal, at the 2004 IEEE Symposium on Security and Privacy. They trained a neural network on recorded clicks and identified keys about 79&ndash;80% of the time. The catch was that it needed labeled training clicks from the same person on the same keyboard (Asonov &amp; Agrawal, 2004).</p>
+  <p>A year later at Berkeley, Li Zhuang, Feng Zhou and Doug Tygar removed that catch. From a 10-minute recording of someone typing English, with no labels at all, they recovered up to 96% of the typed characters (Zhuang et al., 2005). Their trick was language. English is not random: certain letters follow certain others. Their first pass got about 60% of characters right. Spelling and grammar checks pushed that to about 70% of characters and 50% of words, and feeding the corrected text back in as training data, round after round, climbed from there. Tygar&rsquo;s summary was blunt: <em>&ldquo;there is no easy escape from this acoustic snooping.&rdquo;</em></p>
+
+  <h3>2023: a phone and a Zoom call</h3>
+  <p>Two decades of better AI made the attack practical. Joshua Harrison of Durham University, Ehsan Toreini of the University of Surrey and Maryam Mehrnezhad of Royal Holloway, University of London, presented it at an IEEE European Symposium on Security and Privacy workshop in 2023 (Harrison et al., 2023). Their setup is worth reading closely, because it is so ordinary:</p>
+  <ul>
+    <li><strong>The target:</strong> a 2021 16-inch MacBook Pro.</li>
+    <li><strong>The spy:</strong> an iPhone 13 mini lying 17 cm from the laptop, on a folded microfiber cloth to cut desk vibration, recording normal audio.</li>
+    <li><strong>The training data:</strong> 36 keys (0&ndash;9 and a&ndash;z), each pressed 25 times with different fingers and pressure.</li>
+    <li><strong>The second test:</strong> the laptop&rsquo;s own mic, recorded through Zoom with noise suppression at its lowest setting.</li>
+  </ul>
+  <p>Each keystroke was cut out and turned into a <strong>mel-spectrogram</strong>: a picture of the sound, with time across, pitch up the side, and brightness for loudness. The &ldquo;mel&rdquo; part stretches the pitch axis the way human hearing does. The AI, an image model called CoAtNet, then treats each keystroke as a photo to classify. As Toreini put it to <em>IEEE Spectrum</em>, they handled the sound as if it were an image, and that was the core of why it worked.</p>
+
+  <figure>
+    <img src="assets/fig-keystroke-spectrogram.png" alt="Simulated mel-spectrogram of three keystrokes. Each keystroke shows two vertical bright stripes, the press and the release. The two presses of key A show the same pattern of bright horizontal bands, while key L shows bands at different heights.">
+    <figcaption>What the model sees. Each keystroke leaves two marks, the press and the release. The two presses of A share the same fingerprint of bright bands; L&rsquo;s bands sit higher. Real keyboards differ far more subtly than this. <span class="credit">Illustration: Savvy Security LLC. Simulated audio, not data from the study.</span></figcaption>
+  </figure>
+
+  <p>To keep the model from memorizing, they shifted each clip randomly in time and blanked out random strips of time and pitch, a standard training trick called SpecAugment. The results: <strong>95% correct from the phone and 93% from the Zoom recording</strong>, the best seen without help from a language model. An earlier study they cite had already reached 91.7% over Skype when counting a hit if the right key was among the model&rsquo;s top five guesses (Compagno et al., 2017).</p>
+
+  <div class="note">
+    <p><strong>The honest caveat.</strong> This model was trained and tested on one laptop. Harrison himself said it is a very single-use model, and pushed back on headlines claiming AI knows what anyone types (as relayed on Schneier&rsquo;s blog). An attacker would need training recordings of <em>your</em> keyboard model, ideally labeled. Zhuang&rsquo;s 2005 work shows labels can be worked around with enough typing. Still, this is a targeted attack, not a dragnet.</p>
+  </div>
+
+  <h3>The sensor that never asked permission</h3>
+  <p>Microphones are protected. Phones ask before an app can record you. Motion sensors historically were not. In 2011 at the ACM CCS conference, Philip Marquardt of MIT Lincoln Laboratory with Arunabh Verma, Henry Carter and Patrick Traynor of Georgia Tech showed that a phone&rsquo;s <strong>accelerometer</strong>, the chip that knows which way the phone is tilted, could read typing on a keyboard next to it. They called it <strong>(sp)iPhone</strong> (Marquardt et al., 2011).</p>
+
+  <figure>
+    <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mpu6050-HD.jpg?width=1200" alt="Microscope die photograph of the InvenSense MPU-6050 motion sensor chip, showing the silicon structures of its accelerometer and gyroscope.">
+    <figcaption>Inside a motion sensor. This is the silicon of an InvenSense MPU-6050, an accelerometer and gyroscope on one chip. Tiny suspended structures shift when the chip moves, and the change is read electrically. Phone sensors work on the same principle. <span class="credit">Photo: ZeptoBars, via <a href="https://commons.wikimedia.org/wiki/File:Mpu6050-HD.jpg">Wikimedia Commons</a>. CC BY 3.0.</span></figcaption>
+  </figure>
+
+  <p>The science problem is speed. A phone mic samples sound about 44,000 times a second. The accelerometer in 2011 sampled about 100 times a second, far too slow to hear individual clicks clearly. An iPhone 3GS gave unreadable results. The iPhone 4, which added a gyroscope to clean up the noise, worked much better.</p>
+  <p>So the team stopped trying to identify single keys. Instead they asked two easier questions about each <em>pair</em> of keystrokes: was each key on the left or right half of the keyboard, and were the two keys near each other or far apart? That turns a word into a short code, which they matched against a dictionary of about 58,000 words.</p>
+
+  <figure>
+    <img src="assets/fig-spiphone.svg" alt="Keyboard diagram split into a left half and a right half. The word canoe is traced across the keys C, A, N, O, E. Below it, the felt code: L L N, L R F, R R F, R L F, matched to the word canoe in a dictionary of about 58,000 words.">
+    <figcaption>The (sp)iPhone trick: it never knows which exact key you hit, only left or right, near or far. For words of three letters or more, that is often enough. <span class="credit">Diagram: Savvy Security LLC, after the example in Georgia Tech&rsquo;s 2011 announcement.</span></figcaption>
+  </figure>
+
+  <p>It recovered up to 80% of words, worked only on words of three letters or more, and only with the phone within about three inches of the keyboard. Traynor said at the time that the chance of anyone being targeted this way was low. What made it important was the principle: an app with no special permissions could turn the phone into a bug.</p>
+
+  <h3>What changed since 2011, and what didn&rsquo;t</h3>
+  <ul>
+    <li><strong>Android now caps sensor speed.</strong> Since Android 12, apps built for it are limited to 200 readings a second from motion sensors unless they declare a <span class="mono">HIGH_SAMPLING_RATE_SENSORS</span> permission. That permission is a &ldquo;normal&rdquo; one, granted at install without asking you. When you flip Android&rsquo;s microphone privacy toggle on, the 200 Hz cap applies to every app regardless.</li>
+    <li><strong>Motion sensors can hear speech, too.</strong> A Stanford-led team showed in 2014 that a phone&rsquo;s gyroscope picks up enough vibration to recognize some spoken words (Michalevsky et al., 2014). Treat motion sensors as weak microphones.</li>
+    <li><strong>The phone can spy on itself.</strong> Cambridge researchers showed the phone&rsquo;s own microphones can hear where your finger taps on its touchscreen keyboard (Shumailov et al., 2019). A 2025 system called KeyPrint inferred typed content about 55% of the time after 30 words and 70% after 40 (<em>KeyPrint</em>, 2025). A 2026 study showed apps can learn your typing vibrations in one app and use them to read what you type in another (Wei et al., 2026).</li>
+  </ul>
+
+  <h2 id="good">7 &middot; The same trick, used for good</h2>
+  <p>Reflections cut both ways. In 2022, Hui Guo, Xin Wang and Siwei Lyu at the University at Buffalo turned corneal reflections into a <strong>deepfake detector</strong> for video calls (Guo et al., 2022).</p>
+  <p>Their method flashes a pattern on screen and then checks the caller&rsquo;s eyes. A real cornea in front of a real screen reflects that pattern back. A face generated in real time by deepfake software has no real eyeball in front of a real screen, so the reflection is missing or wrong. No special camera or lighting is needed. As deepfake fraud on video calls grows, expect liveness checks like this to be built into call software.</p>
+
+  <h2 id="limits">Where the hype breaks</h2>
+  <p>Every few years one of these studies goes viral as proof that &ldquo;CSI was right.&rdquo; A November 2026 look-back at the 2013 bystander study made the point well: the viral version rests on something real, but the conditions were strict and the sample tiny (Fstoppers, 2026). Here is the full scorecard.</p>
+
+  <div class="tablewrap">
+  <table class="ledger">
+    <thead><tr><th>Claim</th><th>Status</th><th>What backs it</th></tr></thead>
+    <tbody>
+      <tr><td>A sharp photo of an eye can show who was in front of it</td><td><span class="tagpill ok">Established</span></td><td>Recognized well above chance in studio photos (Jenkins &amp; Kerr, 2013).</td></tr>
+      <tr><td>AI can rebuild a 3D scene from eye reflections</td><td><span class="tagpill ok">Established</span></td><td>Rough and blurry, in a staged lab (Alzayer et al., 2023).</td></tr>
+      <tr><td>Glasses on a webcam leak big text</td><td><span class="tagpill ok">Established</span></td><td>About 10 mm text at 720p in the lab (Long et al., 2023).</td></tr>
+      <tr><td>Your face alone leaks which app you use</td><td><span class="tagpill ok">Established</span></td><td>99.32% across 28 apps in real rooms (Huang et al., 2026).</td></tr>
+      <tr><td>A nearby phone can hear which keys you press</td><td><span class="tagpill ok">Established</span></td><td>95% on one MacBook after training on it (Harrison et al., 2023).</td></tr>
+      <tr><td>A phone&rsquo;s motion sensor can read nearby typing</td><td><span class="tagpill ok">Established</span></td><td>Up to 80% of words, phone within about 3 inches (Marquardt et al., 2011).</td></tr>
+      <tr><td>AI can read your password off your eyeball on a Zoom call</td><td><span class="tagpill bet">False</span></td><td>Your whole screen is about 3 pixels wide in the eye at 720p.</td></tr>
+      <tr><td>Any phone can hear any keyboard out of the box</td><td><span class="tagpill bet">False</span></td><td>The 95% model was trained on the target laptop. Its author calls it single-use.</td></tr>
+      <tr><td>Any security camera frame can be &ldquo;enhanced&rdquo;</td><td><span class="tagpill bet">False</span></td><td>AI can combine many frames. It can&rsquo;t invent detail one low-res frame never held.</td></tr>
+      <tr><td>Screen and keystroke side channels get easier every year</td><td><span class="tagpill bet">My bet</span></td><td>Better webcams, more mics, better AI. Each one helps the attacker.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>One more thing: these are <strong>research attacks</strong>. I found no public report of criminals using reflection or keystroke-sound attacks in the wild. That is the normal pattern. Side channels spend years in papers before they turn up in toolkits, and the time to build cheap habits is before they do.</p>
+
+  <h2 id="defend">How to shut it down</h2>
+
+  <h3>Screen leaks: eyes, glasses and skin</h3>
+  <ol class="lessons">
+    <li><strong>Turn the lights up.</strong> Above about 300 lux, roughly a normal bright office, FaceTell dropped under 30%. A lamp in front of you or a window beside you drowns out the screen&rsquo;s glow. You&rsquo;ll look better on camera too.</li>
+    <li><strong>Turn on your call app&rsquo;s touch-up filter.</strong> Zoom calls it &ldquo;Touch up my appearance,&rdquo; and Teams has a &ldquo;soft focus&rdquo; option. Skin smoothing dropped FaceTell to 17.91%. A <em>background</em> blur does nothing here; the leak is on your face.</li>
+    <li><strong>Use dark mode and sit back.</strong> Dark mode cut even the easier &ldquo;what kind of app&rdquo; guess to 64%. At 150 cm the attack fell to about 26%. A second monitor muddied the signal down to 15%.</li>
+    <li><strong>Get anti-reflective lenses.</strong> If you wear glasses, an anti-glare coating weakens the mirror the webcam peeking attack depends on. Blurring the eye area, as the script below does, helps too.</li>
+  </ol>
+
+  <h3>Keystroke leaks: the phone on your desk</h3>
+  <ol class="lessons" style="counter-reset:lesson 4;">
+    <li><strong>Get the phone off the desk.</strong> The accelerometer attack needed the phone within about three inches, and the 2023 sound attack used 17 cm. A pocket, a bag or a shelf across the room is the single cheapest fix in this article. Researchers recommended exactly this in 2011.</li>
+    <li><strong>Stop typing your passwords.</strong> A password manager fills them in without a keystroke. Passkeys and two-factor authentication mean a stolen password alone isn&rsquo;t enough. Harrison&rsquo;s team lists both as defenses.</li>
+    <li><strong>Mute before you type anything sensitive on a call.</strong> The 93% result came through Zoom using the laptop&rsquo;s own mic. If your mic is live while you log in to something, everyone recording the call has the audio.</li>
+    <li><strong>Audit your phone&rsquo;s apps.</strong> Delete apps you don&rsquo;t trust, check which ones have microphone access, and on Android consider the microphone privacy toggle when you don&rsquo;t need the mic, which also caps motion sensors at 200 Hz.</li>
+  </ol>
+
+  <h3>For everything</h3>
+  <ol class="lessons" style="counter-reset:lesson 8;">
+    <li><strong>Practice least privilege on camera and near microphones.</strong> If the camera is on, don&rsquo;t open your bank, your password manager or a client&rsquo;s files. If you must, turn the camera off first. It is the only defense that works against every attack here, including ones nobody has published yet.</li>
+  </ol>
+
+  <h3 id="script">A script that blurs your eyes before the call sees them</h3>
+  <p>This is a small Python demo of the &ldquo;blur the reflective parts&rdquo; idea from the Private Eye paper. It finds your face, finds your eyes (including behind glasses), and blurs a box around each one. Here is the core of it:</p>
+<pre class="term"><b>import cv2</b>
+
+FACE = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+EYES = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_eye_tree_eyeglasses.xml")
+if FACE.empty() or EYES.empty():
+    raise SystemExit('Face/eye models missing. Run: pip install "opencv-python&lt;5"')
+
+PAD = 0.35  # grow each eye box by 35% so glasses frames get covered too
+
+
+<b>def blur_eyes(frame):</b>
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    for (fx, fy, fw, fh) in FACE.detectMultiScale(gray, 1.2, 5, minSize=(80, 80)):
+        top_half = gray[fy:fy + fh // 2, fx:fx + fw]  # eyes live in the top half of a face
+        for (ex, ey, ew, eh) in EYES.detectMultiScale(top_half, 1.1, 4):
+            px, py = int(ew * PAD), int(eh * PAD)
+            x1, y1 = max(fx + ex - px, 0), max(fy + ey - py, 0)
+            x2 = min(fx + ex + ew + px, frame.shape[1])
+            y2 = min(fy + ey + eh + py, frame.shape[0])
+            frame[y1:y2, x1:x2] = cv2.GaussianBlur(frame[y1:y2, x1:x2], (0, 0), 9)
+    return frame</pre>
+  <p class="caption-under">Uses OpenCV&rsquo;s built-in face and eye detectors. No AI model to download.</p>
+
+  <div class="getcode">
+    <h3>Get the scripts</h3>
+    <p><strong>eye_blur.py</strong> opens your webcam, shows a preview, and if you have a virtual camera driver like OBS Virtual Camera installed, sends the blurred video out so Zoom, Teams or Meet can use it as your camera. <strong>pixel_budget.py</strong> runs the mirror math from Part 1 so you can plug in your own screen, distance and webcam.</p>
+    <p class="files">eye_blur.py &middot; ~65 lines &middot; opencv-python&lt;5, pyvirtualcam (optional)<br>pixel_budget.py &middot; ~35 lines &middot; no installs</p>
+<pre class="term"><span class="g">$</span> pip install "opencv-python&lt;5" pyvirtualcam
+<span class="g">$</span> python eye_blur.py       <span class="d"># press q to quit</span>
+<span class="g">$</span> python pixel_budget.py</pre>
+    <div class="btnrow">
+      <a class="btn" href="code/eye_blur.py" download>Download eye_blur.py</a>
+      <a class="btn" href="code/pixel_budget.py" download>Download pixel_budget.py</a>
+      <a class="btn alt" href="https://github.com/malcolm1014/savvy-blog/tree/main/posts/your-face-is-a-mirror/code">View on GitHub</a>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><strong>Be honest about what this does.</strong> Blurring your eyes helps against the glasses and eye attacks. It does <em>not</em> stop FaceTell, which reads the light on your whole face, and it does nothing for keystroke sounds. For those, use the lighting, filter, phone-placement and muting fixes above. Haar detectors also miss eyes now and then, especially at an angle, so treat this as one layer, not a guarantee.</p>
+  </div>
+
+  <p>If you defend people for a living, add these to the threat model for executives, lawyers and anyone who takes sensitive calls from home. The fixes are mostly a lamp, a checkbox, a pocket and a password manager. That is a cheap trade for closing leaks most people don&rsquo;t know they have.</p>
+
+  <p class="pullquote">Your webcam was never only filming you. Your phone was never only a phone. Both were sensors pointed at your work.</p>
+
+  <div class="framing" style="border-left-color:var(--accent);">
+    <h3 style="color:var(--accent);">From the book</h3>
+    <p>More on side channels, hacker history and staying ahead of the next weird attack in <em>A Hacker&rsquo;s Guide to Survive</em> by Malcolm R. Smith.</p>
+    <p style="margin-bottom:0;"><a href="https://www.amazon.com/dp/B0HPMWMQMD"><strong>&#128214; Get <em>A Hacker&rsquo;s Guide to Survive</em> on Amazon &rarr;</strong></a><br>
+    Or <a href="../../book/">read Chapter 1 free</a> first.</p>
+  </div>
+
+  <h2 id="refs">Sources</h2>
+
+  <p class="refs-group">Reflections: eyes, glasses and skin</p>
+  <ul class="refs">
+    <li>Jenkins, Rob, and Christie Kerr. &ldquo;Identifiable Images of Bystanders Extracted from Corneal Reflections.&rdquo; <em>PLOS ONE</em> 8(12): e83325, December 26, 2013. <a href="https://doi.org/10.1371/journal.pone.0083325">doi:10.1371/journal.pone.0083325</a>. Open access: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3873323/">PMC3873323</a>.</li>
+    <li>Alzayer, Hadi, Kevin Zhang, Brandon Feng, Christopher Metzler and Jia-Bin Huang. &ldquo;Seeing the World through Your Eyes.&rdquo; University of Maryland, 2023. <a href="https://arxiv.org/abs/2306.09348">arXiv:2306.09348</a> (CC BY 4.0).</li>
+    <li>Long, Yan, Chen Yan, Shilin Xiao, Shivan Prasad, Wenyuan Xu and Kevin Fu. &ldquo;Private Eye: On the Limits of Textual Screen Peeking via Eyeglass Reflections in Video Conferencing.&rdquo; <em>2023 IEEE Symposium on Security and Privacy</em>. <a href="https://arxiv.org/abs/2205.03971">arXiv:2205.03971</a>.</li>
+    <li>Huang, Yong, Yanzhao Lu, Mingyang Chen, En Zhang, Jiazi Li and Wanqing Tu. &ldquo;Turn Your Face Into An Attack Surface: Screen Attack Using Facial Reflections in Video Conferencing.&rdquo; <em>35th USENIX Security Symposium</em>, Baltimore, August 2026. <a href="https://www.usenix.org/node/317918">usenix.org</a> &middot; <a href="https://arxiv.org/abs/2604.06729">arXiv:2604.06729</a>.</li>
+    <li>Guo, Hui, Xin Wang and Siwei Lyu. &ldquo;Detection of Real-time DeepFakes in Video Conferencing with Active Probing and Corneal Reflection.&rdquo; University at Buffalo, 2022. <a href="https://arxiv.org/abs/2210.14153">arXiv:2210.14153</a>.</li>
+  </ul>
+
+  <p class="refs-group">Keystrokes: sound and vibration</p>
+  <ul class="refs">
+    <li>Asonov, Dmitri, and Rakesh Agrawal. &ldquo;Keyboard Acoustic Emanations.&rdquo; <em>Proceedings of the 2004 IEEE Symposium on Security and Privacy</em>, pp. 3&ndash;11. <a href="https://web.eecs.umich.edu/~genkin/teaching/fall2019/EECS598-12_files/kbdacoustic.pdf">PDF</a>.</li>
+    <li>Zhuang, Li, Feng Zhou and J. D. Tygar. &ldquo;Keyboard Acoustic Emanations Revisited.&rdquo; <em>12th ACM Conference on Computer and Communications Security (CCS &rsquo;05)</em>, pp. 373&ndash;382, 2005. Journal version: <em>ACM Transactions on Information and System Security</em>, 2009. <a href="https://people.eecs.berkeley.edu/~tygar/papers/Keyboard_Acoustic_Emanations_Revisited/TISSEC.pdf">PDF</a>. Press release: <a href="https://newsarchive.berkeley.edu/news/media/releases/2005/09/14_key.shtml">UC Berkeley News</a>, September 14, 2005.</li>
+    <li>Marquardt, Philip, Arunabh Verma, Henry Carter and Patrick Traynor. &ldquo;(sp)iPhone: Decoding Vibrations From Nearby Keyboards Using Mobile Phone Accelerometers.&rdquo; <em>18th ACM Conference on Computer and Communications Security (CCS &rsquo;11)</em>, 2011. <a href="https://doi.org/10.1145/2046707.2046771">doi:10.1145/2046707.2046771</a>. Announcement: <a href="https://www.sciencedaily.com/releases/2011/10/111018131345.htm">Georgia Tech via ScienceDaily</a>.</li>
+    <li>Harrison, Joshua, Ehsan Toreini and Maryam Mehrnezhad. &ldquo;A Practical Deep Learning-Based Acoustic Side Channel Attack on Keyboards.&rdquo; <em>IEEE European Symposium on Security and Privacy Workshops</em>, 2023. <a href="https://doi.org/10.1109/EuroSPW59978.2023.00034">doi:10.1109/EuroSPW59978.2023.00034</a> &middot; <a href="https://arxiv.org/abs/2308.01074">arXiv:2308.01074</a>.</li>
+    <li>Compagno, Alberto, Mauro Conti, Daniele Lain and Gene Tsudik. &ldquo;Don&rsquo;t Skype &amp; Type! Acoustic Eavesdropping in Voice-Over-IP.&rdquo; <em>ACM Asia Conference on Computer and Communications Security (ASIACCS)</em>, 2017. As cited in Harrison et al. (2023).</li>
+    <li>Michalevsky, Yan, Dan Boneh and Gabi Nakibly. &ldquo;Gyrophone: Recognizing Speech from Gyroscope Signals.&rdquo; <em>23rd USENIX Security Symposium</em>, 2014.</li>
+    <li>Shumailov, Ilia, Laurent Simon, Jeff Yan and Ross Anderson. &ldquo;Hearing your touch: A new acoustic side channel on smartphones.&rdquo; 2019. <a href="https://arxiv.org/abs/1903.11137">arXiv:1903.11137</a>.</li>
+    <li>&ldquo;KeyPrint: a practical black-box keystroke inference attack system for mobile devices.&rdquo; ACM, 2025. <a href="https://doi.org/10.1145/3729493">doi:10.1145/3729493</a>.</li>
+    <li>Wei, Ruyi, Junhua Wu, Huigui Rong and Daibo Liu. &ldquo;Cross-App Keystroke Inference Through Malicious In-App Training on Keystroke-Induced Vibrations.&rdquo; <em>Tsinghua Science and Technology</em>, 2026. <a href="https://www.sciopen.com/article/10.26599/TST.2026.9010051">doi:10.26599/TST.2026.9010051</a>.</li>
+  </ul>
+
+  <p class="refs-group">Platforms and coverage (checked December 2026)</p>
+  <ul class="refs">
+    <li>Android Open Source Project. Sensor rate limiting and the <span class="mono">HIGH_SAMPLING_RATE_SENSORS</span> permission (Android 12): <a href="https://android.googlesource.com/platform/frameworks/native/+/4e291338f5%5E">sensor service commit</a>; mic-toggle cap noted in <a href="https://gerrit.omnirom.org/plugins/gitiles/android_frameworks_native/+/367f3436bf3a8d87612324596ad3c6266e1bbe43/services/sensorservice/SensorService.h">SensorService.h</a>.</li>
+    <li>Coverage of Harrison et al. with comments from Ehsan Toreini. <em>IEEE Spectrum</em>, 2023. <a href="https://spectrum.ieee.org/side-channel-attack">spectrum.ieee.org</a>.</li>
+    <li>Schneier, Bruce. &ldquo;Using Machine Learning to Detect Keystrokes.&rdquo; August 9, 2023. <a href="https://www.schneier.com/blog/archives/2023/08/using-machine-learning-to-detect-keystrokes.html">schneier.com</a>.</li>
+    <li>&ldquo;In 2013, Researchers Pulled Recognizable Faces of Bystanders Out of the Eye Reflections in a Portrait.&rdquo; <em>Fstoppers</em>, November 2, 2026. <a href="https://fstoppers.com/portraits/2013-researchers-pulled-recognizable-faces-bystanders-out-eye-reflections-904427">fstoppers.com</a>.</li>
+    <li>&ldquo;Scientists Can Now Reconstruct Rooms from Eye Reflections in Photos.&rdquo; <em>PetaPixel</em>, June 29, 2023. <a href="https://petapixel.com/2023/06/29/scientists-can-now-reconstruct-rooms-from-eye-reflections-in-photos/">petapixel.com</a>.</li>
+    <li>&ldquo;Eyeglass Reflections Can Leak Information During Video Calls.&rdquo; <em>SecurityWeek</em>, 2022. <a href="https://www.securityweek.com/eyeglass-reflections-can-leak-information-during-video-calls/">securityweek.com</a>.</li>
+  </ul>
+
+  <p class="refs-group">Photo credits</p>
+  <ul class="refs">
+    <li>Eye macro: Matt Ming, <a href="https://commons.wikimedia.org/wiki/File:Iris_Macro,_Eye_close-up_(11622304153).jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
+    <li>Cornea model figure: Alzayer et al. (2023), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+    <li>Laptop and phone: Aleksi Tappura (Unsplash), <a href="https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_(Unsplash).jpg">Wikimedia Commons</a>, CC0.</li>
+    <li>MPU-6050 die: ZeptoBars, <a href="https://commons.wikimedia.org/wiki/File:Mpu6050-HD.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</li>
+    <li>Cover, charts and diagrams: Savvy Security LLC.</li>
+  </ul>
+
+  <p class="signoff">Malcolm R. Smith writes on security architecture, threat modeling, and autonomous defense for Savvy Security LLC. He builds software as a prompt engineer on a used Chromebook, and is the author of <em>A Hacker&rsquo;s Guide to Survive</em>.</p>
+
+</main>
+<footer>Savvy Security LLC</footer>
+</body>
+</html>

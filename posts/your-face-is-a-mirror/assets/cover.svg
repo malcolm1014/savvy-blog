@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0a0f0c"/>
+      <stop offset="0.34" stop-color="#0a0f0c"/>
+      <stop offset="0.36" stop-color="#2f5568"/>
+      <stop offset="0.75" stop-color="#4b7a8f"/>
+      <stop offset="1" stop-color="#1c3442"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e0a256" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e0a256" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#1d2620" stroke-width="1"/>
+    </pattern>
+    <clipPath id="irisclip"><circle cx="880" cy="315" r="150"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#0d110d"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="880" cy="315" r="300" fill="url(#glow)"/>
+  <!-- eye shape -->
+  <path d="M600 315 Q880 95 1160 315 Q880 535 600 315 Z" fill="#e8e5d8"/>
+  <path d="M600 315 Q880 95 1160 315 Q880 535 600 315 Z" fill="none" stroke="#a49c87" stroke-width="4"/>
+  <circle cx="880" cy="315" r="150" fill="url(#iris)"/>
+  <!-- iris fibers -->
+  <g stroke="#7fa6c2" stroke-opacity="0.35" stroke-width="2">
+    <line x1="880" y1="200" x2="880" y2="165"/><line x1="880" y1="430" x2="880" y2="465"/>
+    <line x1="765" y1="315" x2="730" y2="315"/><line x1="995" y1="315" x2="1030" y2="315"/>
+    <line x1="799" y1="234" x2="774" y2="209"/><line x1="961" y1="396" x2="986" y2="421"/>
+    <line x1="961" y1="234" x2="986" y2="209"/><line x1="799" y1="396" x2="774" y2="421"/>
+  </g>
+  <!-- reflected laptop screen, curved like a convex mirror -->
+  <g clip-path="url(#irisclip)" opacity="0.92">
+    <path d="M818 262 Q880 248 942 262 L936 348 Q880 360 824 348 Z" fill="#f0e2c4" stroke="#e0a256" stroke-width="3"/>
+    <path d="M826 270 Q880 258 934 270 L934 280 Q880 268 826 280 Z" fill="#e0a256"/>
+    <g fill="#5d5545">
+      <rect x="836" y="292" width="60" height="6" rx="2"/>
+      <rect x="836" y="306" width="84" height="5" rx="2"/>
+      <rect x="836" y="318" width="72" height="5" rx="2"/>
+      <rect x="836" y="330" width="48" height="5" rx="2"/>
+    </g>
+    <path d="M808 352 Q880 368 952 352 L962 366 Q880 384 798 366 Z" fill="#a49c87"/>
+  </g>
+  <!-- catchlight -->
+  <ellipse cx="935" cy="245" rx="22" ry="14" fill="#ffffff" opacity="0.85" transform="rotate(-25 935 245)"/>
+  <!-- scan box -->
+  <g fill="none" stroke="#4ade80" stroke-width="3">
+    <path d="M790 240 v-22 h22"/><path d="M970 240 v-22 h-22"/>
+    <path d="M790 390 v22 h22"/><path d="M970 390 v22 h-22"/>
+  </g>
+  <text x="790" y="446" font-family="DejaVu Sans Mono" font-size="15" fill="#4ade80">APP: OFFICE  99.3%</text>
+  <!-- text -->
+  <text x="64" y="118" font-family="DejaVu Sans Mono" font-weight="bold" font-size="20" letter-spacing="3" fill="#e0a256">SAVVY SECURITY LLC · ANALYSIS</text>
+  <text x="62" y="228" font-family="DejaVu Serif" font-weight="bold" font-size="66" fill="#e8e5d8">Your Face</text>
+  <text x="62" y="304" font-family="DejaVu Serif" font-weight="bold" font-size="66" fill="#e8e5d8">Is a Mirror</text>
+  <text x="64" y="366" font-family="DejaVu Serif" font-style="italic" font-size="24" fill="#a49c87">How AI reads your screen from your</text>
+  <text x="64" y="399" font-family="DejaVu Serif" font-style="italic" font-size="24" fill="#a49c87">eyes and skin, and how the phone on</text>
+  <text x="64" y="432" font-family="DejaVu Serif" font-style="italic" font-size="24" fill="#a49c87">your desk hears what you type</text>
+  <text x="64" y="560" font-family="DejaVu Sans Mono" font-size="18" fill="#7fa6c2">By Malcolm R. Smith</text>
+</svg>

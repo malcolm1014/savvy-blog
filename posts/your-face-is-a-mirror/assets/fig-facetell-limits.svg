@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="540" viewBox="0 0 790 540" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">
+<rect width="790" height="540" fill="#fbf8f0"/>
+<text x="20" y="32" font-size="16" font-weight="bold" fill="#1a1712">FaceTell: how often it named the right app</text>
+<text x="20" y="54" font-size="12" fill="#5d5545">Accuracy under different conditions (Huang et al., USENIX Security ’26)</text>
+<text x="240" y="92" font-size="12.5" text-anchor="end" fill="#1a1712">Normal video call</text>
+<rect x="250" y="76" width="420" height="24" fill="#ece6d6" rx="3"/>
+<rect x="250" y="76" width="417.1" height="24" fill="#2f5568" rx="3"/>
+<text x="675.1" y="93" font-size="12.5" font-weight="bold" fill="#2f5568">99.32%</text>
+<text x="240" y="132" font-size="12.5" text-anchor="end" fill="#1a1712">Wearing glasses or a mask</text>
+<rect x="250" y="116" width="420" height="24" fill="#ece6d6" rx="3"/>
+<rect x="250" y="116" width="415.8" height="24" fill="#2f5568" rx="3"/>
+<text x="673.8" y="133" font-size="12.5" font-weight="bold" fill="#2f5568">above 99%</text>
+<text x="240" y="172" font-size="12.5" text-anchor="end" fill="#1a1712">50–100 cm away, 3 angles</text>
+<rect x="250" y="156" width="420" height="24" fill="#ece6d6" rx="3"/>
+<rect x="250" y="156" width="406.6" height="24" fill="#2f5568" rx="3"/>
+<text x="664.6" y="173" font-size="12.5" font-weight="bold" fill="#2f5568">≥96.81%</text>
+<text x="240" y="212" font-size="12.5" text-anchor="end" fill="#1a1712">Dim room (up to ~130 lux)</text>
+<rect x="250" y="196" width="420" height="24" fill="#ece6d6" rx="3"/>
+<rect x="250" y="196" width="403.2" height="24" fill="#2f5568" rx="3"/>
+<text x="661.2" y="213" font-size="12.5" font-weight="bold" fill="#2f5568">96–99%</text>
+<text x="240" y="252" font-size="12.5" text-anchor="end" fill="#1a1712">Dark mode on*</text>
+<rect x="250" y="236" width="420" height="24" fill="#ece6d6" rx="3"/>
+<rect x="250" y="236" width="269.3" height="24" fill="#a86a22" rx="3"/>
+<text x="527.3" y="253" font-size="12.5" font-weight="bold" fill="#a86a22">64.13%</text>
+<text x="240" y="292" font-size="12.5" text-anchor="end" fill="#1a1712">Bright room (over ~300 lux)</text>
+<rect x="250" y="276" width="420" height="24" fill="#ece6d6" rx="3"/>
+<rect x="250" y="276" width="126.0" height="24" fill="#a86a22" rx="3"/>
+<text x="384.0" y="293" font-size="12.5" font-weight="bold" fill="#a86a22">under 30%</text>
+<text x="240" y="332" font-size="12.5" text-anchor="end" fill="#1a1712">Sitting 150 cm back</text>
+<rect x="250" y="316" width="420" height="24" fill="#ece6d6" rx="3"/>
+<rect x="250" y="316" width="107.7" height="24" fill="#a86a22" rx="3"/>
+<text x="365.7" y="333" font-size="12.5" font-weight="bold" fill="#a86a22">25.65%</text>
+<text x="240" y="372" font-size="12.5" text-anchor="end" fill="#1a1712">Skin-smoothing filter on</text>
+<rect x="250" y="356" width="420" height="24" fill="#ece6d6" rx="3"/>
+<rect x="250" y="356" width="75.2" height="24" fill="#a86a22" rx="3"/>
+<text x="333.2" y="373" font-size="12.5" font-weight="bold" fill="#a86a22">17.91%</text>
+<text x="240" y="412" font-size="12.5" text-anchor="end" fill="#1a1712">Two screens</text>
+<rect x="250" y="396" width="420" height="24" fill="#ece6d6" rx="3"/>
+<rect x="250" y="396" width="63.4" height="24" fill="#a86a22" rx="3"/>
+<text x="321.4" y="413" font-size="12.5" font-weight="bold" fill="#a86a22">15.09%</text>
+<text x="240" y="452" font-size="12.5" text-anchor="end" fill="#1a1712">Outdoor sunlight</text>
+<rect x="250" y="436" width="420" height="24" fill="#ece6d6" rx="3"/>
+<rect x="250" y="436" width="58.8" height="24" fill="#a86a22" rx="3"/>
+<text x="316.8" y="453" font-size="12.5" font-weight="bold" fill="#a86a22">13.99%</text>
+<text x="20" y="492" font-size="11" fill="#5d5545">Blue: the attack still works. Amber: accuracy falls off sharply.</text>
+<text x="20" y="512" font-size="11" fill="#5d5545">*Dark mode figure is for app category (web, office, coding), the easier task. Model of 28 apps.</text>
+</svg>
