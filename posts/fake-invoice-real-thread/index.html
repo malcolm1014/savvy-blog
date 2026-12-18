@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fake Invoice That Came From a Real Email Thread</title>
+<meta name="description" content="A new crime kit reads hijacked email and uses AI to write convincing payment requests. Here is why you should call before you pay, and how to make sure the number you call is the real one.">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Fake Invoice That Came From a Real Email Thread">
+<meta property="og:description" content="Crooks are using AI to answer real email conversations with fake bank details. Call before you pay, and check the number before you call.">
+<meta property="og:image" content="https://malcolm1014.github.io/savvy-blog/posts/fake-invoice-real-thread/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://malcolm1014.github.io/savvy-blog/posts/fake-invoice-real-thread/">
+<meta property="og:site_name" content="Savvy Security LLC">
+<meta property="article:author" content="Malcolm R. Smith">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Fake Invoice That Came From a Real Email Thread">
+<meta name="twitter:description" content="A new crime kit reads hijacked email and uses AI to write convincing payment requests. Here is why you should call before you pay, and how to make sure the number you call is the real one.">
+<meta name="twitter:image" content="https://malcolm1014.github.io/savvy-blog/posts/fake-invoice-real-thread/assets/cover.png">
+
+<style>
+  :root{
+    --bg:#f8fafc; --fg:#0f172a; --muted:#475569; --rule:#e2e8f0;
+    --accent:#2563eb; --card:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8; --rule:#1e293b; --accent:#60a5fa; --card:#0f172a; }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.7; font-size:18px;
+  }
+  .hero{
+    background:#0b1220 url('assets/cover.png') center/cover no-repeat;
+    aspect-ratio:1200/630; width:100%;
+  }
+  main{max-width:720px; margin:0 auto; padding:40px 20px 80px;}
+  .kicker{color:var(--accent); font-weight:700; letter-spacing:.08em; font-size:.8rem; text-transform:uppercase; margin:0 0 8px;}
+  h1{font-size:1.9rem; line-height:1.25; margin:0 0 6px;}
+  .dek{font-size:1.05rem; color:var(--muted); font-style:italic; margin:0 0 10px;}
+  .byline{color:var(--muted); font-size:.95rem; margin:0 0 32px;}
+  h2{font-size:1.35rem; margin:44px 0 12px; border-bottom:1px solid var(--rule); padding-bottom:8px;}
+  h3{font-size:1.08rem; margin:28px 0 10px; color:var(--fg);}
+  p{margin:0 0 18px;}
+  ul,ol{margin:0 0 18px; padding-left:22px;}
+  li{margin-bottom:8px;}
+  hr{border:none; border-top:1px solid var(--rule); margin:32px 0;}
+  strong{color:var(--fg);}
+  em{color:var(--fg);}
+  a{color:var(--accent); word-break:break-word;}
+  .abstract{
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent);
+    border-radius:8px; padding:20px 22px; margin:0 0 32px; font-size:.98rem;
+  }
+  .abstract p{margin:0 0 12px;}
+  .abstract p:last-child{margin-bottom:0;}
+  blockquote{
+    margin:0 0 18px; padding:14px 20px; border-left:3px solid var(--accent);
+    background:var(--card); border-radius:0 8px 8px 0; font-style:italic;
+  }
+  blockquote p{margin:0;}
+  table{width:100%; border-collapse:collapse; margin:0 0 18px; font-size:.88rem; display:block; overflow-x:auto;}
+  th,td{border:1px solid var(--rule); padding:9px 11px; text-align:left; vertical-align:top;}
+  th{background:var(--card); font-weight:600;}
+  .refs{font-size:.85rem; color:var(--muted); padding-left:26px;}
+  .refs li{margin-bottom:10px; word-break:break-word;}
+  .tiers h3{margin-top:22px;}
+  .note{
+    background:var(--card); border:1px solid var(--rule); border-radius:8px;
+    padding:18px 20px; margin:0 0 18px; font-size:.92rem; color:var(--muted);
+  }
+  .cta{
+    margin-top:48px; padding:24px; border:1px solid var(--rule); border-radius:10px;
+    background:var(--card);
+  }
+  .cta p{margin:0 0 14px;}
+  footer{color:var(--muted); font-size:.85rem; text-align:center; padding:24px 20px 40px;}
+  figure{margin:30px 0 10px;}
+  figure img{width:100%; max-width:640px; display:block; margin:0 auto; border-radius:8px; border:1px solid var(--rule); background:#fff;}
+  figcaption{font-size:.9rem; color:var(--muted); margin-top:10px;}
+  sup a{text-decoration:none; font-weight:600;}
+  .rule-box{background:var(--card); border:2px solid var(--accent); border-radius:10px; padding:18px 22px; margin:0 0 22px;}
+  .rule-box p{margin:0 0 10px;} .rule-box p:last-child{margin-bottom:0;}
+  .example{background:var(--card); border:1px dashed var(--rule); border-radius:8px; padding:16px 20px; margin:0 0 22px;}
+  .example p:last-child{margin-bottom:0;}
+</style>
+
+</head>
+<body>
+
+<div class="hero" role="img" aria-label="The Fake Invoice That Came From a Real Email Thread. Call before you pay. Check the number before you call."></div>
+
+<main>
+  <p><a href="../../">&larr; All articles</a></p>
+  <p class="kicker">Savvy Security LLC &middot; Scams &amp; Fraud</p>
+  <h1>The Fake Invoice That Came From a Real Email Thread</h1>
+  <p class="dek">Crooks are now using AI to read stolen email and answer real conversations with fake bank details. The fix is an old one: pick up the phone. But only if you are calling the right number.</p>
+  <p class="byline">By Malcolm R. Smith &mdash; Savvy Security LLC &middot; December 18, 2026</p>
+
+  <div class="abstract">
+    <p><strong>The short version.</strong> A fake bill used to be easy to spot. It came from a stranger, it had spelling mistakes, and it didn't fit anything you were doing. The new kind comes from a real email address, in a real conversation you've been having for weeks, and it reads exactly like the person you usually deal with. The only thing that changes is where the money goes.</p>
+    <p>Three habits stop it:</p>
+    <ol style="margin-bottom:0">
+      <li><strong>Any change to where you send money is a stop sign.</strong> New bank, new account, new payment app, "please hurry": stop.</li>
+      <li><strong>Call before you pay.</strong> A short phone call to the person or company you know is the one step this scam can't fake its way around.</li>
+      <li><strong>Find the phone number yourself.</strong> Never use the number in the email, a pop-up, or the top of a search page. Use the back of your card, your paper bill, the company's app, or a website address you typed in yourself.</li>
+    </ol>
+  </div>
+
+  <h2>A story that could happen to anyone</h2>
+  <div class="example">
+    <p><em>This is a made-up example, built from how these scams are described by the FBI and security researchers. The names are invented.</em></p>
+    <p>Sam runs a small plumbing business. For three years Sam has bought parts from the same supplier and paid the same billing clerk, Pat, by bank transfer every month. On November 30 Pat emails invoice 1047, like always.</p>
+    <p>On December 16 a reply lands in that same email conversation, from Pat's real address. It's friendly and short. The supplier "changed banks this month," and could Sam please send invoice 1047 to the new account today so the order ships on time? There's a cell number in case of questions.</p>
+    <p>Pat didn't write it. Someone had quietly gotten into Pat's mailbox two weeks earlier, read every invoice in it, and let software write the perfect reply. If Sam pays, the money is gone in hours. If Sam calls the number in the email, the crook answers.</p>
+  </div>
+  <p>This isn't only a business problem. The same trick works on anyone who pays someone they know by email: a home buyer sending a down payment, a family paying a contractor, a church treasurer paying the roofer, a grandparent sending tuition money.</p>
+
+  <figure>
+    <img src="assets/fig-spot-the-difference.svg" alt="Two emails from the same sender, Pat Rivera, in the same conversation. The real one from November 30 says pay invoice 1047 by ACH as usual, bank account ending 4821, phone 555-010-0142. The fake one from December 16 says our bank changed, pay today, and lists a new account ending 9930 and a new phone number 555-010-0199.">
+    <figcaption>The real message and the fake one come from the same address, in the same conversation. Only the bank account, the phone number and the rush are new. <span class="credit">Illustration: Savvy Security LLC. Every name and number is invented.</span></figcaption>
+  </figure>
+
+  <h2>What's new this week</h2>
+  <p>On December 16, 2026, the email security company Abnormal AI published an analysis of a crime kit it calls <strong>DarkApex</strong>.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup> It's a control panel that criminals use to break into Microsoft 365 email accounts (the email many businesses, schools and churches use) and then mine them for money.</p>
+  <p>Here is how it works, in plain terms.</p>
+  <ul>
+    <li><strong>The bait.</strong> The victim gets a link to a page that shows a short code and asks them to type it into Microsoft's real sign-in page. All 18 of the kit's page designs use this same trick.<sup><a href="#ref1">[1]</a></sup> Because the sign-in page is genuine, nothing looks wrong.</li>
+    <li><strong>The key.</strong> Typing that code doesn't sign <em>you</em> in. It approves the crook's software to use your account. The crook never needs your password, so changing your password alone may not kick them out.<sup><a href="#ref1">[1]</a></sup></li>
+    <li><strong>The reading.</strong> Once inside, the kit sorts through the mailbox and shows the crook which conversations mention payments, which people get paid, and which messages have invoices attached.<sup><a href="#ref1">[1]</a></sup></li>
+    <li><strong>The reply.</strong> The crook clicks a button and an AI writes a tailored email based on those real conversations. The writer works in 19 languages.<sup><a href="#ref1">[1]</a></sup></li>
+  </ul>
+
+  <figure>
+    <img src="assets/fig-how-it-works.svg" alt="Four steps. One, the bait: an email asks you to type a code into Microsoft's real sign-in page. Two, the key: typing the code signs the crook's app into your mailbox. Three, the reading: AI scans your mail for invoices and payments. Four, the reply: it answers inside a real conversation with new bank details.">
+    <figcaption>The four steps of a mailbox-based fake invoice. <span class="credit">Diagram: Savvy Security LLC, based on Abnormal AI's analysis.<sup><a href="#ref1">[1]</a></sup></span></figcaption>
+  </figure>
+
+  <p>Two honest notes. Abnormal rebuilt this picture from the kit's captured code. It says it has "moderate confidence" that financial fraud is the goal, and it did not show a real theft carried out with the kit.<sup><a href="#ref1">[1]</a></sup> But the pattern isn't hypothetical. In September, Microsoft described a campaign of more than a million emails, sent over three days, that impersonated company executives and asked accounts-payable staff to approve payments of nearly $50,000 on fake invoices. Microsoft said the messages showed signs of being written with AI help.<sup><a href="#ref3">[3]</a></sup></p>
+
+  <h2>Why the old warning signs don't work anymore</h2>
+  <p>For years, the advice was to look for bad spelling, strange greetings, and senders you don't know. That advice is now out of date for three reasons.</p>
+  <ol>
+    <li><strong>The writing is good.</strong> In a small 2024 study by researchers including the security expert Bruce Schneier, 54% of people clicked on phishing emails written fully by AI, the same rate as emails written by human experts. Generic phishing emails got 12%.<sup><a href="#ref4">[4]</a></sup></li>
+    <li><strong>The sender is real.</strong> When a crook is inside a real mailbox, the message comes from the real address. The usual "check the sender" advice doesn't help.</li>
+    <li><strong>There's often no link to avoid.</strong> In a study of 3,000 business email attacks, the most common goal was simply to get a wire transfer (46.9%), and 59.9% of the attacks had no link in them at all.<sup><a href="#ref5">[5]</a></sup> The email just asks you to pay.</li>
+  </ol>
+  <p>So the warning sign to watch for is no longer how the message looks. It's what the message asks you to do.</p>
+
+  <h2>How big is this?</h2>
+  <p>The FBI's Internet Crime Complaint Center took in just over one million complaints in 2025, with $20.9 billion in reported losses.<sup><a href="#ref6">[6]</a></sup> Two numbers matter most for this article:</p>
+  <ul>
+    <li><strong>Business email compromise</strong>, the fake-invoice scam, cost $3.05 billion across 24,768 complaints.<sup><a href="#ref6">[6]</a></sup></li>
+    <li><strong>Tech and customer support scams</strong>, where people call a fake help line, cost $2.13 billion across 47,794 complaints.<sup><a href="#ref6">[6]</a></sup></li>
+  </ul>
+  <p>People 60 and older were hit hardest. They filed 201,266 complaints and reported $7.7 billion in losses. For them, fake tech and customer support was the second most common complaint and the second costliest scam, at $1.04 billion. Business email compromise cost them another $568 million.<sup><a href="#ref6">[6]</a></sup></p>
+
+  <figure>
+    <img src="assets/fig-losses-60-plus.svg" alt="Bar chart of 2025 losses reported by people 60 and older. Investment scams 3.52 billion dollars. Tech and customer support 1.04 billion. Romance and confidence 584 million. Business email compromise 568 million.">
+    <figcaption>The two scams in this article, fake support lines and fake invoices, are two of the four costliest crimes for older Americans. <span class="credit">Chart: Savvy Security LLC, from the FBI's 2025 Internet Crime Report.<sup><a href="#ref6">[6]</a></sup></span></figcaption>
+  </figure>
+
+  <p>The Federal Trade Commission's numbers point the same way. People told the FTC they lost $3.5 billion to impostors in 2025, and nearly $1 billion of that went to crooks pretending to be businesses.<sup><a href="#ref7">[7]</a></sup> And these are only the reported cases. A review of 12 studies covering more than 41,000 older Americans estimated that about 1 in 18 is defrauded every year, and the authors believe that's an undercount.<sup><a href="#ref8">[8]</a></sup></p>
+
+  <h2>This isn't about being smart</h2>
+  <p>It's easy to think, "I'd never fall for that." The research says otherwise.</p>
+  <p>Researchers at the University of Florida ran a three-week experiment in people's own homes. Each day, without warning, participants got a realistic fake email. About 44% of young adults, 41.5% of adults aged 62 to 74, and 43.8% of adults aged 75 to 89 clicked at least one.<sup><a href="#ref9">[9]</a></sup> In other words, every age group got fooled at about the same rate.</p>
+  <p>Another analysis from the same research team, using the same kind of three-week home test, found two things worth knowing. Younger users got better at spotting fakes over the three weeks, while older users' risk stayed about the same. And older users tended to be less aware of their own risk.<sup><a href="#ref10">[10]</a></sup> That's not a weakness of character. It's a reason to rely on a <em>habit</em>, a fixed rule you follow every time, instead of trusting your gut about whether an email "looks right."</p>
+
+  <h2>Rule one: call before you pay</h2>
+  <div class="rule-box">
+    <p><strong>If a message changes where money goes, call the person or company before you send a cent.</strong></p>
+    <p>That includes a new bank account, a new routing number, a new payment app, a gift card, a "temporary" account, or a request to keep it quiet or hurry.</p>
+  </div>
+  <p>The FBI's advice to businesses is to confirm by "directly calling a business's main phone line," "rather than calling numbers provided via email."<sup><a href="#ref11">[11]</a></sup> Abnormal gives the same advice for DarkApex: check changed payment instructions through a contact channel you already had, "even when a thread looks genuine."<sup><a href="#ref1">[1]</a></sup></p>
+  <p>A phone call works because it moves the conversation off the channel the crook controls. The crook owns the mailbox. The crook doesn't own the supplier's front desk, the contractor's cell phone you saved last spring, or your bank's number on the back of your card.</p>
+  <p>When you call, keep it simple: "I got an email asking me to send the payment to a new account. Did you send that?" A real business will be glad you asked. If they say yes, ask them to confirm the change in a second way, too, such as a signed letter or a call back from someone else in the office.</p>
+
+  <h2>Rule two: make sure the number is the real one</h2>
+  <p>Here's the catch. "Call first" only helps if you reach the real company. Crooks know people have been told to call, so they work hard to make sure that when you dial, they answer. There are five common ways a fake number reaches you.</p>
+
+  <h3>1. The number in the message itself</h3>
+  <p>The easiest trick of all. The crook writes the email, so the crook writes the phone number in the signature, or adds "call my cell." In the Sam story above, calling that number would have reached the thief. <strong>Never use a phone number from the same message that asks for money.</strong></p>
+
+  <h3>2. Ads and top results in a search</h3>
+  <p>When people need a phone number, most of them search for it. Scammers pay for that. In a study presented at The Web Conference in 2018, researchers searched for tech support help and found more than 9,000 scam websites and 3,365 scam phone numbers. Of the ad links they collected, 71.8% led to scam sites, and so did 54.3% of the regular search results.<sup><a href="#ref12">[12]</a></sup> An earlier study traced 1,581 scam phone numbers. When the researchers called 60 of them, the scammers quoted an average of $290.90 to "fix" a computer that had nothing wrong with it.<sup><a href="#ref13">[13]</a></sup></p>
+  <p>Those studies looked at tech support searches, not every search, and search engines have cracked down since. But the FTC still warns that "the first search results you see might be paid ads," and that scammers put their own number next to a trusted company's name.<sup><a href="#ref16">[16]</a></sup></p>
+
+  <h3>3. A real website showing a fake number</h3>
+  <p>This one surprises people. In 2025, Malwarebytes found scammers buying search ads that sent people to the <em>real</em> websites of companies like Netflix, Bank of America, PayPal and Microsoft. The ad's link was rigged so the company's own search box displayed the scammer's phone number on the page.<sup><a href="#ref14">[14]</a></sup> The address bar showed the genuine website. The number was fake. This is why "I was on their real site" isn't enough on its own, and why it matters <em>how</em> you got to the site.</p>
+
+  <h3>4. Caller ID</h3>
+  <p>If someone calls <em>you</em>, the name on your screen proves nothing. The FCC explains that caller ID can be deliberately falsified to show a local number or the name of a company or agency you trust. Its advice is to hang up and call back using a number from your account statement or the organization's official website.<sup><a href="#ref15">[15]</a></sup></p>
+
+  <h3>5. Pop-ups and lookalike sites</h3>
+  <p>A loud warning on your screen that says your computer is infected and you must call "Microsoft Support" right now is a scam every time. Real error messages don't tell you to call a phone number. The same goes for websites one letter off from the real name. The tech support scam pages researchers studied relied on fear and urgency to get people to dial.<sup><a href="#ref12">[12]</a></sup><sup><a href="#ref13">[13]</a></sup></p>
+
+  <figure>
+    <img src="assets/fig-where-numbers-come-from.svg" alt="Two lists. Don't trust a number from: the email or text asking for money, search ads and top search results, a real company site showing a planted number, caller ID, pop-up warnings, lookalike websites. Get the number from: the back of your bank or credit card, your paper bill or statement, the company's app you already installed, a web address you type in yourself, paperwork from before the request came, a contact you saved long before today.">
+    <figcaption>Where to get a phone number you can trust. <span class="credit">Illustration: Savvy Security LLC, drawing on FBI, FTC and FCC guidance.<sup><a href="#ref11">[11]</a><a href="#ref15">[15]</a><a href="#ref16">[16]</a></sup></span></figcaption>
+  </figure>
+
+  <h3>Where the real number lives</h3>
+  <ul>
+    <li><strong>The back of your bank card or credit card.</strong> For anything to do with your bank, this is the gold standard.</li>
+    <li><strong>A paper bill or monthly statement</strong> that came in the mail. The FTC specifically recommends the contact information printed on your bill.<sup><a href="#ref16">[16]</a></sup></li>
+    <li><strong>The company's own app</strong> that you installed earlier from your phone's app store.</li>
+    <li><strong>A website address you type in yourself</strong>, letter by letter, rather than one you clicked in an email, a text or an ad.<sup><a href="#ref16">[16]</a></sup></li>
+    <li><strong>Paperwork or contacts from before the request.</strong> The contractor's business card, last year's contract, a number you saved months ago.</li>
+  </ul>
+
+  <h3>The two-place match</h3>
+  <p>Here's a habit worth adopting: <strong>before you call about money, find the number in two places you trust and make sure they match.</strong> For example, the number on your paper statement and the number in the bank's app. Malwarebytes gives similar advice: if two numbers don't match, "investigate until you're sure which one is the legitimate one."<sup><a href="#ref14">[14]</a></sup> A crook might fake one source. Faking two that you chose yourself is much harder.</p>
+
+  <h3>When the call happens</h3>
+  <ul>
+    <li><strong>You dial, they don't.</strong> If someone calls you about a payment, hang up and call back on a number you looked up.</li>
+    <li><strong>Never share a code.</strong> Treat any request to read back a code that was texted to you, or to type a code into a sign-in page for someone, as a scam. That code is often the key to your account. (Remember how DarkApex gets in.)</li>
+    <li><strong>Never let a caller onto your computer.</strong> Fake support lines often ask you to install a "remote help" program. In the 2017 study, most scam calls used legitimate remote-access tools.<sup><a href="#ref13">[13]</a></sup></li>
+    <li><strong>Pressure is a sign.</strong> "Today," "right now," "don't tell anyone," and "your account will be closed" are the crook's favorite words.</li>
+  </ul>
+
+  <h2>If you already paid or clicked</h2>
+  <ol>
+    <li><strong>Call your bank right away</strong>, using the number on your card, and ask them to recall or stop the transfer. The FBI says "time is of the essence" for getting money back.<sup><a href="#ref6">[6]</a></sup></li>
+    <li><strong>Report it</strong> to the FBI at <a href="https://www.ic3.gov" target="_blank" rel="noopener">ic3.gov</a>, whatever the amount,<sup><a href="#ref6">[6]</a></sup> and to the FTC at <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener">ReportFraud.ftc.gov</a>.<sup><a href="#ref7">[7]</a></sup></li>
+    <li><strong>Warn the real person or company</strong> by phone. If the fake email came from their real address, their mailbox may have been broken into, and others may be getting the same message.</li>
+    <li><strong>If you typed a code into a sign-in page</strong> because a message told you to, tell whoever runs your email (your IT person, or Microsoft or Google support reached through their official site). Changing your password alone may not be enough. The crook's connection also has to be cut off and any new email-forwarding rules removed.<sup><a href="#ref1">[1]</a></sup></li>
+  </ol>
+
+  <h2>For small business owners and whoever runs your email</h2>
+  <p>If you run a business or a nonprofit, a few settings and one written rule make this scam far harder:</p>
+  <ul>
+    <li><strong>Write it down:</strong> no change to a vendor's bank details takes effect until someone calls the vendor on the number already in your files, and a second person approves it.</li>
+    <li><strong>Ask your IT provider about "device code" sign-ins.</strong> Abnormal recommends blocking this sign-in method for everyone except people who truly need it.<sup><a href="#ref1">[1]</a></sup></li>
+    <li><strong>After any break-in,</strong> clean up the whole account, not just the password: sign out every session, and review connected apps, sign-in methods, mailbox rules and forwarding.<sup><a href="#ref1">[1]</a></sup></li>
+  </ul>
+
+  <h2>Keep this by the phone</h2>
+  <figure>
+    <img src="assets/fig-checklist.svg" alt="Checklist titled Before you pay or call. Stop: any new bank details, any rush, any request to keep it quiet. Look it up: find the number yourself on your card, bill, app, or a website you typed. Match it: the number should match in two places you trust. Call: you dial and ask, did you send this? Never: give a code, a password or remote access to someone who called you. If money already went out, call your bank now using the number on your card, and report it at ic3.gov.">
+    <figcaption>Print it, or save it to your phone. Share it with the person who pays the bills in your family or your office. <span class="credit">Savvy Security LLC.</span></figcaption>
+  </figure>
+
+  <div class="cta">
+    <p><strong>The one-sentence version:</strong> when an email asks you to send money somewhere new, don't reply and don't use the number in it. Look up the real number yourself, and call.</p>
+    <p style="margin-bottom:0">If this helped, pass it on to a parent, a grandparent, or the person who handles the books at your church or club. That's how these scams stop working.</p>
+  </div>
+
+  <hr>
+
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li id="ref1">Devendorf, R. (December 16, 2026). <em>DarkApex: How Mailbox Access Feeds AI-Assisted BEC Drafts</em>. Abnormal AI. <a href="https://abnormal.ai/blog/darkapex-ai-assisted-bec" target="_blank" rel="noopener">abnormal.ai</a></li>
+    <li id="ref2">Abnormal Intelligence (2026). <em>Inside DarkApex</em> (threat report). Abnormal AI. <a href="https://abnormal.ai/resources/threat-reports/darkapex-microsoft-365-phishing-kit" target="_blank" rel="noopener">abnormal.ai</a></li>
+    <li id="ref3">Microsoft Security (September 10, 2026). <em>Protecting organizations from AI-assisted executive impersonation and invoice fraud</em>. Microsoft Security Blog. <a href="https://www.microsoft.com/en-us/security/blog/2026/09/10/protecting-organizations-ai-assisted-executive-impersonation-invoice-fraud/" target="_blank" rel="noopener">microsoft.com</a></li>
+    <li id="ref4">Heiding, F., Lermen, S., Kao, A., Schneier, B., &amp; Vishwanath, A. (2024). <em>Evaluating Large Language Models' Capability to Launch Fully Automated Spear Phishing Campaigns: Validated on Human Subjects</em>. arXiv:2412.00586. <a href="https://arxiv.org/abs/2412.00586" target="_blank" rel="noopener">arxiv.org/abs/2412.00586</a></li>
+    <li id="ref5">Cidon, A., Gavish, L., Bleier, I., Korshun, N., Schweighauser, M., &amp; Tsitkin, A. (2019). High Precision Detection of Business Email Compromise. <em>Proceedings of the 28th USENIX Security Symposium</em>, 1291&ndash;1307. <a href="https://www.usenix.org/system/files/sec19-cidon.pdf" target="_blank" rel="noopener">usenix.org (PDF)</a></li>
+    <li id="ref6">Federal Bureau of Investigation, Internet Crime Complaint Center (2026). <em>2025 Internet Crime Report</em>. <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener">ic3.gov (PDF)</a></li>
+    <li id="ref7">Federal Trade Commission (June 15, 2026). <em>FTC Data Show People Reported Losing $3.5 Billion to Imposter Scams in 2025</em>. Press release. <a href="https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025" target="_blank" rel="noopener">ftc.gov</a></li>
+    <li id="ref8">Burnes, D., Henderson, C. R., Jr., Sheppard, C., Zhao, R., Pillemer, K., &amp; Lachs, M. S. (2017). Prevalence of Financial Fraud and Scams Among Older Adults in the United States: A Systematic Review and Meta-Analysis. <em>American Journal of Public Health, 107</em>(8), e13&ndash;e21. doi:10.2105/AJPH.2017.303821. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5508139" target="_blank" rel="noopener">Free full text (PMC)</a></li>
+    <li id="ref9">Ebner, N. C., Ellis, D. M., Lin, T., Rocha, H. A., Yang, H., Dommaraju, S., Soliman, A., Woodard, D. L., Turner, G. R., Spreng, R. N., &amp; Oliveira, D. S. (2020). Uncovering Susceptibility Risk to Online Deception in Aging. <em>The Journals of Gerontology, Series B, 75</em>(3), 522&ndash;533. doi:10.1093/geronb/gby036. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8921760" target="_blank" rel="noopener">Free full text (PMC)</a></li>
+    <li id="ref10">Lin, T., Capecci, D. E., Ellis, D. M., Rocha, H. A., Dommaraju, S., Oliveira, D. S., &amp; Ebner, N. C. (2019). Susceptibility to Spear-Phishing Emails: Effects of Internet User Demographics and Email Content. <em>ACM Transactions on Computer-Human Interaction, 26</em>(5), Article 32. doi:10.1145/3336141. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7274040" target="_blank" rel="noopener">Free full text (PMC)</a></li>
+    <li id="ref11">Federal Bureau of Investigation (March 24, 2023). <em>Business Email Compromise Tactics Used to Facilitate the Acquisition of Commodities and Defrauding Vendors</em>. Public Service Announcement I-032423-PSA. <a href="https://www.ic3.gov/PSA/2023/psa230324" target="_blank" rel="noopener">ic3.gov</a></li>
+    <li id="ref12">Srinivasan, B., Kountouras, A., Miramirkhani, N., Alam, M., Nikiforakis, N., Antonakakis, M., &amp; Ahamad, M. (2018). Exposing Search and Advertisement Abuse Tactics and Infrastructure of Technical Support Scammers. <em>Proceedings of The Web Conference (WWW 2018)</em>, Lyon, France. <a href="https://www.securitee.org/files/tss_www2018.pdf" target="_blank" rel="noopener">securitee.org (PDF)</a></li>
+    <li id="ref13">Miramirkhani, N., Starov, O., &amp; Nikiforakis, N. (2017). Dial One for Scam: A Large-Scale Analysis of Technical Support Scams. <em>Network and Distributed System Security Symposium (NDSS 2017)</em>. <a href="https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/dial-one-scam-large-scale-analysis-technical-support-scams/" target="_blank" rel="noopener">ndss-symposium.org</a>; preprint <a href="https://arxiv.org/abs/1607.06891" target="_blank" rel="noopener">arXiv:1607.06891</a></li>
+    <li id="ref14">Arntz, P. (June 18, 2025). <em>Scammers hijack websites of Bank of America, Netflix, Microsoft, and more to insert fake phone number</em>. Malwarebytes. <a href="https://www.malwarebytes.com/blog/news/2025/06/scammers-hijack-websites-of-bank-of-america-netflix-microsoft-and-more-to-insert-fake-phone-number" target="_blank" rel="noopener">malwarebytes.com</a></li>
+    <li id="ref15">Federal Communications Commission. <em>Caller ID Spoofing</em>. Consumer guide. <a href="https://www.fcc.gov/spoofing" target="_blank" rel="noopener">fcc.gov/spoofing</a></li>
+    <li id="ref16">Federal Trade Commission, Bureau of Consumer Protection (April 3, 2025). <em>Online search results: The good, the bad, and the scammy</em>. Consumer Alert. <a href="https://consumer.ftc.gov/consumer-alerts/2025/04/online-search-results-good-bad-scammy" target="_blank" rel="noopener">consumer.ftc.gov</a></li>
+  </ol>
+
+  <div class="note">
+    <p><strong>How to read the sources.</strong> Items 5, 8, 9, 10, 12 and 13 are peer-reviewed research papers; item 4 is a research preprint, not yet peer reviewed. Items 6, 7, 11, 15 and 16 come from U.S. government agencies. Items 1, 2, 3 and 14 are reports from security companies; DarkApex details come from Abnormal AI's own analysis and haven't been independently confirmed. FBI and FTC figures are reported losses, and the research cited above suggests the real totals are higher.</p>
+    <p style="margin-bottom:0"><strong>About the examples.</strong> Sam, Pat, the supplier and every account and phone number in this article's pictures are made up. Numbers in the 555-0100 to 555-0199 range are set aside for fiction and don't connect to anyone.</p>
+  </div>
+
+</main>
+
+<footer>Savvy Security LLC · Malcolm R. Smith</footer>
+
+</body>
+</html>

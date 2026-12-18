@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 579" width="640" height="579" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Bar chart: investment 3.52 billion dollars, tech and customer support 1.04 billion, romance 584 million, business email compromise 568 million.">
+<title>Bar chart: investment 3.52 billion dollars, tech and customer support 1.04 billion, romance 584 million, business email compromise 568 million.</title>
+<rect width="640" height="579" fill="#ffffff"/>
+<text x="30" y="52.0" font-size="28" font-weight="700" fill="#0f172a" text-anchor="start">What people 60 and older lost in 2025</text>
+<text x="30" y="88.4" font-size="19" font-weight="400" fill="#475569" text-anchor="start">Top four crime types by money lost, FBI reports</text>
+<text x="30" y="155.1" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">Investment scams</text>
+<rect x="30" y="167.10000000000002" width="420.4" height="34" rx="5" fill="#94a3b8"/>
+<text x="460.36083333333335" y="192.1" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">$3.52 billion</text>
+<text x="30" y="245.1" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">Tech / customer support</text>
+<rect x="30" y="257.1" width="124.3" height="34" rx="5" fill="#2563eb"/>
+<text x="164.30583333333334" y="282.1" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">$1.04 billion</text>
+<text x="30" y="335.1" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">Romance and confidence</text>
+<rect x="30" y="347.1" width="69.8" height="34" rx="5" fill="#94a3b8"/>
+<text x="109.75555555555556" y="372.1" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">$584 million</text>
+<text x="30" y="425.1" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">Business email compromise</text>
+<rect x="30" y="437.1" width="67.8" height="34" rx="5" fill="#2563eb"/>
+<text x="107.84444444444445" y="462.1" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">$568 million</text>
+<text x="30" y="501.1" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Blue bars are the two scams this article covers. Reported losses</text>
+<text x="30" y="521.9" font-size="16" font-weight="400" fill="#475569" text-anchor="start">only; many losses are never reported. Source: FBI Internet Crime</text>
+<text x="30" y="542.7" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Complaint Center, 2025 report.</text>
+</svg>

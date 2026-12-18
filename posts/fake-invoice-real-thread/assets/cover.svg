@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="The Fake Invoice That Came From a Real Email Thread">
+<title>The Fake Invoice That Came From a Real Email Thread</title>
+<rect width="1200" height="630" fill="#ffffff"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#172554"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<g transform="translate(790,70) rotate(4)">
+<rect x="0" y="0" width="320" height="420" rx="10" fill="#f8fafc"/>
+<text x="28" y="52" font-size="30" font-weight="800" fill="#0f172a">INVOICE</text>
+<text x="28" y="82" font-size="16" fill="#475569">No. 1047  ·  RE: your order</text>
+<rect x="28" y="110" width="260" height="10" rx="5" fill="#cbd5e1"/>
+<rect x="28" y="138" width="220" height="10" rx="5" fill="#cbd5e1"/>
+<rect x="28" y="166" width="250" height="10" rx="5" fill="#cbd5e1"/>
+<rect x="28" y="194" width="180" height="10" rx="5" fill="#cbd5e1"/>
+<text x="28" y="262" font-size="17" fill="#475569">Pay to account</text>
+<rect x="22" y="272" width="276" height="44" rx="6" fill="#fee2e2"/>
+<text x="34" y="302" font-size="22" font-weight="800" fill="#dc2626">•••• 9930 (NEW)</text>
+<text x="28" y="356" font-size="17" fill="#475569">Questions? Call</text>
+<text x="28" y="384" font-size="20" font-weight="700" fill="#dc2626">(555) 010-0199</text>
+</g>
+<g transform="translate(560,540) rotate(-8)"><rect x="-150" y="-38" width="300" height="76" rx="8" fill="none" stroke="#f87171" stroke-width="6"/><text x="0" y="14" font-size="34" font-weight="900" fill="#f87171" text-anchor="middle" letter-spacing="3">CALL FIRST</text></g>
+<text x="70" y="110" font-size="22" font-weight="800" fill="#93c5fd" letter-spacing="4">SAVVY SECURITY LLC</text>
+<text x="70" y="200.0" font-size="60" font-weight="800" fill="#ffffff" text-anchor="start">The Fake Invoice</text>
+<text x="70" y="269.0" font-size="60" font-weight="800" fill="#ffffff" text-anchor="start">That Came From a</text>
+<text x="70" y="338.0" font-size="60" font-weight="800" fill="#ffffff" text-anchor="start">Real Email Thread</text>
+<text x="70" y="425.0" font-size="28" font-weight="500" fill="#cbd5e1" text-anchor="start">Call before you pay.</text>
+<text x="70" y="462.8" font-size="28" font-weight="500" fill="#cbd5e1" text-anchor="start">Check the number before you call.</text>
+<text x="70" y="580" font-size="20" fill="#94a3b8">By Malcolm R. Smith</text>
+</svg>

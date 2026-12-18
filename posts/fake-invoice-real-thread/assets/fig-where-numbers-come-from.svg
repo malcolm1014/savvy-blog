@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1031" width="640" height="1031" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Untrusted sources of phone numbers versus trusted ones.">
+<title>Untrusted sources of phone numbers versus trusted ones.</title>
+<rect width="640" height="1031" fill="#ffffff"/>
+<text x="320.0" y="52.0" font-size="30" font-weight="700" fill="#0f172a" text-anchor="middle">Where phone numbers come from</text>
+<rect x="30" y="105.0" width="580" height="470" rx="14" fill="#fff" stroke="#dc2626" stroke-width="3"/>
+<text x="52" y="147.0" font-size="24" font-weight="800" fill="#dc2626" text-anchor="start">Don&#x27;t trust a number from…</text>
+<circle cx="66" cy="187.0" r="15" fill="#dc2626"/>
+<path d="M60 181.0 L72 193.0 M72 181.0 L60 193.0" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<text x="94" y="194.0" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">The email or text asking for money</text>
+<text x="94" y="219.0" font-size="17" font-weight="400" fill="#475569" text-anchor="start">Crooks change the signature.</text>
+<circle cx="66" cy="253.0" r="15" fill="#dc2626"/>
+<path d="M60 247.0 L72 259.0 M72 247.0 L60 259.0" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<text x="94" y="260.0" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">Search ads and top search results</text>
+<text x="94" y="285.0" font-size="17" font-weight="400" fill="#475569" text-anchor="start">Scammers pay to be first.</text>
+<circle cx="66" cy="319.0" r="15" fill="#dc2626"/>
+<path d="M60 313.0 L72 325.0 M72 313.0 L60 325.0" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<text x="94" y="326.0" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">A real company site showing a planted number</text>
+<text x="94" y="351.0" font-size="17" font-weight="400" fill="#475569" text-anchor="start">A trick link can make it appear.</text>
+<circle cx="66" cy="385.0" r="15" fill="#dc2626"/>
+<path d="M60 379.0 L72 391.0 M72 379.0 L60 391.0" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<text x="94" y="392.0" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">Caller ID</text>
+<text x="94" y="417.0" font-size="17" font-weight="400" fill="#475569" text-anchor="start">It can be faked to show any name.</text>
+<circle cx="66" cy="451.0" r="15" fill="#dc2626"/>
+<path d="M60 445.0 L72 457.0 M72 445.0 L60 457.0" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<text x="94" y="458.0" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">Pop-up warnings on your screen</text>
+<text x="94" y="483.0" font-size="17" font-weight="400" fill="#475569" text-anchor="start">Real error messages don&#x27;t ask you to call.</text>
+<circle cx="66" cy="517.0" r="15" fill="#dc2626"/>
+<path d="M60 511.0 L72 523.0 M72 511.0 L60 523.0" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<text x="94" y="524.0" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">Lookalike websites</text>
+<text x="94" y="549.0" font-size="17" font-weight="400" fill="#475569" text-anchor="start">One letter off from the real one.</text>
+<rect x="30" y="597.0" width="580" height="362" rx="14" fill="#fff" stroke="#15803d" stroke-width="3"/>
+<text x="52" y="639.0" font-size="24" font-weight="800" fill="#15803d" text-anchor="start">Get the number from…</text>
+<circle cx="66" cy="679.0" r="15" fill="#15803d"/>
+<path d="M59 679.0 L64 685.0 L74 673.0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="94" y="686.0" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">The back of your bank or credit card</text>
+<circle cx="66" cy="727.0" r="15" fill="#15803d"/>
+<path d="M59 727.0 L64 733.0 L74 721.0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="94" y="734.0" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">Your paper bill or monthly statement</text>
+<circle cx="66" cy="775.0" r="15" fill="#15803d"/>
+<path d="M59 775.0 L64 781.0 L74 769.0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="94" y="782.0" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">The company&#x27;s app you already installed</text>
+<circle cx="66" cy="823.0" r="15" fill="#15803d"/>
+<path d="M59 823.0 L64 829.0 L74 817.0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="94" y="830.0" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">A web address you type in yourself</text>
+<circle cx="66" cy="871.0" r="15" fill="#15803d"/>
+<path d="M59 871.0 L64 877.0 L74 865.0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="94" y="878.0" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">Paperwork from before the request came</text>
+<circle cx="66" cy="919.0" r="15" fill="#15803d"/>
+<path d="M59 919.0 L64 925.0 L74 913.0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="94" y="926.0" font-size="20" font-weight="600" fill="#0f172a" text-anchor="start">A contact you saved long before today</text>
+<text x="320.0" y="989.0" font-size="19" font-weight="700" fill="#2563eb" text-anchor="middle">Best habit: the number should match in two places you trust.</text>
+</svg>

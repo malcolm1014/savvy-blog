@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 840" width="640" height="840" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Two emails from the same sender in the same thread. The second one changes the bank account and the phone number and adds a rush.">
+<title>Two emails from the same sender in the same thread. The second one changes the bank account and the phone number and adds a rush.</title>
+<rect width="640" height="840" fill="#ffffff"/>
+<text x="320.0" y="52.0" font-size="30" font-weight="700" fill="#0f172a" text-anchor="middle">Spot the difference</text>
+<text x="320.0" y="93.0" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">Same sender. Same conversation. Different bank.</text>
+<rect x="30" y="135.0" width="580" height="284" rx="12" fill="#fff" stroke="#15803d" stroke-width="3"/>
+<rect x="30" y="135.0" width="580" height="46" rx="12" fill="#15803d"/>
+<rect x="30" y="165.0" width="580" height="16" fill="#15803d"/>
+<text x="50" y="166.0" font-size="21" font-weight="700" fill="#fff" text-anchor="start">REAL</text>
+<text x="590" y="166.0" font-size="18" font-weight="500" fill="#fff" text-anchor="end">Nov 30</text>
+<text x="50" y="215.0" font-size="18" font-weight="400" fill="#475569" text-anchor="start">From: Pat Rivera &lt;billing@example-supply.test&gt;</text>
+<text x="50" y="238.4" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Subject: Invoice 1047</text>
+<text x="50" y="271.8" font-size="20" font-weight="400" fill="#0f172a" text-anchor="start">Hi Sam, invoice 1047 for the November parts</text>
+<text x="50" y="297.8" font-size="20" font-weight="400" fill="#0f172a" text-anchor="start">order is attached. Pay by ACH as usual.</text>
+<text x="50" y="323.8" font-size="20" font-weight="400" fill="#0f172a" text-anchor="start">Thanks!</text>
+<text x="54" y="355.8" font-size="19" font-weight="600" fill="#475569" text-anchor="start">Bank account</text>
+<text x="250" y="355.8" font-size="19" font-weight="500" fill="#0f172a" text-anchor="start">ending 4821</text>
+<text x="54" y="391.8" font-size="19" font-weight="600" fill="#475569" text-anchor="start">Phone</text>
+<text x="250" y="391.8" font-size="19" font-weight="500" fill="#0f172a" text-anchor="start">(555) 010-0142</text>
+<rect x="30" y="445.0" width="580" height="314" rx="12" fill="#fff" stroke="#dc2626" stroke-width="3"/>
+<rect x="30" y="445.0" width="580" height="46" rx="12" fill="#dc2626"/>
+<rect x="30" y="475.0" width="580" height="16" fill="#dc2626"/>
+<text x="50" y="476.0" font-size="21" font-weight="700" fill="#fff" text-anchor="start">FAKE</text>
+<text x="590" y="476.0" font-size="18" font-weight="500" fill="#fff" text-anchor="end">Dec 16</text>
+<text x="50" y="525.0" font-size="18" font-weight="400" fill="#475569" text-anchor="start">From: Pat Rivera &lt;billing@example-supply.test&gt;</text>
+<text x="50" y="548.4" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Subject: RE: Invoice 1047</text>
+<text x="50" y="581.8" font-size="20" font-weight="400" fill="#0f172a" text-anchor="start">Hi Sam, quick update: our bank changed this</text>
+<text x="50" y="607.8" font-size="20" font-weight="400" fill="#0f172a" text-anchor="start">month. Please send 1047 to the new account</text>
+<text x="50" y="633.8" font-size="20" font-weight="400" fill="#0f172a" text-anchor="start">below today so we can ship on time. Call my</text>
+<text x="50" y="659.8" font-size="20" font-weight="400" fill="#0f172a" text-anchor="start">cell with questions.</text>
+<rect x="44" y="667.8" width="552" height="34" rx="6" fill="#fee2e2"/>
+<text x="54" y="691.8" font-size="19" font-weight="600" fill="#475569" text-anchor="start">Bank account</text>
+<text x="250" y="691.8" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start">ending 9930  (new)</text>
+<rect x="44" y="703.8" width="552" height="34" rx="6" fill="#fee2e2"/>
+<text x="54" y="727.8" font-size="19" font-weight="600" fill="#475569" text-anchor="start">Phone</text>
+<text x="250" y="727.8" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start">(555) 010-0199  (new)</text>
+<text x="320.0" y="783.0" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">Made-up example. Names, accounts and numbers are invented;</text>
+<text x="320.0" y="803.8" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">555-01xx numbers are reserved for fiction and do not work.</text>
+</svg>
