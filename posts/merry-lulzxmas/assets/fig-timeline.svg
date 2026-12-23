@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1036" width="1000" height="1036" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Timeline from LulzSec's founding in May 2011 through the December 2011 Stratfor hack, the 2012 arrests, Lizard Squad's Christmas 2014 attack and the convictions that followed, ending April 2024.">
+<title>Timeline from LulzSec's founding in May 2011 through the December 2011 Stratfor hack, the 2012 arrests, Lizard Squad's Christmas 2014 attack and the convictions that followed, ending April 2024.</title>
+<rect width="1000" height="1036" fill="#0b1220"/>
+<text x="40" y="48" font-size="26" font-weight="800" fill="#f8fafc">From LulzSec to Lizard Squad: the record, 2011 to 2024</text>
+<text x="40" y="76" font-size="15" fill="#94a3b8">Dates from U.S. Justice Department releases and news reports of the time. See the Sources list.</text>
+<line x1="230" y1="86" x2="230" y2="946" stroke="#334155" stroke-width="3"/>
+<text x="210" y="110" font-size="15" font-weight="700" fill="#60a5fa" text-anchor="end">May 2011</text>
+<circle cx="230" cy="105" r="8" fill="#60a5fa"/>
+<text x="254" y="110" font-size="17" font-weight="700" fill="#f8fafc">LulzSec forms</text>
+<text x="254" y="132" font-size="14" fill="#cbd5e1">Four hackers, Sabu among them, start "Lulz Security".</text>
+<text x="210" y="168" font-size="15" font-weight="700" fill="#60a5fa" text-anchor="end">Jun 2011</text>
+<circle cx="230" cy="163" r="8" fill="#60a5fa"/>
+<text x="254" y="168" font-size="17" font-weight="700" fill="#f8fafc">AntiSec and the 50-day farewell</text>
+<text x="254" y="190" font-size="14" fill="#cbd5e1">LulzSec and Anonymous launch AntiSec; LulzSec "disbands" Jun 25.</text>
+<text x="210" y="226" font-size="15" font-weight="700" fill="#a78bfa" text-anchor="end">Aug 15, 2011</text>
+<circle cx="230" cy="221" r="8" fill="#a78bfa"/>
+<text x="254" y="226" font-size="17" font-weight="700" fill="#f8fafc">Sabu pleads guilty, in secret</text>
+<text x="254" y="248" font-size="14" fill="#cbd5e1">He works for the FBI from here on.</text>
+<text x="210" y="284" font-size="15" font-weight="700" fill="#f87171" text-anchor="end">Dec 6, 2011</text>
+<circle cx="230" cy="279" r="8" fill="#f87171"/>
+<text x="254" y="284" font-size="17" font-weight="700" fill="#f8fafc">Fraudulent charges begin</text>
+<text x="254" y="306" font-size="14" fill="#cbd5e1">FBI: stolen Stratfor cards charged through early Feb 2012.</text>
+<text x="210" y="342" font-size="15" font-weight="700" fill="#f87171" text-anchor="end">Dec 24-25, 2011</text>
+<circle cx="230" cy="337" r="8" fill="#f87171"/>
+<text x="254" y="342" font-size="17" font-weight="700" fill="#f8fafc">"Merry LulzXMas"</text>
+<text x="254" y="364" font-size="14" fill="#cbd5e1">AntiSec dumps Stratfor data; cards used for "donations".</text>
+<text x="210" y="400" font-size="15" font-weight="700" fill="#fbbf24" text-anchor="end">Feb 27, 2012</text>
+<circle cx="230" cy="395" r="8" fill="#fbbf24"/>
+<text x="254" y="400" font-size="17" font-weight="700" fill="#f8fafc">Global Intelligence Files</text>
+<text x="254" y="422" font-size="14" fill="#cbd5e1">WikiLeaks starts posting 5M+ Stratfor emails.</text>
+<text x="210" y="458" font-size="15" font-weight="700" fill="#a78bfa" text-anchor="end">Mar 5-6, 2012</text>
+<circle cx="230" cy="453" r="8" fill="#a78bfa"/>
+<text x="254" y="458" font-size="17" font-weight="700" fill="#f8fafc">Hammond arrested, Sabu unmasked</text>
+<text x="254" y="480" font-size="14" fill="#cbd5e1">DOJ charges six LulzSec and AntiSec figures.</text>
+<text x="210" y="516" font-size="15" font-weight="700" fill="#fbbf24" text-anchor="end">Jun 2012</text>
+<circle cx="230" cy="511" r="8" fill="#fbbf24"/>
+<text x="254" y="516" font-size="17" font-weight="700" fill="#f8fafc">Stratfor settles</text>
+<text x="254" y="538" font-size="14" fill="#cbd5e1">$30 subscription month, $13 e-book, credit monitoring.</text>
+<text x="210" y="574" font-size="15" font-weight="700" fill="#a78bfa" text-anchor="end">Nov 15, 2013</text>
+<circle cx="230" cy="569" r="8" fill="#a78bfa"/>
+<text x="254" y="574" font-size="17" font-weight="700" fill="#f8fafc">Hammond gets 10 years</text>
+<text x="254" y="596" font-size="14" fill="#cbd5e1">Judge Preska: "nothing high minded".</text>
+<text x="210" y="632" font-size="15" font-weight="700" fill="#a78bfa" text-anchor="end">May 27, 2014</text>
+<circle cx="230" cy="627" r="8" fill="#a78bfa"/>
+<text x="254" y="632" font-size="17" font-weight="700" fill="#f8fafc">Sabu: time served</text>
+<text x="254" y="654" font-size="14" fill="#cbd5e1">Credited with helping arrest 8 people.</text>
+<text x="210" y="690" font-size="15" font-weight="700" fill="#f87171" text-anchor="end">Dec 25, 2014</text>
+<circle cx="230" cy="685" r="8" fill="#f87171"/>
+<text x="254" y="690" font-size="17" font-weight="700" fill="#f8fafc">Lizard Squad hits PSN and Xbox Live</text>
+<text x="254" y="712" font-size="14" fill="#cbd5e1">DDoS on the morning kids open new consoles.</text>
+<text x="210" y="748" font-size="15" font-weight="700" fill="#fbbf24" text-anchor="end">Dec 26, 2014</text>
+<circle cx="230" cy="743" r="8" fill="#fbbf24"/>
+<text x="254" y="748" font-size="17" font-weight="700" fill="#f8fafc">Kim Dotcom's vouchers</text>
+<text x="254" y="770" font-size="14" fill="#cbd5e1">3,000 MEGA vouchers; PSN stays down anyway.</text>
+<text x="210" y="806" font-size="15" font-weight="700" fill="#f87171" text-anchor="end">Jan 2015</text>
+<circle cx="230" cy="801" r="8" fill="#f87171"/>
+<text x="254" y="806" font-size="17" font-weight="700" fill="#f8fafc">Lizard Stresser exposed</text>
+<text x="254" y="828" font-size="14" fill="#cbd5e1">The attack was an ad for a DDoS-for-hire service.</text>
+<text x="210" y="864" font-size="15" font-weight="700" fill="#a78bfa" text-anchor="end">Jul 2015</text>
+<circle cx="230" cy="859" r="8" fill="#a78bfa"/>
+<text x="254" y="864" font-size="17" font-weight="700" fill="#f8fafc">Kivimäki convicted</text>
+<text x="254" y="886" font-size="14" fill="#cbd5e1">50,700 counts; 2-year suspended sentence.</text>
+<text x="210" y="922" font-size="15" font-weight="700" fill="#a78bfa" text-anchor="end">Apr 30, 2024</text>
+<circle cx="230" cy="917" r="8" fill="#a78bfa"/>
+<text x="254" y="922" font-size="17" font-weight="700" fill="#f8fafc">Kivimäki jailed</text>
+<text x="254" y="944" font-size="14" fill="#cbd5e1">6 years 3 months for the Vastaamo therapy-records extortion.</text>
+<circle cx="48" cy="997" r="7" fill="#f87171"/><text x="62" y="1002" font-size="14" fill="#cbd5e1">Hacks and attacks</text>
+<circle cx="278" cy="997" r="7" fill="#a78bfa"/><text x="292" y="1002" font-size="14" fill="#cbd5e1">Arrests and courts</text>
+<circle cx="508" cy="997" r="7" fill="#fbbf24"/><text x="522" y="1002" font-size="14" fill="#cbd5e1">Fallout</text>
+<circle cx="738" cy="997" r="7" fill="#60a5fa"/><text x="752" y="1002" font-size="14" fill="#cbd5e1">The groups</text>
+</svg>

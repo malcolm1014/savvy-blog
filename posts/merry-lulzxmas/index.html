@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry LulzXmas? The Christmas Gifts Someone Else Paid For</title>
+<meta name="description" content="What LulzSec, AntiSec's 2011 Stratfor hack and Lizard Squad's 2014 Christmas attack really did, who paid for the 'gifts', and a Christian white hat's verdict on stealing to give.">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Merry LulzXmas? The Christmas Gifts Someone Else Paid For">
+<meta property="og:description" content="The 2011 LulzXmas hack 'donated' stolen card money to charity. Lizard Squad ruined Christmas 2014 for kids with new consoles. A cited history and a Christian white hat's verdict on stealing to give.">
+<meta property="og:image" content="https://malcolm1014.github.io/savvy-blog/posts/merry-lulzxmas/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://malcolm1014.github.io/savvy-blog/posts/merry-lulzxmas/">
+<meta property="og:site_name" content="Savvy Security LLC">
+<meta property="article:author" content="Malcolm R. Smith">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Merry LulzXmas? The Christmas Gifts Someone Else Paid For">
+<meta name="twitter:description" content="What LulzSec, AntiSec's 2011 Stratfor hack and Lizard Squad's 2014 Christmas attack really did, who paid for the 'gifts', and a Christian white hat's verdict on stealing to give.">
+<meta name="twitter:image" content="https://malcolm1014.github.io/savvy-blog/posts/merry-lulzxmas/assets/cover.png">
+
+<style>
+  :root{
+    --bg:#f8fafc; --fg:#0f172a; --muted:#475569; --rule:#e2e8f0;
+    --accent:#2563eb; --card:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8; --rule:#1e293b; --accent:#60a5fa; --card:#0f172a; }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.7; font-size:18px;
+  }
+  .hero{
+    background:#0b1220 url('assets/cover.png') center/cover no-repeat;
+    aspect-ratio:1200/630; width:100%;
+  }
+  main{max-width:720px; margin:0 auto; padding:40px 20px 80px;}
+  .kicker{color:var(--accent); font-weight:700; letter-spacing:.08em; font-size:.8rem; text-transform:uppercase; margin:0 0 8px;}
+  h1{font-size:1.9rem; line-height:1.25; margin:0 0 6px;}
+  .dek{font-size:1.05rem; color:var(--muted); font-style:italic; margin:0 0 10px;}
+  .byline{color:var(--muted); font-size:.95rem; margin:0 0 32px;}
+  h2{font-size:1.35rem; margin:44px 0 12px; border-bottom:1px solid var(--rule); padding-bottom:8px;}
+  h3{font-size:1.08rem; margin:28px 0 10px; color:var(--fg);}
+  p{margin:0 0 18px;}
+  ul,ol{margin:0 0 18px; padding-left:22px;}
+  li{margin-bottom:8px;}
+  hr{border:none; border-top:1px solid var(--rule); margin:32px 0;}
+  strong{color:var(--fg);}
+  em{color:var(--fg);}
+  a{color:var(--accent); word-break:break-word;}
+  .abstract{
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent);
+    border-radius:8px; padding:20px 22px; margin:0 0 32px; font-size:.98rem;
+  }
+  .abstract p{margin:0 0 12px;}
+  .abstract p:last-child{margin-bottom:0;}
+  blockquote{
+    margin:0 0 18px; padding:14px 20px; border-left:3px solid var(--accent);
+    background:var(--card); border-radius:0 8px 8px 0; font-style:italic;
+  }
+  blockquote p{margin:0;}
+  table{width:100%; border-collapse:collapse; margin:0 0 18px; font-size:.88rem; display:block; overflow-x:auto;}
+  th,td{border:1px solid var(--rule); padding:9px 11px; text-align:left; vertical-align:top;}
+  th{background:var(--card); font-weight:600;}
+  .refs{font-size:.85rem; color:var(--muted); padding-left:26px;}
+  .refs li{margin-bottom:10px; word-break:break-word;}
+  .tiers h3{margin-top:22px;}
+  .note{
+    background:var(--card); border:1px solid var(--rule); border-radius:8px;
+    padding:18px 20px; margin:0 0 18px; font-size:.92rem; color:var(--muted);
+  }
+  .cta{
+    margin-top:48px; padding:24px; border:1px solid var(--rule); border-radius:10px;
+    background:var(--card);
+  }
+  .cta p{margin:0 0 14px;}
+  footer{color:var(--muted); font-size:.85rem; text-align:center; padding:24px 20px 40px;}
+  figure{margin:30px 0 10px;}
+  figure img{width:100%; max-width:640px; display:block; margin:0 auto; border-radius:8px; border:1px solid var(--rule); background:#fff;}
+  figcaption{font-size:.9rem; color:var(--muted); margin-top:10px;}
+  sup a{text-decoration:none; font-weight:600;}
+  .rule-box{background:var(--card); border:2px solid var(--accent); border-radius:10px; padding:18px 22px; margin:0 0 22px;}
+  .rule-box p{margin:0 0 10px;} .rule-box p:last-child{margin-bottom:0;}
+  .example{background:var(--card); border:1px dashed var(--rule); border-radius:8px; padding:16px 20px; margin:0 0 22px;}
+  .example p:last-child{margin-bottom:0;}
+</style>
+</head>
+<body>
+
+<div class="hero" role="img" aria-label="Merry LulzXmas? The Christmas gifts someone else paid for. A wrapped present with a broken padlock and a tag reading Paid by someone else."></div>
+
+<main>
+  <p><a href="../../">&larr; All articles</a></p>
+  <p class="kicker">Savvy Security LLC &middot; Hacker History &amp; Ethics</p>
+  <h1>Merry LulzXmas? The Christmas Gifts Someone Else Paid For</h1>
+  <p class="dek">In 2011, hackers "donated" stolen card money to charity and called it LulzXmas. In 2014, Lizard Squad knocked out PlayStation and Xbox on Christmas morning and said it sent kids back to their families. A Christian white hat looks at what really happened, who really paid, and whether a stolen gift can ever save a child's Christmas.</p>
+  <p class="byline">By Malcolm R. Smith &mdash; Savvy Security LLC &middot; December 23, 2026</p>
+
+  <div class="abstract">
+    <p><strong>The short version.</strong> The story many of us remember goes like this: hacker crews stole from big corporations at Christmas, gave the loot away like Robin Hood, and reminded everyone that the holiday is about family. The record from the time tells a different story.</p>
+    <ul style="margin-bottom:12px">
+      <li><strong>LulzSec</strong> was a 2011 group that called it quits in June 2011. Its leader, Sabu, was already working for the FBI by August.<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref11">[11]</a></sup></li>
+      <li><strong>"LulzXmas"</strong> was the December 2011 hack of the intelligence firm Stratfor by <strong>AntiSec</strong>, an offshoot of LulzSec and Anonymous. About 60,000 stolen cards were used for more than $700,000 in fraudulent charges, including "donations" to the Red Cross, CARE and Save the Children.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref6">[6]</a></sup><sup><a href="#ref7">[7]</a></sup></li>
+      <li>The cards belonged to <strong>individual people</strong>, not to a corporation. The charities offered refunds. I found no record of any poor child getting any present.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref4">[4]</a></sup></li>
+      <li><strong>Lizard Squad</strong> was a different crew, three years later. On Christmas Day 2014 it flooded PlayStation Network and Xbox Live, then said it had "forced a couple of kids to spend their time with their families."<sup><a href="#ref15">[15]</a></sup><sup><a href="#ref19">[19]</a></sup> The attack turned out to be an advertisement for a paid attack service.<sup><a href="#ref21">[21]</a></sup></li>
+    </ul>
+    <p>My verdict, argued below from both sides: a gift bought with stolen property is a real crime with real victims, and it doesn't save Christmas. It moves the cost onto someone who never agreed to pay it.</p>
+  </div>
+
+  <h2>Why a white hat should care about an old Christmas prank</h2>
+  <p>Fifteen years on, LulzXmas still gets passed around as folklore: the hackers who "robbed the rich to give to the poor" at Christmas. Folklore is how a lot of young people first meet our field. If the first hacker story you ever hear says that stealing is fine when the cause is good and the victim is a corporation, you've been handed a bad threat model and a bad moral one at the same time.</p>
+  <p>So this article does three things. First, it sets out what actually happened, with dates, quotes and the court record. Second, it stages a fair debate on the question underneath the folklore: if stolen corporate goods end up as a present for a poor child, is that a real crime with a real victim, or did someone save a kid's Christmas? Third, it gives a Christian answer, from someone who hacks for a living on the defending side.</p>
+  <p>Nothing here explains how any of these attacks were carried out. This is history and ethics, not a how-to.</p>
+
+  <figure>
+    <img src="assets/fig-timeline.svg" alt="Timeline from LulzSec's founding in May 2011 through the December 2011 Stratfor hack, the 2012 arrests, Lizard Squad's Christmas 2014 attack and the convictions that followed, ending April 2024.">
+    <figcaption>The record, 2011 to 2024. LulzSec, AntiSec and Lizard Squad were three different things, years apart. <span class="credit">Illustration: Savvy Security LLC, from the sources below.</span></figcaption>
+  </figure>
+
+  <h2>Part 1: The groups, untangled</h2>
+  <h3>LulzSec: fifty days in the spring of 2011</h3>
+  <p>According to the U.S. Justice Department, "Lulz Security," or LulzSec, was formed in May 2011 by four hackers who had already been part of Anonymous operations: Ryan Ackroyd, Jake Davis, Darren Martyn and Hector Xavier Monsegur, known as Sabu. Its targets included PBS, Sony Pictures Entertainment and the game publisher Bethesda Softworks.<sup><a href="#ref6">[6]</a></sup></p>
+  <p>On June 20, 2011, LulzSec and Anonymous announced "Operation Anti-Security," a joint campaign against governments and banks that became known as AntiSec.<sup><a href="#ref12">[12]</a></sup> Five days later LulzSec announced it was done:</p>
+  <blockquote><p>"Our planned 50 day cruise has expired, and we must now sail into the distance."<br>&mdash; LulzSec farewell statement, June 25, 2011<sup><a href="#ref11">[11]</a></sup></p></blockquote>
+  <p>The same statement said the group had acted "just because we could."<sup><a href="#ref11">[11]</a></sup> Remember that line. It's the honest motive underneath most of what follows.</p>
+  <p>What nobody outside the FBI knew yet: Sabu had been caught. He pleaded guilty in secret on August 15, 2011, to a 12-count information and became a government informant.<sup><a href="#ref6">[6]</a></sup> When a judge later sentenced him to time served, the Justice Department said he had helped identify and arrest eight co-conspirators and helped prevent or limit more than 300 attacks.<sup><a href="#ref10">[10]</a></sup> So by the time "LulzXmas" happened, the most famous name in the "lulz" scene was working for the other side.</p>
+
+  <h3>AntiSec and "LulzXmas": the Stratfor hack, December 2011</h3>
+  <p>Stratfor (Strategic Forecasting Inc.) was a subscription intelligence firm in Austin, Texas. On Christmas Eve and Christmas Day 2011, AntiSec started dumping its customer data online, with the greeting "Merry LulzXMas."<sup><a href="#ref1">[1]</a></sup> The Associated Press reported the group's own words at the time:</p>
+  <blockquote><p>"Not as many as you expected? Worry not, fellow pirates and robin hoods. These are just the `A's."<br>&mdash; AntiSec file message, reported by AP, December 25, 2011<sup><a href="#ref1">[1]</a></sup></p></blockquote>
+  <p>That "robin hoods" line is where the folklore comes from. The group promised "enough targets lined up to extend the fun fun fun of LulzXmas through the entire next week," and posted images of donation receipts, one reading "Thank you! Defense Intelligence Agency."<sup><a href="#ref1">[1]</a></sup></p>
+  <p>The size of it, from the record:</p>
+  <table>
+    <tr><th>What</th><th>Figure</th><th>Source</th></tr>
+    <tr><td>Subscriber and client accounts taken</td><td>about 860,000</td><td>U.S. DOJ<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref7">[7]</a></sup></td></tr>
+    <tr><td>Credit card users whose data was stolen</td><td>about 60,000</td><td>U.S. DOJ<sup><a href="#ref7">[7]</a></sup></td></tr>
+    <tr><td>Fraudulent charges made with those cards</td><td>more than $700,000</td><td>U.S. DOJ; FBI testimony<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref7">[7]</a></sup></td></tr>
+    <tr><td>Unique card numbers in the first leak (names A to M)</td><td>50,277, of which 9,651 not expired</td><td>Identity Finder, via NPR<sup><a href="#ref3">[3]</a></sup></td></tr>
+    <tr><td>Stratfor's reported losses</td><td>almost $2 million</td><td>SiliconANGLE<sup><a href="#ref5">[5]</a></sup></td></tr>
+    <tr><td>Company emails later published by WikiLeaks</td><td>more than 5 million</td><td>NPR, Feb. 27, 2012<sup><a href="#ref13">[13]</a></sup></td></tr>
+  </table>
+  <p>An FBI agent told a federal judge the unauthorized charges ran from December 6, 2011, to early February 2012.<sup><a href="#ref5">[5]</a></sup> In other words, the "gifts" weren't a single burst of Christmas generosity. They were part of weeks of ordinary card fraud.</p>
+  <p>One member using the name AnonymousAbu claimed more than 90,000 cards had been used to "steal a million dollars." AP noted that claim couldn't be verified.<sup><a href="#ref1">[1]</a></sup> The Justice Department figures above are the ones to trust.</p>
+  <p>For defenders, two technical details matter. According to AntiSec, as reported by Quinn Norton and summarized in Computerworld, Stratfor kept customer data unencrypted and had stored card security codes, which the card brands forbid.<sup><a href="#ref2">[2]</a></sup> And roughly half the leaked password hashes were easy to crack.<sup><a href="#ref3">[3]</a></sup> A company that sold intelligence analysis had broken one of the most basic rules of handling payment data. That doesn't excuse the theft. It does explain why the theft was so easy to turn into fraud.</p>
+
+  <h3>The informant in the room</h3>
+  <p>The man convicted of the Stratfor hack was Jeremy Hammond of Chicago, arrested on March 5, 2012, the day before the Justice Department announced charges against him and five others tied to LulzSec and revealed that Sabu had been cooperating.<sup><a href="#ref6">[6]</a></sup> Hammond pleaded guilty to one count of conspiracy to engage in computer hacking. On November 15, 2013, he was sentenced to 10 years in prison.<sup><a href="#ref7">[7]</a></sup></p>
+  <p>Here the story gets uncomfortable for everyone. Hammond's side says Sabu, then an FBI informant, steered him toward targets. Dark Reading reported in October 2013 that Sabu directed Hammond to upload the stolen Stratfor data to a server that was really controlled by the FBI.<sup><a href="#ref9">[9]</a></sup> That's the reporter's account of Hammond's position; I couldn't find a public FBI statement confirming or denying it. Hammond put it this way in a statement quoted in that article:</p>
+  <blockquote><p>"Sabu was used to build cases against a number of hackers, including myself."<br>&mdash; Jeremy Hammond, 2013<sup><a href="#ref9">[9]</a></sup></p></blockquote>
+  <p>He also told the court: "For each of these hacks, I knew what I was doing was wrong."<sup><a href="#ref9">[9]</a></sup> Judge Loretta Preska was blunt at sentencing:</p>
+  <blockquote><p>"These are not the actions of Martin Luther King, Nelson Mandela &hellip; or even Daniel Ellsberg. There's nothing high minded or public-spirited about causing mayhem."<br>&mdash; Chief U.S. District Judge Loretta A. Preska, November 15, 2013<sup><a href="#ref8">[8]</a></sup></p></blockquote>
+  <p>Hold on to both of those quotes for Part 4. If the informant account is accurate, then "do evil that good may come" wasn't only the hackers' error. A government that lets a crime run to catch the criminals is making the same bet.</p>
+
+  <h3>Lizard Squad: Christmas morning, 2014</h3>
+  <p>Lizard Squad wasn't LulzSec and had nothing to do with Stratfor. Brian Krebs described its members as fame-seeking young people who wanted to emulate LulzSec.<sup><a href="#ref17">[17]</a></sup></p>
+  <p>On the morning of December 25, 2014, PlayStation Network and Xbox Live went down under a distributed denial-of-service attack, a flood of junk traffic, right as families were unwrapping new consoles. Lizard Squad claimed it on Twitter and demanded retweets: "10,00RTS and we will stop smacking #Xbox and #PSN offline."<sup><a href="#ref15">[15]</a></sup> Krebs quoted the group's own chat about the point of it all: "it would be amusing to annoy and disappoint people."<sup><a href="#ref16">[16]</a></sup></p>
+  <p>Then came the line I suspect most of us remember as "they reminded people that Christmas is about family." A member calling himself "Ryan," later identified by Krebs as the Finnish teenager Julius Kivimäki,<sup><a href="#ref17">[17]</a></sup> told Sky News:</p>
+  <blockquote><p>"I might have forced a couple of kids to spend their time with their families instead of playing games."<br>&mdash; "Ryan" of Lizard Squad, Sky News interview, reported December 29, 2014<sup><a href="#ref19">[19]</a></sup></p></blockquote>
+  <p>He also said, "It is sort of a game for us I have to admit," and that the attack was "mostly to raise awareness &ndash; to amuse ourselves."<sup><a href="#ref20">[20]</a></sup></p>
+  <p>The "family" line was an excuse offered after the fact, not a mission statement. Here's what the record says happened next:</p>
+  <ul>
+    <li><strong>The "Christmas miracle."</strong> Kim Dotcom, founder of the MEGA file service, gave the group 3,000 premium MEGA vouchers<sup><a href="#ref18">[18]</a></sup> (worth roughly $300,000, by Krebs's estimate<sup><a href="#ref17">[17]</a></sup>) and tweeted, "A Christmas Miracle. How @MegaPrivacy saved @Xbox &amp; @PlayStation from the @LizardMafia attack." A day later: "I tried my best to get Xbox &amp; Playstation back online. Sorry that so many of you are still suffering outages."<sup><a href="#ref14">[14]</a></sup> PlayStation Network stayed down well after the vouchers changed hands.<sup><a href="#ref15">[15]</a></sup></li>
+    <li><strong>The product launch.</strong> In January 2015 the group's "Lizard Stresser" attack-for-hire service turned out to run on hacked home routers, and the group itself called the Christmas attack a marketing stunt.<sup><a href="#ref21">[21]</a></sup> The Christmas outage was an ad.</li>
+    <li><strong>The aftermath.</strong> In July 2015 a Finnish court convicted Kivimäki, then 17, of 50,700 counts of aggravated computer break-ins and gave him a two-year suspended sentence.<sup><a href="#ref22">[22]</a></sup> On April 30, 2024, he was sentenced to six years and three months in prison for hacking the Finnish psychotherapy provider Vastaamo, leaking patients' therapy notes and trying to extort them.<sup><a href="#ref23">[23]</a></sup></li>
+  </ul>
+  <p>The teenager who said he sent kids back to their families went on to blackmail people over their therapy sessions. That's the arc of "it's just for the lulz."</p>
+
+  <figure>
+    <img src="assets/fig-lizard-christmas.svg" alt="Diagram of the Christmas 2014 attack: hacked home routers flood PlayStation Network and Xbox Live, children with new consoles cannot play, Kim Dotcom hands the attackers 3,000 MEGA vouchers, and the attack turns out to advertise a DDoS-for-hire service. Nobody gave gifts.">
+    <figcaption>Christmas 2014, at a high level. The only presents that changed hands went to the attackers. <span class="credit">Illustration: Savvy Security LLC, from Krebs, TechCrunch and ABC News reporting, 2014&ndash;2015.</span></figcaption>
+  </figure>
+
+  <h2>Part 2: Who actually paid for the "gifts"</h2>
+  <p>Now to the heart of the folklore: the giving. Every account I could find from the time describes the same thing. Stolen Stratfor cards were charged with donations to large charities. Nobody stole toys from a corporation and handed them to a poor child.</p>
+  <p>The Associated Press found one of the people whose card was used. Allen Barr of Austin, Texas, saw about $700 go out in his name:</p>
+  <blockquote><p>"It was all charities, the Red Cross, CARE, Save the Children. &hellip; It made me feel terrible. It made my wife feel terrible. We had to close the account."<br>&mdash; Allen Barr, to the Associated Press, December 25, 2011<sup><a href="#ref1">[1]</a></sup></p></blockquote>
+  <p>Another victim, Cody Sultenfuss, said simply: "They took money I did not have. &hellip; I am not rich."<sup><a href="#ref1">[1]</a></sup></p>
+  <p>The charities didn't keep the money. Three days after Christmas, the Chronicle of Philanthropy reported that both the American Red Cross and CARE were investigating. A Red Cross spokeswoman said, "We're happy to work with anyone to make sure they're refunded." A CARE spokeswoman said CARE would "work with any Stratfor hacking victims who did not intend to give to CARE to assure they get reimbursed."<sup><a href="#ref4">[4]</a></sup> The security researcher Mikko Hypp&ouml;nen warned at the time that the charities would be hurt, not helped, because disputed charges turn into chargebacks and possible penalties.<sup><a href="#ref2">[2]</a></sup></p>
+  <p>Stratfor's customers were later offered a class settlement: one free month of Stratfor's subscription (valued at $30), an e-book (valued at $13), and credit monitoring for those who asked.<sup><a href="#ref24">[24]</a></sup> Stratfor's own response to the February 2012 WikiLeaks release called it a "deplorable, unfortunate &mdash; and illegal &mdash; breach of privacy."<sup><a href="#ref13">[13]</a></sup></p>
+
+  <figure>
+    <img src="assets/fig-who-paid.svg" alt="Flow chart of one stolen Stratfor card: the card belongs to a person, AntiSec charges donations to charities, the cardholder disputes them, the bank reverses the charge, the charity refunds and may pay fees, and Stratfor and its customers carry the rest. No source records a gift reaching a poor child.">
+    <figcaption>Follow the money from one stolen card. Every step ends with a real person or charity paying. <span class="credit">Illustration: Savvy Security LLC, from AP, the Chronicle of Philanthropy, Computerworld, the U.S. DOJ and SiliconANGLE.</span></figcaption>
+  </figure>
+
+  <div class="rule-box">
+    <p><strong>Where the popular story and the record part ways</strong></p>
+    <ul style="margin-bottom:0">
+      <li><strong>Popular story:</strong> LulzSec and Lizard Squad ran LulzXmas together. <strong>Record:</strong> AntiSec ran it in 2011; LulzSec had disbanded in June; Lizard Squad came three years later.</li>
+      <li><strong>Popular story:</strong> they stole from a corporation. <strong>Record:</strong> they stole from about 60,000 individual cardholders who happened to be a company's customers.</li>
+      <li><strong>Popular story:</strong> poor children got presents. <strong>Record:</strong> large charities got card charges they then offered to refund. I found no record of a child receiving anything.</li>
+      <li><strong>Popular story:</strong> Lizard Squad reminded people Christmas is about family. <strong>Record:</strong> one member said so after the fact, while the group was advertising an attack-for-hire service built on hacked home routers.</li>
+    </ul>
+  </div>
+
+  <h2>Part 3: The debate</h2>
+  <p>History settles what happened. It doesn't settle the question underneath it, which is worth taking seriously on its own terms. So let's make the strongest version of the scenario people imagine:</p>
+  <div class="example">
+    <p><em>A hacker steals merchandise or money from a huge retail corporation and uses it to buy Christmas presents for a child whose family can't afford any. The child never knows. The corporation's insurance covers the loss. Is that a real crime with a real victim, or did someone save a kid's Christmas?</em></p>
+  </div>
+  <p>Here is the best case on each side, as fairly as I can make it.</p>
+
+  <h3>The case that it saved a kid's Christmas</h3>
+  <p><strong>1. The loss is spread so thin it's invisible.</strong> A multinational writes off a few hundred dollars without noticing. A seven-year-old with nothing under the tree notices very much. If ethics is about weighing harms, the scale isn't close.</p>
+  <p><strong>2. The child is innocent.</strong> Whatever the hacker did, the kid who opens the box did nothing wrong. Taking the present back would punish the one person in the story with no guilt at all.</p>
+  <p><strong>3. Christian tradition itself says need makes things common.</strong> This is the strongest argument, and it comes from inside the Church. Thomas Aquinas, the great medieval theologian, asked whether it is lawful to steal through stress of need. His answer: when need is so urgent and manifest that there is no other remedy, a person may take another's property to meet it, "nor is this properly speaking theft or robbery." He adds that "in a case of a like need a man may also take secretly another's property in order to succor his neighbor in need."<sup><a href="#ref25">[25]</a></sup> Scripture also shows some sympathy: "Men do not despise a thief, if he steal to satisfy his soul when he is hungry" (Proverbs 6:30, KJV).</p>
+  <p><strong>4. The system is the bigger thief.</strong> Augustine tells the story of a captured pirate who answers Alexander the Great: "because I do it with a petty ship, I am called a robber," while Alexander, doing the same with a great fleet, is called emperor. "Justice being taken away," Augustine asks, "what are kingdoms but great robberies?"<sup><a href="#ref26">[26]</a></sup> If powerful institutions take from the poor through unjust means, the argument goes, taking a little back isn't theft but correction. That's the AntiSec self-image exactly: "fellow pirates and robin hoods."</p>
+
+  <h3>The case that it is a real crime with real victims</h3>
+  <p><strong>1. Someone always pays, and it's rarely the CEO.</strong> "The corporation" is an abstraction. In the one real LulzXmas we have records for, the cards belonged to people like Allen Barr and Cody Sultenfuss. In the imagined retail case, losses land on store workers blamed for shrink, on customers through prices, on insurance pools everyone pays into, and on the charity or merchant stuck with a chargeback. The Stratfor record shows exactly this: the "gift" bounced back through banks and charities, and the people at the end of the chain were not rich.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup><sup><a href="#ref4">[4]</a></sup></p>
+  <p><strong>2. Innocent is not the same as rightful.</strong> The child carries no guilt. That's true and it matters. But the present is still someone else's property. Under U.S. law, receiving stolen property generally requires knowing it was stolen, so a child who doesn't know has committed nothing. The adult who arranged it has committed two things: the theft, and the decision to make a child the unknowing holder of it.</p>
+  <p><strong>3. A toy is not bread.</strong> Aquinas's rule is narrow on purpose. It covers urgent, manifest need with no other remedy, the kind of need where a person might die. A Christmas present, however precious, is not that. And there is almost always another remedy: churches, Toys for Tots, Angel Tree, neighbors. Even Proverbs, right after its sympathy for the hungry thief, adds: "But if he be found, he shall restore sevenfold; he shall give all the substance of his house" (Proverbs 6:31, KJV). Sympathy for the motive, full restitution for the act.</p>
+  <p><strong>4. Two wrongs make two sets of victims.</strong> Augustine's pirate is a charge against unjust power, not a license for piracy. Augustine tells the story to condemn both of them. Exposing a corporation's sins doesn't make new theft clean, any more than Stratfor's sloppy card storage made AntiSec's fraud acceptable.</p>
+
+  <figure>
+    <img src="assets/fig-ledger.svg" alt="Two columns. It saved a kid's Christmas: a corporation can absorb it, the child is innocent, need makes things common, the system is the real thief. It is a real crime with real victims: someone always pays, innocent is not the same as rightful, a toy is not bread, two wrongs make two victims. Verdict: a real crime with real victims.">
+    <figcaption>The moral ledger, side by side. <span class="credit">Illustration: Savvy Security LLC.</span></figcaption>
+  </figure>
+
+  <h2>Part 4: A Christian white hat's verdict</h2>
+  <p>I write as a Christian who works on the defending side of security. The ethic I'm using is the classical Christian one: the Ten Commandments, read the way Jesus and Paul read them, as the shape of love for your neighbor. "Love worketh no ill to his neighbour: therefore love is the fulfilling of the law" (Romans 13:10, KJV). Augustine and Aquinas are guides here, not the final word; Scripture is. All quotations are from the King James Version.</p>
+
+  <h3>1. The commandment is short for a reason</h3>
+  <p>"Thou shalt not steal" (Exodus 20:15). It doesn't add "unless the owner is large" or "unless the cause is good." The commandment protects the neighbor, and as the Stratfor record shows, behind every "corporation" stands a neighbor: a cardholder, a cashier, a donor, a charity worker processing refunds the week after Christmas.</p>
+
+  <h3>2. You can't give what isn't yours</h3>
+  <p>When King David was offered a threshing floor and oxen for free so he could make an offering, he refused: "neither will I offer burnt offerings unto the LORD my God of that which doth cost me nothing" (2 Samuel 24:24). A gift is something that costs the giver. A present paid for with someone else's card costs the giver nothing and the victim everything. It isn't generosity. It's a transfer of loss with a bow on it.</p>
+  <p>God says it outright: "For I the LORD love judgment, I hate robbery for burnt offering" (Isaiah 61:8). That verse could be printed on every LulzXmas donation receipt. A Red Cross donation made with Allen Barr's card is robbery for burnt offering.</p>
+
+  <h3>3. Good ends don't clean evil means</h3>
+  <p>Paul was accused of teaching exactly the LulzXmas logic, and he answered sharply: "And not rather, (as we be slanderously reported, and as some affirm that we say,) Let us do evil, that good may come? whose damnation is just" (Romans 3:8). This cuts in every direction. It applies to the hacktivist who steals to give, to the attacker who says he knocked out Christmas to "raise awareness," and, if the informant account is accurate, to any agency that lets a crime run so it can make an arrest later.</p>
+
+  <h3>4. Aquinas's exception doesn't stretch this far</h3>
+  <p>I take the "need makes things common" argument seriously, because it's true within its limits. A starving person taking bread isn't who we're talking about. LulzXmas wasn't a hungry person meeting urgent need with no other remedy. It was well-fed hackers charging strangers' cards for publicity, with plenty of lawful remedies in reach. Aquinas's own conditions rule it out. And Proverbs, even when it pities the hungry thief, still requires him to restore sevenfold.</p>
+
+  <h3>5. The Christian way to fix a theft is restitution, and then real giving</h3>
+  <p>The best Christmas story about a thief isn't LulzXmas. It's Zacchaeus, the tax collector who'd been skimming from his neighbors for years. When Jesus came to his house, he didn't announce a charity drive funded by his victims. He said: "Behold, Lord, the half of my goods I give to the poor; and if I have taken any thing from any man by false accusation, I restore him fourfold" (Luke 19:8). He gave from his own goods, and he paid back what he took, with interest.</p>
+  <p>Paul gives the same pattern for anyone with a past like Hammond's or Kivimäki's: "Let him that stole steal no more: but rather let him labour, working with his hands the thing which is good, that he may have to give to him that needeth" (Ephesians 4:28). Notice the order. Stop stealing. Work. Then give, from what you earned. That's the white hat path in one verse. Our field even has a version of it: people who once broke in now get paid, legally, to help companies close the doors, and can give from honest wages.</p>
+
+  <h3>6. On Lizard Squad and the children</h3>
+  <p>Of everything here, the Christmas 2014 attack troubles me most, because its target was children's joy. Jesus kept His strongest warning for people who harm little ones (Luke 17:2), and He welcomed children on their own terms: "Suffer little children, and forbid them not, to come unto me" (Matthew 19:14). A group that ruins a kid's first morning with a new console, and then claims credit for "forcing" him to spend time with his family, isn't preaching. It's mocking.</p>
+  <p>And yet the line they hid behind is true. Christmas is about family, and more than that, it's about a Gift nobody stole: "For unto you is born this day in the city of David a Saviour, which is Christ the Lord" (Luke 2:11). The wise men opened "their treasures," their own, and gave (Matthew 2:11). The Father gave His own Son. Every real Christmas gift is a small echo of that: freely given, and costly to the giver.</p>
+
+  <h3>The verdict</h3>
+  <div class="rule-box">
+    <p><strong>A gift bought with stolen property is a real crime with real victims.</strong> It doesn't save a child's Christmas. It hides the cost of that Christmas on someone else's bill.</p>
+    <p>The child is innocent and should be loved, not blamed. The thief owes restitution. And anyone who wants to save a poor kid's Christmas has a better way open to them every December: give what's yours.</p>
+  </div>
+
+  <h2>Part 5: What defenders should take from it</h2>
+  <p>For the advanced readers, here's the professional side, kept at the level of lessons rather than methods.</p>
+  <ul>
+    <li><strong>Don't keep what you don't need.</strong> Stratfor reportedly kept card security codes that should never have been stored. Data you never keep can't be "donated" by anyone.<sup><a href="#ref2">[2]</a></sup> PCI DSS has prohibited storing card verification codes after authorization for years.</li>
+    <li><strong>Hash passwords like it matters.</strong> About half the Stratfor password hashes were easy to crack.<sup><a href="#ref3">[3]</a></sup> Use a slow, salted password hashing algorithm and require multi-factor sign-in.</li>
+    <li><strong>Charities and merchants are fraud targets too.</strong> Donation pages are a classic place to test stolen cards. If you run one, watch for bursts of small or unusual donations and talk to your payment processor about card-testing controls.</li>
+    <li><strong>Don't pay attackers, even with vouchers.</strong> Kim Dotcom's "Christmas Miracle" rewarded the attackers and didn't restore the service.<sup><a href="#ref14">[14]</a></sup><sup><a href="#ref15">[15]</a></sup> Paying, in cash or in kind, funds the next attack.</li>
+    <li><strong>Your router is someone else's weapon.</strong> The Lizard Stresser ran on hacked home routers.<sup><a href="#ref21">[21]</a></sup> Change default passwords, keep firmware updated, and replace devices that no longer get security updates. Holiday traffic peaks are exactly when big DDoS attacks show up, so plan capacity and upstream mitigation before December, not during it.</li>
+    <li><strong>Watch who your "insider" is working for.</strong> The Sabu story is a reminder that in any underground crew, someone may be cooperating with police, and that operations built on "lulz" leave a long trail of evidence.<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref10">[10]</a></sup></li>
+  </ul>
+
+  <div class="cta">
+    <p><strong>The one-sentence version:</strong> LulzXmas didn't give poor kids anything; it charged strangers' cards and called it charity, and the only honest way to give at Christmas is to give what's yours.</p>
+    <p style="margin-bottom:0">If you want to make a real difference this week, find a local toy drive or Angel Tree near you, give from your own pocket, and then go hug your family. Merry Christmas from Savvy Security.</p>
+  </div>
+
+  <hr>
+
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li id="ref1">Associated Press (December 25, 2011). <em>Stratfor hack to fund Christmas donations</em>. CBS News. <a href="https://www.cbsnews.com/news/stratfor-hack-to-fund-christmas-donations" target="_blank" rel="noopener">cbsnews.com</a></li>
+    <li id="ref2">Jennings, R. (December 27, 2011). <em>Anonymous Antisec hacks STRATFOR in Lulzxmas operation</em>. Computerworld (IT Blogwatch). <a href="https://www.computerworld.com/article/1485426/anonymous-antisec-hacks-stratfor-in-lulzxmas-operation.html" target="_blank" rel="noopener">computerworld.com</a></li>
+    <li id="ref3">NPR, The Two-Way (December 27, 2011). <em>Here's How Much Data The 'Anonymous' Hacker Attack Exposed</em>. <a href="https://www.npr.org/sections/thetwo-way/2011/12/27/144342242/extent-of-anonymous-hacker-attack-on-security-firm-becoming-clear" target="_blank" rel="noopener">npr.org</a></li>
+    <li id="ref4">Perry, S. (December 28, 2011). <em>Charities That May Have Benefited From Hacking Seek to Make Refunds</em>. The Chronicle of Philanthropy. <a href="https://www.philanthropy.com/news/charities-that-may-have-benefited-from-hacking-seek-to-make-refunds/" target="_blank" rel="noopener">philanthropy.com</a></li>
+    <li id="ref5">SiliconANGLE (March 12, 2012). <em>AntiSec Christmas Stratfor hack cost $700,000 in credit card fraud</em>. Citing FBI Special Agent Milan Patel's testimony and SecurityWeek. <a href="https://siliconangle.com/2012/03/12/antisec-christmas-stratfor-hack-cost-700000-in-credit-card-fraud/" target="_blank" rel="noopener">siliconangle.com</a></li>
+    <li id="ref6">U.S. Attorney's Office, Southern District of New York (March 6, 2012). Press release 12-068 announcing charges against six hackers tied to Anonymous, LulzSec and AntiSec. <a href="https://www.justice.gov/archive/usao/nys/pressreleases/March12/ackroyd.html" target="_blank" rel="noopener">justice.gov</a></li>
+    <li id="ref7">U.S. Attorney's Office, Southern District of New York (November 15, 2013). Press release on the sentencing of Jeremy Hammond. <a href="https://www.justice.gov/usao/nys/pressreleases/November13/HammondJeremySentencingPR.php" target="_blank" rel="noopener">justice.gov</a></li>
+    <li id="ref8">Thomson, I. (November 15, 2013). <em>Judge throws book at Stratfor hacker with decade-long sentence</em>. The Register. <a href="https://www.theregister.com/2013/11/15/judge_throws_book_at_stratfor_hacker_with_decadelong_sentence" target="_blank" rel="noopener">theregister.com</a></li>
+    <li id="ref9">Schwartz, M. J. (October 3, 2013). <em>Stratfor Hacker: FBI Entrapment Shaped My Case</em>. Dark Reading. <a href="https://www.darkreading.com/cyberattacks-data-breaches/stratfor-hacker-fbi-entrapment-shaped-my-case" target="_blank" rel="noopener">darkreading.com</a></li>
+    <li id="ref10">U.S. Attorney's Office, Southern District of New York (May 27, 2014). Press release 14-156 on the sentencing of Hector Xavier Monsegur. <a href="https://www.justice.gov/usao/nys/pressreleases/May14/MonsegurHectorSentencingPR.php" target="_blank" rel="noopener">justice.gov</a></li>
+    <li id="ref11">Niccolai, J. (June 25, 2011). <em>LulzSec calls it quits after 50 days of mayhem</em>. CSO Online. <a href="https://www.csoonline.com/article/2128927/lulzsec-calls-it-quits-after-50-days-of--mayhem-.html" target="_blank" rel="noopener">csoonline.com</a></li>
+    <li id="ref12">Finocchiaro, P. (June 28, 2011). <em>The life and death of LulzSec</em>. Salon. <a href="https://www.salon.com/news/feature/2011/06/27/lulzsec_anonymous" target="_blank" rel="noopener">salon.com</a></li>
+    <li id="ref13">NPR, The Two-Way (February 27, 2012). <em>WikiLeaks Starts Posting Millions Of Security Firm Stratfor's Emails</em>. <a href="https://www.npr.org/sections/thetwo-way/2012/02/27/147491262/wikileaks-starts-posting-millions-of-security-firm-stratfors-emails" target="_blank" rel="noopener">npr.org</a></li>
+    <li id="ref14">Wyciślik-Wilson, S. (December 26, 2014). <em>PlayStation Network and Xbox Live hit by Christmas DDoS attack &mdash; Kim Dotcom saves the day [Update: not!]</em>. BetaNews. <a href="https://betanews.com/2014/12/26/playstation-network-and-xbox-live-hit-by-christmas-hack-attack-kim-dotcom-saves-the-day" target="_blank" rel="noopener">betanews.com</a></li>
+    <li id="ref15">Wollman, D. (December 25, 2014). <em>Xbox Live and PlayStation Network both down due to an apparent attack</em>. Engadget. <a href="https://www.engadget.com/2014-12-25-xbox-live-psn-down.html" target="_blank" rel="noopener">engadget.com</a></li>
+    <li id="ref16">Krebs, B. (December 26, 2014). <em>Cowards Attack Sony PlayStation, Microsoft xBox Networks</em>. KrebsOnSecurity. <a href="https://krebsonsecurity.com/2014/12/cowards-attack-sony-playstation-microsoft-xbox-networks/" target="_blank" rel="noopener">krebsonsecurity.com</a></li>
+    <li id="ref17">Krebs, B. (December 29, 2014). <em>Who's in the Lizard Squad?</em> KrebsOnSecurity. <a href="https://krebsonsecurity.com/2014/12/whos-in-the-lizard-squad/" target="_blank" rel="noopener">krebsonsecurity.com</a></li>
+    <li id="ref18">Newcomb, A. (December 26, 2014). <em>Kim Dotcom Plays Christmas Hero, Gets Lizard Squad to Stop</em>. ABC News. <a href="https://www.goodmorningamerica.com/news/story/kim-dotcom-plays-christmas-hero-lizard-squad-stop-27839327" target="_blank" rel="noopener">abcnews / goodmorningamerica.com</a></li>
+    <li id="ref19">ABC7 Chicago (December 29, 2014). <em>Alleged PSN, Xbox Live hacker shows face during TV interview</em>. Reporting the Sky News interview. <a href="https://abc7chicago.com/post/alleged-psn-xbox-hacker-shows-face-during-tv-interview/453982/" target="_blank" rel="noopener">abc7chicago.com</a></li>
+    <li id="ref20">Paganini, P. (December 28, 2014). <em>Lizard Squad reveals itself. What to learn from the attack?</em> Security Affairs. Quoting Joe Tidy's Sky News interview. <a href="https://securityaffairs.com/31565/cyber-crime/lizard-squad-interview.html" target="_blank" rel="noopener">securityaffairs.com</a></li>
+    <li id="ref21">Biggs, J. (January 9, 2015). <em>The Lizard Squad's "Lizard Stresser" Service Runs On Hacked Routers</em>. TechCrunch. <a href="https://techcrunch.com/2015/01/09/the-lizard-squads-lizard-stresser-service-runs-on-hacked-routers" target="_blank" rel="noopener">techcrunch.com</a></li>
+    <li id="ref22">Cluley, G. (July 9, 2015). <em>LizardSquad's teenage "Untouchable hacker God" convicted, but avoids imprisonment</em>. Bitdefender HOTforSecurity. <a href="https://www.bitdefender.com/en-au/blog/hotforsecurity/lizardsquads-teenage-untouchable-hacker-god-convicted-but-avoids-imprisonment" target="_blank" rel="noopener">bitdefender.com</a></li>
+    <li id="ref23">Krebs, B. (April 30, 2024). <em>Man Who Mass-Extorted Psychotherapy Patients Gets Six Years</em>. KrebsOnSecurity. <a href="https://krebsonsecurity.com/2024/04/man-who-mass-extorted-psychotherapy-patients-gets-six-years/" target="_blank" rel="noopener">krebsonsecurity.com</a></li>
+    <li id="ref24">Ragan, S. (June 28, 2012). <em>Stratfor to Settle Class Action Lawsuit With E-Books and Subscriptions</em>. SecurityWeek. <a href="https://www.securityweek.com/stratfor-settle-class-action-lawsuit-e-books-and-subscriptions/" target="_blank" rel="noopener">securityweek.com</a></li>
+    <li id="ref25">Thomas Aquinas. <em>Summa Theologiae</em>, II-II, Question 66, Article 7 ("Whether it is lawful to steal through stress of need?"). Trans. Fathers of the English Dominican Province (1920). <a href="https://www.newadvent.org/summa/3066.htm" target="_blank" rel="noopener">newadvent.org</a></li>
+    <li id="ref26">Augustine of Hippo. <em>The City of God</em>, Book IV, Chapter 4. Trans. Marcus Dods (1887). <a href="https://www.newadvent.org/fathers/120104.htm" target="_blank" rel="noopener">newadvent.org</a></li>
+    <li id="ref27"><em>The Holy Bible</em>, King James Version (1769 Oxford text). Exodus 20:15; 2 Samuel 24:24; Proverbs 6:30&ndash;31; Isaiah 61:8; Matthew 2:11; 19:14; Luke 2:11; 17:2; 19:8; Romans 3:8; 13:10; Ephesians 4:28.</li>
+  </ol>
+
+  <div class="note">
+    <p><strong>How to read the sources.</strong> Items 6, 7 and 10 are U.S. Justice Department records, the firmest facts here. Items 1 to 5, 8, 9 and 11 to 24 are news reports written at the time; where a figure comes from the hackers themselves (like the "million dollars" claim) or from one side of a dispute (like the FBI server account in item 9), the article says so. Items 25 to 27 are the theological sources for Part 4.</p>
+    <p style="margin-bottom:0"><strong>About the pictures.</strong> Every illustration is original to Savvy Security LLC and draws only on the sources above. No group logos, mugshots or news photos are reproduced; follow the links to see the period coverage itself.</p>
+  </div>
+
+</main>
+
+<footer>Savvy Security LLC · Malcolm R. Smith</footer>
+
+</body>
+</html>
