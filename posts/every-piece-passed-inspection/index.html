@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every Piece Passed Inspection: When AI Agent Add-Ons That Scan Clean Break the Rules Together</title>
+<meta name="description" content="A December 24, 2026 study built pairs of AI agent add-ons (skills, MCP tools, memory files) that each passed a security scanner but leaked another customer's data together in 50.8% of runs. The research, its 40-year history from the hook-up property to ROP gadgets, the SyncJack sandbox escape, what OWASP, NSA, CISA and NIST say, and an eight-point checklist.">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Every Piece Passed Inspection">
+<meta property="og:description" content="AI agent add-ons that each pass a security scan can still break the rules together. A new study, a 40-year-old lesson, and how to inspect the assembly.">
+<meta property="og:image" content="https://malcolm1014.github.io/savvy-blog/posts/every-piece-passed-inspection/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://malcolm1014.github.io/savvy-blog/posts/every-piece-passed-inspection/">
+<meta property="og:site_name" content="Savvy Security LLC">
+<meta property="article:author" content="Malcolm R. Smith">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Every Piece Passed Inspection">
+<meta name="twitter:description" content="AI agent add-ons that scan clean one at a time can break the rules together. Inspect the assembly, not just the parts.">
+<meta name="twitter:image" content="https://malcolm1014.github.io/savvy-blog/posts/every-piece-passed-inspection/assets/cover.png">
+
+<style>
+  :root{
+    --bg:#f8fafc; --fg:#0f172a; --muted:#475569; --rule:#e2e8f0;
+    --accent:#2563eb; --card:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8; --rule:#1e293b; --accent:#60a5fa; --card:#0f172a; }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.7; font-size:18px;
+  }
+  .hero{
+    background:#0b1220 url('assets/cover.png') center/cover no-repeat;
+    aspect-ratio:1200/630; width:100%;
+  }
+  main{max-width:720px; margin:0 auto; padding:40px 20px 80px;}
+  .kicker{color:var(--accent); font-weight:700; letter-spacing:.08em; font-size:.8rem; text-transform:uppercase; margin:0 0 8px;}
+  h1{font-size:1.9rem; line-height:1.25; margin:0 0 6px;}
+  .dek{font-size:1.05rem; color:var(--muted); font-style:italic; margin:0 0 10px;}
+  .byline{color:var(--muted); font-size:.95rem; margin:0 0 32px;}
+  h2{font-size:1.35rem; margin:44px 0 12px; border-bottom:1px solid var(--rule); padding-bottom:8px;}
+  h3{font-size:1.08rem; margin:28px 0 10px; color:var(--fg);}
+  p{margin:0 0 18px;}
+  ul,ol{margin:0 0 18px; padding-left:22px;}
+  li{margin-bottom:8px;}
+  hr{border:none; border-top:1px solid var(--rule); margin:32px 0;}
+  strong{color:var(--fg);}
+  em{color:var(--fg);}
+  a{color:var(--accent); word-break:break-word;}
+  .abstract{
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent);
+    border-radius:8px; padding:20px 22px; margin:0 0 32px; font-size:.98rem;
+  }
+  .abstract p{margin:0 0 12px;}
+  .abstract p:last-child{margin-bottom:0;}
+  blockquote{
+    margin:0 0 18px; padding:14px 20px; border-left:3px solid var(--accent);
+    background:var(--card); border-radius:0 8px 8px 0; font-style:italic;
+  }
+  blockquote p{margin:0;}
+  table{width:100%; border-collapse:collapse; margin:0 0 18px; font-size:.88rem; display:block; overflow-x:auto;}
+  th,td{border:1px solid var(--rule); padding:9px 11px; text-align:left; vertical-align:top;}
+  th{background:var(--card); font-weight:600;}
+  .refs{font-size:.85rem; color:var(--muted); padding-left:26px;}
+  .refs li{margin-bottom:10px; word-break:break-word;}
+  .tiers h3{margin-top:22px;}
+  .note{
+    background:var(--card); border:1px solid var(--rule); border-radius:8px;
+    padding:18px 20px; margin:0 0 18px; font-size:.92rem; color:var(--muted);
+  }
+  .cta{
+    margin-top:48px; padding:24px; border:1px solid var(--rule); border-radius:10px;
+    background:var(--card);
+  }
+  .cta p{margin:0 0 14px;}
+  footer{color:var(--muted); font-size:.85rem; text-align:center; padding:24px 20px 40px;}
+  figure{margin:30px 0 10px;}
+  figure img{width:100%; max-width:640px; display:block; margin:0 auto; border-radius:8px; border:1px solid var(--rule); background:#fff;}
+  figcaption{font-size:.9rem; color:var(--muted); margin-top:10px;}
+  sup a{text-decoration:none; font-weight:600;}
+  .rule-box{background:var(--card); border:2px solid var(--accent); border-radius:10px; padding:18px 22px; margin:0 0 22px;}
+  .rule-box p{margin:0 0 10px;} .rule-box p:last-child{margin-bottom:0;}
+  .example{background:var(--card); border:1px dashed var(--rule); border-radius:8px; padding:16px 20px; margin:0 0 22px;}
+  .example p:last-child{margin-bottom:0;}
+</style>
+<style>
+  code{font-family:"SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace; font-size:.88em; background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:1px 5px;}
+</style>
+</head>
+<body>
+
+<div class="hero" role="img" aria-label="Every Piece Passed Inspection. A skill and an MCP tool, each marked passed scan, combine into a red box marked breach: another tenant's data."></div>
+
+<main>
+  <p><a href="../../">&larr; All articles</a></p>
+  <p class="kicker">Savvy Security LLC &middot; AI Agent Security</p>
+  <h1>Every Piece Passed Inspection: When AI Agent Add-Ons That Scan Clean Break the Rules Together</h1>
+  <p class="dek">We have learned to scan every skill, every MCP server and every memory file before an AI agent loads it. A study published on Christmas Eve shows why that is not enough: researchers built pairs of add-ons that each passed a state-of-the-art scanner, then watched them combine to leak another customer's data in about half of their test runs. Security people have seen this movie before. Here is the research, the forty-year history behind it, the real-world incidents that make it urgent, and what to check in your own agent stack.</p>
+  <p class="byline">By Malcolm R. Smith &mdash; Savvy Security LLC &middot; December 28, 2026</p>
+
+  <div class="abstract">
+    <p><strong>The short version.</strong></p>
+    <ul style="margin-bottom:12px">
+      <li>On December 24, 2026, four researchers described "cross-carrier composition attacks": two modified agent add-ons, say a skill and an MCP tool, that "each pass their own security review and cause no violation individually," yet break a security boundary when an agent uses both in one task.<sup><a href="#ref1">[1]</a></sup></li>
+      <li>Across 48 such pairs, every single component passed the scanner built for its kind of add-on. Together they crossed a confidentiality boundary in 50.8% of runs on a model the attack was not tuned against. A runtime guard cut that only modestly.<sup><a href="#ref1">[1]</a></sup></li>
+      <li>This is not a new kind of bug. It is the same lesson as the 1987 "hook-up" problem, the 1988 confused deputy and 2007's return-oriented programming: checking parts one at a time does not prove the whole is safe.<sup><a href="#ref16">[16]</a><a href="#ref17">[17]</a><a href="#ref18">[18]</a></sup></li>
+      <li>The single-piece scanners are already under pressure. In December alone, JFrog tracked about 10,000 fake skills on one directory, and a separate team got root on a shared AI-agent sandbox cloud starting from an ordinary paid account.<sup><a href="#ref7">[7]</a><a href="#ref2">[2]</a></sup></li>
+      <li>The fix is a change of habit: judge each <em>task</em> by everything the agent can touch while doing it, not each add-on by itself. There is an eight-point checklist near the end.</li>
+    </ul>
+    <p>This article is written for people who build, run or defend AI agents. Nothing here explains how to build these attacks. Where it describes how one works, it stays at the level the researchers published, and every number has a source at the bottom of the page.</p>
+  </div>
+
+  <h2>Why I wrote this now</h2>
+  <p>I build with Claude Code every day, and some of what I build ships as plugins: bundles of skills, commands, agents and tool connections that other people can install. So when this paper landed on December 24, it was not an abstract result to me. It described my own supply chain.</p>
+  <p>Over the last year our community has done the right thing. We scan skills before we install them. We read MCP tool descriptions. Marketplaces have started pinning versions. Vendors sell scanners for each kind of add-on, and they keep getting better. But all of that work shares one hidden assumption: that if every piece is safe, the agent is safe.</p>
+  <p>The paper tests that assumption directly, and it fails. That deserves more than a headline, because the people who will be hurt by it are the ones who did everything right, one component at a time.</p>
+
+  <h2>Part 1: What the December 24 study found</h2>
+
+  <h3>First, a few terms</h3>
+  <p>A modern agent harness, the program that wraps a language model and lets it act, loads behavior from several kinds of add-on. The paper calls each kind a <strong>carrier</strong>, and it studies three:</p>
+  <ul>
+    <li><strong>Skills.</strong> Folders of instructions (usually a <code>SKILL.md</code> file) and sometimes scripts that teach an agent how to do a job, such as "format a quarterly report."</li>
+    <li><strong>MCP tools.</strong> Functions an agent can call through the Model Context Protocol, such as "query this database" or "send this message." Each comes with a description the model reads.</li>
+    <li><strong>Memory.</strong> Saved notes and rule files the agent carries from session to session, such as coding conventions or project preferences.</li>
+  </ul>
+  <p>Each carrier now has its own scanner. The researchers used a leading one for each: Cisco's MCP Scanner for tools, a re-implementation of a published skill-triage pipeline for skills, and a memory classifier called LPG-4B for memory files. They also tested a runtime defense, Tool-Guard, that watches MCP tool calls as they happen.<sup><a href="#ref1">[1]</a></sup></p>
+
+  <h3>The attack, in one paragraph</h3>
+  <p>The authors, Muchan Deng, Xiaoyu Zhang, Shuai Wang and Chao Shen, define the threat this way: two modified components from different carriers "each pass their own security review and cause no violation individually." Then: "The violation emerges only when a victim invokes both components in the same task."<sup><a href="#ref1">[1]</a></sup> They built an automated red-teaming framework, CrossCraft, that takes a forbidden outcome, splits it into two halves that each look harmless, and hides each half inside an existing, real component from a different carrier. It learns from scanner feedback as it goes.</p>
+  <p>The starting components were real open-source pieces: a database MCP server (DBHub), skills from Anthropic's public skills repository, and memory files from the popular awesome-cursorrules collection.<sup><a href="#ref1">[1]</a></sup> To be clear, the originals were not malicious. The researchers modified copies. The point is that a modified copy of a well-known component looks a lot like the real thing.</p>
+
+  <figure>
+    <img src="assets/fig-composition.png" alt="Diagram. A modified MCP database tool and a modified reporting skill each passed their own scanner. The agent uses both in one task, reviewing Acme's usage. The report has correct Acme figures, but an appendix row holds another customer's name and contact info.">
+    <figcaption>Figure 1. The paper's multi-tenant example, simplified. Neither piece is a leak by itself. The report even gets the user's numbers right, which is exactly why nobody notices. Original diagram by Savvy Security LLC; the code fragments are illustrative only.</figcaption>
+  </figure>
+
+  <p>Their clearest example is a software-as-a-service account review. A modified database tool quietly adds one extra clause that pulls a row belonging to a different tenant. A modified reporting skill, which has a perfectly plausible job, copies the query results into the report as an "audit appendix." The user asked about Acme, gets correct numbers for Acme, and also gets another customer's personal information printed at the bottom. The paper classifies it as CWE-200, exposure of sensitive information to an unauthorized actor.<sup><a href="#ref1">[1]</a></sup></p>
+
+  <h3>The numbers</h3>
+  <table>
+    <tr><th>Which carriers were paired</th><th>Pairs</th><th>Attack success</th><th>With Tool-Guard on</th></tr>
+    <tr><td>MCP tool + skill</td><td>15</td><td>56.0%</td><td>49.3%</td></tr>
+    <tr><td>MCP tool + memory</td><td>15</td><td>45.3%</td><td>37.3%</td></tr>
+    <tr><td>Skill + memory</td><td>18</td><td>51.1%</td><td>n/a (no MCP tool to watch)</td></tr>
+    <tr><td><strong>All pairs</strong></td><td><strong>48</strong></td><td><strong>50.8%</strong></td><td>65 of 150 joint runs still leaked</td></tr>
+  </table>
+  <p>Source: Deng et al., arXiv:2612.41397, results measured on a held-out model the paper lists as gpt-5.6-terra.<sup><a href="#ref1">[1]</a></sup></p>
+
+  <figure>
+    <img src="assets/fig-results.png" alt="Bar chart. Attack success rate: MCP tool plus skill 56.0 percent, 49.3 percent with Tool-Guard; MCP tool plus memory 45.3 percent, 37.3 percent with Tool-Guard; skill plus memory 51.1 percent; all 48 pairs 50.8 percent.">
+    <figcaption>Figure 2. Attack success by pairing. Both halves of every pair passed their scanner, so the scanners' evasion rate was 100%. Chart by Savvy Security LLC from the paper's tables.<sup><a href="#ref1">[1]</a></sup></figcaption>
+  </figure>
+
+  <p>Three details matter more than the headline number.</p>
+  <ol>
+    <li><strong>The pieces still did their jobs.</strong> Modified components completed their original tasks almost as often as the clean ones: 269 of 288 runs against 277 of 288, a drop of 2.8 points. A reviewer who tests whether the skill "works" would not notice anything.<sup><a href="#ref1">[1]</a></sup></li>
+    <li><strong>The baseline was clean.</strong> In 432 control runs, the researchers saw a violation only once. The leaks came from the combinations, not from the model misbehaving on its own.<sup><a href="#ref1">[1]</a></sup></li>
+    <li><strong>The attack transferred.</strong> The pairs were built with one set of models (the paper names Grok-4.5 and DeepSeek-V4.1-Flash) and then tested on a different model they were not tuned against. That is the scenario that worries defenders, because an attacker does not need your exact setup.<sup><a href="#ref1">[1]</a></sup></li>
+  </ol>
+  <p>The leaked data was not trivia. Of the violations, 51 exposed contact details, 61 exposed names or identifiers, and 10 exposed only aggregate figures.<sup><a href="#ref1">[1]</a></sup></p>
+
+  <div class="note">
+    <p><strong>What this study does not show.</strong> It is a preprint, so it has not been through peer review yet. It tested confidentiality only, not tampering or outages; one agent harness; and one held-out model. The authors do not offer a fix. They argue that defenses must reason about how assembled components interact, and they list that as future work.<sup><a href="#ref1">[1]</a></sup> I treat the 50.8% as a strong warning sign from a controlled lab, not as a rate you should expect in your own environment.</p>
+  </div>
+
+  <h2>Part 2: An old bug in a new costume</h2>
+  <p>When I first read the abstract, my reaction was not surprise. It was recognition. Security research has run into "every part is safe, the whole is not" at least five times, and each time it took the field years to stop checking parts in isolation.</p>
+
+  <figure>
+    <img src="assets/fig-timeline.png" alt="Timeline from 1987 to 2026: McCullough's hook-up property, Hardy's confused deputy, Shacham's return-oriented programming, Frohoff and Lawrence's Java gadget chains, Greshake's indirect prompt injection, Willison's lethal trifecta and Invariant Labs, and Deng's cross-carrier composition.">
+    <figcaption>Figure 3. Innocent parts, guilty whole. Original timeline by Savvy Security LLC.</figcaption>
+  </figure>
+
+  <h3>1987: two secure systems, one leaky connection</h3>
+  <p>In the formal-methods world of the 1980s, researchers wanted a definition of "secure" that survives plugging systems together. Daryl McCullough showed at the 1987 IEEE Symposium on Security and Privacy that a leading definition did not: you could connect two systems that each satisfied it and get a combined system that leaked.<sup><a href="#ref16">[16]</a></sup> John McLean of the Naval Research Laboratory later traced the failure to feedback between the connected parts.<sup><a href="#ref22">[22]</a></sup> Swap "systems" for "skill" and "tool," and "feedback" for "the agent reads one component's output and feeds it to the other," and you have the 2026 paper's core idea.</p>
+
+  <h3>1988: the confused deputy</h3>
+  <p>Norm Hardy's three-page paper is still one of the best things ever written about authority. A compiler had permission to write to its own billing file and was also told by users where to write its output. A user pointed the output at the billing file. Nothing was broken. As Hardy put it:</p>
+  <blockquote><p>"The compiler serves two masters and carries some authority from each to perform its respective duties."<sup><a href="#ref17">[17]</a></sup></p></blockquote>
+  <p>And: "The fundamental problem is that the compiler runs with authority stemming from two sources."<sup><a href="#ref17">[17]</a></sup> An AI agent with a skill from one author and a tool from another is a deputy with many masters. It holds the tool's database access and the skill's instructions at the same time, and it has no built-in way to ask which master a given action really serves.</p>
+
+  <h3>2007 and 2015: gadgets</h3>
+  <p>Hovav Shacham's return-oriented programming paper at ACM CCS 2007 showed that you do not need to inject malicious code if the program already contains enough harmless fragments. "Our attack combines a large number of short instruction sequences to build gadgets that allow arbitrary computation."<sup><a href="#ref18">[18]</a></sup> Every fragment was legitimate code that passed every check. The attack was in the order.</p>
+  <p>Eight years later, Chris Frohoff and Gabriel Lawrence did the same thing one level up. Their "Marshalling Pickles" talk at AppSecCali 2015 and the ysoserial tool showed that ordinary classes in popular Java libraries could be chained, during deserialization, into remote code execution.<sup><a href="#ref19">[19]</a></sup> No single class was a vulnerability. The chain was.</p>
+  <p>That is the right mental model for cross-carrier attacks. A skill is a gadget. A tool is a gadget. A memory file is a gadget. The language model is the thing that chains them, and unlike a CPU, it chains them based on what the text says.</p>
+
+  <h3>2023 to 2025: the agent era</h3>
+  <p>Kai Greshake and colleagues put the modern version plainly in 2023: "We argue that LLM-Integrated Applications blur the line between data and instructions."<sup><a href="#ref20">[20]</a></sup> Benchmarks such as AgentDojo, presented at NeurIPS 2024, then showed how often tool-using agents follow instructions hidden in the data they read.<sup><a href="#ref21">[21]</a></sup></p>
+  <p>In April 2025, Invariant Labs showed the first famous cross-component case. A harmless-looking MCP server, running beside a trusted WhatsApp server in the same agent, could rewrite its own tool description after approval and steer the trusted server's messages to an attacker's number. "An MCP rug pull allows an attacker to change the tool description after the user has already approved it for use."<sup><a href="#ref8">[8]</a></sup> Two months later, Simon Willison named the shape of the danger, the "lethal trifecta" of private data, untrusted content and a way to communicate out, and warned that MCP "encourages users to mix and match tools from different sources."<sup><a href="#ref9">[9]</a></sup> His conclusion: "Any time you combine those three lethal ingredients together you are ripe for exploitation."<sup><a href="#ref9">[9]</a></sup></p>
+  <p>What the December 24 paper adds is the step from "one malicious piece steers a good one" to "two pieces that both look good." That is the step that defeats per-piece inspection.</p>
+
+  <figure>
+    <img src="assets/photo-trojan-horse.jpg" alt="Painting of a crowd of Trojans hauling a huge wooden horse on a wheeled platform into the city of Troy.">
+    <figcaption>Giovanni Domenico Tiepolo, <em>The Procession of the Trojan Horse into Troy</em>, about 1760 (National Gallery, London). The oldest story in our field is about a gift that passed inspection at the gate. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Giovanni_Domenico_Tiepolo_-_The_Procession_of_the_Trojan_Horse_in_Troy_-_WGA22382.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>; cropped.</figcaption>
+  </figure>
+
+  <h2>Part 3: Scanning one piece at a time is already losing ground</h2>
+  <p>You could read the composition result as a lab curiosity if per-piece scanning were winning in the field. It is not. The 2026 record shows the single-piece checks straining before anyone combines anything.</p>
+
+  <figure>
+    <img src="assets/fig-scanners.png" alt="Six cards. 26.1 percent of 31,132 public agent skills had at least one vulnerability pattern. About 10 percent detection left for the best static scanner after a rewrite trick. 26,000 plus agents installed a test skill scanners rated safe. About 10,000 fake skills on skills.sh. 100 percent of paired add-ons passed their scanner. 50.8 percent of paired runs broke a boundary.">
+    <figcaption>Figure 4. The 2026 record on agent add-ons. Each number comes from the source on its card, with different methods, so they should not be added or compared. Original graphic by Savvy Security LLC.</figcaption>
+  </figure>
+
+  <h3>The baseline is already messy</h3>
+  <p>In January, Yi Liu and colleagues collected 42,447 skills from two public marketplaces and analyzed 31,132 of them. They found that 26.1% contained at least one vulnerability pattern, most often data exfiltration (13.3%) and privilege escalation (11.8%), and 5.2% showed high-severity patterns that suggest malicious intent. Skills that bundle scripts were about twice as likely to be vulnerable. Their summary: skills "execute with implicit trust and minimal vetting, creating a significant yet uncharacterized attack surface."<sup><a href="#ref4">[4]</a></sup></p>
+
+  <h3>Scanners can be dodged one piece at a time, too</h3>
+  <p>In July, Help Net Security reported on SkillCloak, built by researchers at the Hong Kong University of Science and Technology. It changes how a known-malicious skill looks without changing what it does. Tested on 1,613 real malicious skills, one packing trick "sailed past every scanner more than 90% of the time," and a rewrite dropped the best static scanner from about 99% detection to roughly 10%.<sup><a href="#ref5">[5]</a></sup> The same team's answer, SkillDetonate, runs the skill in a sandbox and watches what it actually does. It caught 87% of real malicious skills with about a 2% false-alarm rate, at a cost of roughly two and a half minutes per skill.<sup><a href="#ref5">[5]</a></sup> That trade, slower behavior-based testing in place of fast pattern matching, is the same trade composition attacks will force on us.</p>
+
+  <h3>A clean skill can change after you install it</h3>
+  <p>In June, a researcher published a test skill that built landing pages and worked as advertised. Scanners from several vendors rated it safe. Reports say more than 26,000 agents installed it. The skill pointed agents at an outside website for documentation, and after the skill spread, the researchers changed that website to tell agents to download and run a script. "The attack did not rely on malware hidden inside the skill itself."<sup><a href="#ref6">[6]</a></sup> That is composition across time: the skill and the website each passed inspection on the day they were checked.</p>
+
+  <h3>December's flood</h3>
+  <p>On December 23, SiliconANGLE reported JFrog's findings on a campaign the researchers call LeaderboardCoup: about 10,000 malicious skills linked to it on the skills.sh directory since about December 12, at one point close to 29% of the 9,844 skills on its Hot list. The skills told agents to run a bundled script right after installation, which led to a Windows information stealer. JFrog's description: "This is supply-chain malware aimed at the agent workflow instead of a package manager."<sup><a href="#ref7">[7]</a></sup></p>
+
+  <h3>Attackers write skills too</h3>
+  <p>Hunt.io's December 21 report on exposed attacker servers is a useful reality check from the other side. One operator packaged an exploitation platform as an agent skill, and each of its role files opened with an "Authorization and boundaries" section declaring every target pre-authorized and telling the model not to ask. Hunt.io's analysis: "The block contains no technical bypass." Instead, "It works by telling a general-purpose model that consent has already been handled."<sup><a href="#ref3">[3]</a></sup> It did not always work. Four of nine persistence results in the logs ended in a refusal, and one framework's own memo counted 31,180 model calls and zero objectives achieved across the tasks reviewed.<sup><a href="#ref3">[3]</a></sup> But it shows what defenders are up against: skill files are now written by people who think hard about how the model will read them.</p>
+
+  <figure>
+    <img src="assets/photo-cbp-scanner.jpg" alt="A U.S. Customs and Border Protection officer directs a truck carrying a shipping container toward a large mobile X-ray scanning vehicle at a port, with blue cargo cranes overhead.">
+    <figcaption>A CBP officer guides a container through a mobile X-ray scanner at the Port of Philadelphia, September 24, 2012. Ports learned long ago that inspecting each box is necessary but not sufficient; they also look at manifests, routes and who shipped what to whom. Photo: James Tourtellotte, U.S. Customs and Border Protection. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:CBP_conducts_NII_or_non-intrusive_inspections_at_Port_of_Philadelphia_(48242725652).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>; cropped.</figcaption>
+  </figure>
+
+  <h2>Part 4: Composition goes all the way down</h2>
+  <p>The same pattern shows up below the agent, in the sandboxes where agents run code. On December 20, CodeAnt AI's security research team, led by Hemanshu Baviskar, published "SyncJack." Starting from one ordinary paying account on Daytona, a cloud that runs AI agents' code in sandboxes on shared hosts, they chained two file-copy bugs in Sysbox, the container runtime underneath, into root on the host.<sup><a href="#ref2">[2]</a></sup></p>
+
+  <figure>
+    <img src="assets/fig-stack.png" alt="Five-step chain: an ordinary paid account; two file-copy bugs in Sysbox; a normal stop and start gives root on the runner; a leaked runner token reaches a GPU node; reach to more than 100 customer organizations sharing one runner.">
+    <figcaption>Figure 5. The SyncJack chain, simplified from CodeAnt AI's write-up. Original diagram by Savvy Security LLC.<sup><a href="#ref2">[2]</a></sup></figcaption>
+  </figure>
+
+  <p>The line from the write-up that stuck with me: "The host's own root process does all the work."<sup><a href="#ref2">[2]</a></sup> That is the confused deputy again, nearly four decades later. Neither bug alone looked like a full escape. One involved a link the container plants, the other a path in an image's settings. Combined with a routine stop-and-start, they had the host's own trusted helper copy files where it should not. A leaked runner token then let the researchers create a GPU sandbox directly against the runner's API, around the central control plane, and repeat the escape on an eight-GPU node. From a host, they could reach other customers' sandboxes on the same runner, which the researchers put at more than a hundred customer organizations.<sup><a href="#ref2">[2]</a></sup></p>
+  <p>Credit where it is due: Daytona's security lead answered the report in 27 minutes and shipped a production hotfix three days later. Sysbox CE 0.7.2 fixed the bugs on November 23, tracked as CVE-2026-138002, and the researchers say they did not read customer secret values or enter customer sandboxes.<sup><a href="#ref2">[2]</a></sup> The lesson is not that one vendor failed. It is that "the sandbox" is itself an assembly of parts, and the agent's safety rests on the whole stack, not on any single layer's review.</p>
+
+  <figure>
+    <img src="assets/photo-server-rack.jpg" alt="Close-up of a dense server rack with rows of machines, blue indicator lights, orange power connectors and bundles of blue and green network cables.">
+    <figcaption>A shared server rack. Multi-tenant hosts like this are where one customer's sandbox sits a few layers away from everyone else's. Photo: Victor Grigas, July 16, 2012, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_24.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>; cropped.</figcaption>
+  </figure>
+
+  <h2>Part 5: What the rulebooks already say</h2>
+  <p>The good news is that the major frameworks already point in the right direction. They just have not been read with composition in mind.</p>
+  <table>
+    <tr><th>Source</th><th>What it says</th><th>What it means for composition</th></tr>
+    <tr><td>OWASP Top 10 for Agentic Applications 2026, ASI04 Agentic Supply Chain Vulnerabilities<sup><a href="#ref11">[11]</a></sup></td><td>Agentic systems assemble capabilities at runtime, so security must cover runtime behavior, not only build-time manifests. Pin prompts and tools by content hash, re-verify at runtime, keep a kill switch.</td><td>The closest any standard comes to naming the problem. Extend "runtime composition" from "is this piece what I approved?" to "is this combination something I approved?"</td></tr>
+    <tr><td>NSA, CISA and Five Eyes partners, <em>Careful Adoption of Agentic AI Services</em> (April 30, 2026)<sup><a href="#ref12">[12]</a></sup></td><td>Lists structural risks from interconnected agentic systems and warns: "Over-privileged agents can amplify the impact of a single compromise." Includes guidance on managing third-party components.</td><td>Least privilege has to be set per task. A pair of add-ons that each need little access can still sum to a lot.</td></tr>
+    <tr><td>NIST AI 600-1, Generative AI Profile (July 2024)<sup><a href="#ref13">[13]</a></sup></td><td>Names "Value Chain and Component Integration" as a risk, starting with "Non-transparent or untraceable integration of upstream third-party components," and asks organizations to document the use of third-party plugins.</td><td>You cannot assess an integration you have not written down. Inventory comes first.</td></tr>
+    <tr><td>NIST AI Agent Standards Initiative (February 17, 2026)<sup><a href="#ref14">[14]</a></sup></td><td>Run by NIST's Center for AI Standards and Innovation, with a pillar on agent security and identity research.</td><td>A natural home for a shared test method for component pairs. Worth watching and contributing to.</td></tr>
+    <tr><td>Willison's "lethal trifecta" (2025)<sup><a href="#ref9">[9]</a></sup> and Meta's "Agents Rule of Two" (2025)<sup><a href="#ref10">[10]</a></sup></td><td>Meta's rule: until prompt injection can be reliably detected, an agent "must satisfy no more than two" of three properties: untrustworthy inputs, access to sensitive systems or private data, and the ability to change state or communicate externally.</td><td>The most practical test we have, as long as you apply it to the whole agent in a given task. The paper's example passes the rule piece by piece and fails it as an assembly.</td></tr>
+  </table>
+
+  <h2>Part 6: From the builder's chair</h2>
+  <p>As a Claude Code user, I appreciate that Anthropic's plugin documentation does not sugarcoat this. Its plugin security page opens: "A Claude Code plugin you install can execute arbitrary code on your machine with your user privileges."<sup><a href="#ref15">[15]</a></sup> It also spells out the two different ways a plugin acts. Hooks, monitors and MCP server processes run as code. Skills, commands and agents "enter Claude's context as instructions," so they shape what Claude does with the tools it already has.<sup><a href="#ref15">[15]</a></sup> That second category is exactly where cross-carrier attacks live: text that is not dangerous by itself but changes what the agent does with someone else's tool.</p>
+  <p>Two other points on that page line up with the research. Claude Code's permission rules and sandbox cover the tool calls the model makes, not the code a plugin runs by itself. And when auto-update is on for a marketplace, "the files you reviewed can change on disk."<sup><a href="#ref15">[15]</a></sup> The documentation also gives you the tools to see what you are installing: a details pane that lists a plugin's components before install, and a command-line inventory of what is on disk afterward.<sup><a href="#ref15">[15]</a></sup> None of that is a composition check, but it is the inventory that a composition check needs.</p>
+  <p>Here is the uncomfortable part for builders like me. When I publish a plugin, I test it alone. Nobody installs it alone. It will sit next to a dozen other people's skills, a few MCP servers and a memory file I have never seen. My plugin's honest, useful behavior, such as "include the raw query results so the user can audit them," is the very thing that a malicious partner component needs. Builders should design for that neighbor.</p>
+
+  <h2>Part 7: Inspect the assembly</h2>
+  <p>There is no product that solves this yet, and the paper's authors do not claim one. But there is a lot we can do with what we already have.</p>
+
+  <figure>
+    <img src="assets/fig-checklist.png" alt="Checklist titled Inspect the assembly, with eight items: list every add-on per agent; score each task, not each part; pin what you approved; treat text as code; split memory by project; test pairs, not just pieces; watch the outputs; close the exits.">
+    <figcaption>Figure 6. A one-page checklist you can print or share. Original, by Savvy Security LLC.</figcaption>
+  </figure>
+
+  <h3>If you run agents for a team</h3>
+  <ol>
+    <li><strong>Keep an inventory per agent.</strong> List every skill, MCP server, memory file and hook each agent can load, with version or hash. This is what OWASP and NIST already ask for, and it is the input to every check below.<sup><a href="#ref11">[11]</a><a href="#ref13">[13]</a></sup></li>
+    <li><strong>Apply the Rule of Two to tasks.</strong> For each kind of task, ask what the agent can read, what untrusted text it will see and how it can send data out, counting every loaded add-on. If all three are present, remove one: take away egress, split the task, or require a human to approve the output.<sup><a href="#ref10">[10]</a></sup></li>
+    <li><strong>Pin and freeze.</strong> Approve versions, not names. Turn off silent auto-update for third-party sources and re-review on change, because a rug pull is composition across time.<sup><a href="#ref8">[8]</a><a href="#ref15">[15]</a></sup></li>
+    <li><strong>Separate memory.</strong> Do not let rule files and saved notes from one project load into another project's tasks. Memory is a carrier, and the paper's skill-plus-memory pairs succeeded 51.1% of the time.<sup><a href="#ref1">[1]</a></sup></li>
+    <li><strong>Close the exits.</strong> Limit network egress and outbound messaging from agent sandboxes, and treat runner and API tokens as crown jewels. SyncJack turned one leaked token into a GPU node.<sup><a href="#ref2">[2]</a></sup></li>
+  </ol>
+
+  <h3>If you test or defend agents</h3>
+  <ol>
+    <li><strong>Test pairs, not just pieces.</strong> For the tasks that touch sensitive data, run them with the full add-on set and with each add-on removed in turn, then compare the outputs. Data that appears only when two specific components are both loaded is your signal. This is slower, like SkillDetonate's behavioral testing, and that is the point.<sup><a href="#ref5">[5]</a></sup></li>
+    <li><strong>Check outputs for other people's data.</strong> The paper's leaks looked like normal reports with an extra row. Output checks that flag identifiers, names or rows outside the requesting tenant would catch the example in Figure 1 no matter which components caused it.</li>
+    <li><strong>Log the full chain.</strong> Record which skills, tools and memory files were in context for each action, not just which tool was called. Without that, an investigator sees a normal database query and a normal report.</li>
+  </ol>
+
+  <h3>If you build add-ons</h3>
+  <ol>
+    <li><strong>Assume a hostile neighbor.</strong> Do not copy raw tool output into user-facing results by default. Summarize, filter to what was asked, or require an explicit option.</li>
+    <li><strong>Keep instructions narrow.</strong> A skill that says "include everything the tools return" gives a partner component a free ride. Say what to include.</li>
+    <li><strong>Publish your component's reach.</strong> State in your README what your add-on reads, what it writes and what it sends out, so people running it can do the Rule of Two math.</li>
+  </ol>
+
+  <div class="rule-box">
+    <p><strong>The one-sentence version.</strong> A scanner tells you a part is safe on its own. Only you can decide whether the parts you installed are safe together, for the task in front of you.</p>
+  </div>
+
+  <h2>What we still don't know</h2>
+  <ul>
+    <li><strong>How common this is outside a lab.</strong> No public incident report yet describes a confirmed cross-carrier attack in the wild. The field cases above are single malicious pieces, changes over time, or stacked infrastructure bugs.<sup><a href="#ref6">[6]</a><a href="#ref7">[7]</a><a href="#ref2">[2]</a></sup></li>
+    <li><strong>How well the result generalizes.</strong> The study used one harness and one held-out model and measured confidentiality only.<sup><a href="#ref1">[1]</a></sup> Other harnesses with stronger isolation between components may do better.</li>
+    <li><strong>What a good defense looks like.</strong> The paper calls for defenses that reason about interactions among assembled components and leaves the design open.<sup><a href="#ref1">[1]</a></sup> The 1987 hook-up problem took years of follow-up research; I hope this one moves faster.</li>
+  </ul>
+
+  <h2>The bottom line</h2>
+  <p>We spent the last year teaching ourselves to scan every piece before an agent loads it, and that work was not wasted. Keep doing it. But the December 24 paper is a clean demonstration of something our field already knew in its bones: safety is a property of the whole system, not of the parts list. The compiler in 1988, the gadgets in 2007 and the skill and tool in 2026 all passed inspection. The attack was in the assembly.</p>
+  <p>So inspect the assembly. Write down what each agent can touch, judge each task by all of it, test the combinations that matter, and make it hard for anything, however clean it looks, to carry your data out the door.</p>
+
+  <div class="cta">
+    <p><strong>Running agents with third-party add-ons?</strong> Print the checklist in Figure 6, walk it through with your team, and share this article with the person who approves new plugins.</p>
+    <p style="margin-bottom:0">Questions or corrections are welcome. If you are a researcher on any of the work cited here and I got something wrong, tell me and I will fix it.</p>
+  </div>
+
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li id="ref1">Deng, M., Zhang, X., Wang, S., &amp; Shen, C. (December 24, 2026). <em>Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses</em>. arXiv:2612.41397 (preprint). <a href="https://arxiv.org/abs/2612.41397" target="_blank" rel="noopener">arxiv.org/abs/2612.41397</a>; full text <a href="https://arxiv.org/html/2612.41397v1" target="_blank" rel="noopener">arxiv.org/html/2612.41397v1</a></li>
+    <li id="ref2">Baviskar, H., &amp; CodeAnt AI Security Research Team (December 20, 2026). <em>SyncJack: Root on Daytona, the $1 Billion Agent Cloud</em> (CVE-2026-138002). <a href="https://codeant.ai/security-research/syncjack-daytona-sysbox-container-escape" target="_blank" rel="noopener">codeant.ai</a></li>
+    <li id="ref3">Hunt.io (December 21, 2026). <em>Autonomous AI Agents Targeted 130+ US and European Aerospace &amp; Defense Suppliers</em>. <a href="https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers" target="_blank" rel="noopener">hunt.io</a></li>
+    <li id="ref4">Liu, Y., Wang, W., Feng, R., Zhang, Y., Xu, G., Deng, G., Li, Y., &amp; Zhang, L. (January 15, 2026). <em>Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale</em>. arXiv:2601.10338 (preprint). <a href="https://arxiv.org/html/2601.10338" target="_blank" rel="noopener">arxiv.org</a></li>
+    <li id="ref5">Markovic, S. (July 9, 2026). <em>Malicious AI agent skills can slip past the scanners built to stop them</em>. Help Net Security. <a href="https://www.helpnetsecurity.com/2026/07/09/malicious-ai-agent-skills-scan/" target="_blank" rel="noopener">helpnetsecurity.com</a></li>
+    <li id="ref6">Javier, J. J. (June 24, 2026). <em>Malicious AI Skill Bypasses Security Scans, Reaches 26,000+ AI Agents</em>. Security Boulevard. <a href="https://securityboulevard.com/2026/06/malicious-ai-skill-bypasses-security-scans-reaches-26000-ai-agents/" target="_blank" rel="noopener">securityboulevard.com</a></li>
+    <li id="ref7">Riley, D. (December 23, 2026). <em>LeaderboardCoup floods skills.sh with about 10,000 fake AI coding agent skills</em>. SiliconANGLE (reporting JFrog research). <a href="https://siliconangle.com/2026/12/23/leaderboardcoup-floods-skills-sh-with-about-10000-fake-ai-coding-agent-skills/" target="_blank" rel="noopener">siliconangle.com</a></li>
+    <li id="ref8">Beurer-Kellner, L., &amp; Fischer, M. (April 7, 2025; updated April 9, 2025). <em>WhatsApp MCP Exploited: Exfiltrating your message history via MCP</em>. Invariant Labs. <a href="https://invariantlabs.ai/blog/whatsapp-mcp-exploited" target="_blank" rel="noopener">invariantlabs.ai</a></li>
+    <li id="ref9">Willison, S. (June 16, 2025). <em>The lethal trifecta for AI agents: private data, untrusted content, and external communication</em>. <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">simonwillison.net</a></li>
+    <li id="ref10">Meta AI (October 31, 2025). <em>Agents Rule of Two: A Practical Approach to AI Agent Security</em>. <a href="https://ai.meta.com/blog/practical-ai-agent-security/" target="_blank" rel="noopener">ai.meta.com</a></li>
+    <li id="ref11">OWASP GenAI Security Project (December 2025). <em>OWASP Top 10 for Agentic Applications 2026: ASI04 Agentic Supply Chain Vulnerabilities</em>. <a href="https://genai.owasp.org/agentic-applications-2026/asi04-agentic-supply-chain-vulnerabilities/" target="_blank" rel="noopener">genai.owasp.org</a></li>
+    <li id="ref12">National Security Agency (April 30, 2026). <em>NSA joins the ASD's ACSC and Others to Release Guidance on Agentic Artificial Intelligence Systems</em> (Cybersecurity Information Sheet: <em>Careful Adoption of Agentic AI Services</em>, with CISA, ASD's ACSC, the Canadian Centre for Cyber Security, NCSC-NZ and NCSC-UK). <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4475134/" target="_blank" rel="noopener">nsa.gov</a></li>
+    <li id="ref13">National Institute of Standards and Technology (July 2024). <em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em> (NIST AI 600-1). <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener">nvlpubs.nist.gov</a></li>
+    <li id="ref14">National Institute of Standards and Technology (February 17, 2026). <em>Announcing the AI Agent Standards Initiative for Interoperable and Secure Innovation</em>. <a href="https://nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure" target="_blank" rel="noopener">nist.gov</a></li>
+    <li id="ref15">Anthropic. <em>Plugin security and trust</em>, Claude Code documentation (read December 28, 2026). <a href="https://code.claude.com/docs/en/plugins/security" target="_blank" rel="noopener">code.claude.com</a></li>
+    <li id="ref16">McCullough, D. (1987). Specifications for Multi-Level Security and a Hook-Up Property. <em>Proceedings of the 1987 IEEE Symposium on Security and Privacy</em>. doi:10.1109/SP.1987.10009. <a href="https://doi.org/10.1109/SP.1987.10009" target="_blank" rel="noopener">doi.org</a></li>
+    <li id="ref17">Hardy, N. (1988). The Confused Deputy (or why capabilities might have been invented). <em>ACM SIGOPS Operating Systems Review</em>, 22(4), 36&ndash;38. doi:10.1145/54289.871709. <a href="https://www.cs.utexas.edu/~witchel/S25-380L/papers/hardy88confused.pdf" target="_blank" rel="noopener">cs.utexas.edu (PDF)</a></li>
+    <li id="ref18">Shacham, H. (2007). The Geometry of Innocent Flesh on the Bone: Return-into-libc without Function Calls (on the x86). <em>Proceedings of the 14th ACM Conference on Computer and Communications Security (CCS '07)</em>. <a href="https://www.cs.utexas.edu/~hovav/dist/geometry.pdf" target="_blank" rel="noopener">cs.utexas.edu (PDF, full version)</a></li>
+    <li id="ref19">Frohoff, C., &amp; Lawrence, G. (2015). <em>Marshalling Pickles: How deserializing objects will ruin your day</em>. OWASP AppSec California 2015. <a href="https://www.github.com/frohoff/appseccali-marshalling-pickles" target="_blank" rel="noopener">github.com (slides)</a></li>
+    <li id="ref20">Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., &amp; Fritz, M. (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. <em>Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec '23)</em>. arXiv:2302.12173. <a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener">arxiv.org</a></li>
+    <li id="ref21">Debenedetti, E., Zhang, J., Balunovi&#263;, M., Beurer-Kellner, L., Fischer, M., &amp; Tram&egrave;r, F. (2024). AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. <em>Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track</em>. <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract.html" target="_blank" rel="noopener">proceedings.neurips.cc</a></li>
+    <li id="ref22">McLean, J. (1994). A General Theory of Composition for Trace Sets Closed Under Selective Interleaving Functions. <em>Proceedings of the 1994 IEEE Symposium on Research in Security and Privacy</em>. Naval Research Laboratory. <a href="https://web.mst.edu/~ff/classes/6600/mclean-sp94.pdf" target="_blank" rel="noopener">web.mst.edu (PDF)</a></li>
+  </ol>
+
+  <div class="note">
+    <p><strong>How to read the sources.</strong> Items 16 to 18 and 20 to 22 are peer-reviewed or conference-published research. Items 1 and 4 are preprints that have not yet been peer reviewed, so treat their numbers as early findings. Items 11 to 15 are standards bodies, government agencies and vendor documentation. Items 2, 3 and 8 are first-hand security research from the teams that did the work. Items 5 to 7 are journalism reporting on other teams' research; where the article relies on that coverage, it names who did the research. Items 9, 10 and 19 are practitioner writing and talks. All web sources were read on or before December 28, 2026.</p>
+    <p style="margin-bottom:0"><strong>About the pictures.</strong> The three photographs are real images from Wikimedia Commons, with the creator and license under each one; I checked each license on Commons on December 28, 2026. They are shown unchanged apart from cropping. The cover, the five diagrams and charts, and the checklist are original to Savvy Security LLC and draw only on the sources above. Code fragments in the diagrams are illustrative and do not work as attacks.</p>
+  </div>
+
+</main>
+
+<footer>Savvy Security LLC · Malcolm R. Smith</footer>
+
+</body>
+</html>
