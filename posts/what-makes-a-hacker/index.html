@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Makes a Hacker?</title>
+<meta name="description" content="Fourteen lives, from a blind boy who whistled at a telephone to the man who stopped WannaCry. The MIT roots of the word, five beliefs, the born-or-made debate, and one answer.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Makes a Hacker?">
+<meta property="og:description" content="Fourteen lives, from a blind boy who whistled at a telephone to the man who stopped WannaCry. The MIT roots of the word, five beliefs, the born-or-made debate, and one answer.">
+<meta property="og:image" content="https://malcolm1014.github.io/savvy-blog/posts/what-makes-a-hacker/assets/cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five coloured threads meeting at one point beside the title What Makes a Hacker?">
+<meta property="og:url" content="https://malcolm1014.github.io/savvy-blog/posts/what-makes-a-hacker/">
+<meta property="og:site_name" content="Savvy Security LLC">
+<meta property="article:author" content="Malcolm R. Smith">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Makes a Hacker?">
+<meta name="twitter:description" content="Fourteen lives, from a blind boy who whistled at a telephone to the man who stopped WannaCry. The MIT roots of the word, five beliefs, the born-or-made debate, and one answer.">
+<meta name="twitter:image" content="https://malcolm1014.github.io/savvy-blog/posts/what-makes-a-hacker/assets/cover.png">
+<link rel="canonical" href="https://malcolm1014.github.io/savvy-blog/posts/what-makes-a-hacker/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3ea; --fg:#1a1712; --muted:#5d5545; --rule:#ddd6c4;
+    --accent:#a86a22; --accent2:#2f6f4f; --card:#fbf8f0; --term:#166534;
+    --danger:#b23b2e;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#11130f; --fg:#e8e5d8; --muted:#a49c87; --rule:#2c2e24; --accent:#e0a256; --accent2:#6bbd8f; --card:#191b15; --term:#4ade80; --danger:#e06b63; }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:'Source Serif 4','Noto Serif',Georgia,'Times New Roman',serif;
+    line-height:1.68; font-size:17px;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .hero{
+    background:#0a0e13 url('assets/cover.png') center/cover no-repeat;
+    aspect-ratio:1200/630; width:100%;
+  }
+  main{max-width:760px; margin:0 auto; padding:42px 20px 90px;}
+  .backlink{font-family:'IBM Plex Mono',monospace; font-size:.78rem;}
+  .kicker{color:var(--accent); font-weight:700; letter-spacing:.09em; font-size:.76rem; text-transform:uppercase; margin:26px 0 10px; font-family:'IBM Plex Mono',monospace;}
+  h1{font-size:2.15rem; line-height:1.18; margin:0 0 10px; font-weight:700;}
+  .dek{font-size:1.08rem; color:var(--muted); font-style:italic; margin:0 0 16px;}
+  .byline{color:var(--muted); font-size:.92rem; margin:0 0 28px; font-family:'IBM Plex Mono',monospace;}
+
+  .partnav{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 34px; padding:18px 0; border-top:2px solid var(--rule); border-bottom:2px solid var(--rule);}
+  .partnav a{
+    font-family:'IBM Plex Mono',monospace; font-size:.72rem; font-weight:700; text-decoration:none;
+    color:var(--accent2); border:1px solid var(--rule); border-radius:20px; padding:6px 13px; letter-spacing:.02em;
+  }
+  .partnav a:hover{border-color:var(--accent2); background:var(--card);}
+
+  h2{font-size:1.5rem; margin:54px 0 6px; padding-bottom:10px; border-bottom:2px solid var(--accent); font-weight:700; scroll-margin-top:16px;}
+  h3{font-size:1.14rem; margin:32px 0 10px; color:var(--fg); font-weight:700;}
+  p{margin:0 0 17px;}
+  ul,ol{margin:0 0 17px; padding-left:23px;}
+  li{margin-bottom:7px;}
+  hr{border:none; border-top:1px solid var(--rule); margin:38px 0;}
+  strong{color:var(--fg); font-weight:700;}
+  em{color:var(--fg);}
+  a{color:var(--accent2); word-break:break-word;}
+
+  .framing{
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent2);
+    border-radius:4px; padding:22px 24px; margin:20px 0 32px; font-size:.98rem;
+  }
+  .framing h3{margin-top:0; font-size:1rem; text-transform:uppercase; letter-spacing:.05em; font-family:'IBM Plex Mono',monospace; color:var(--accent2); font-weight:700;}
+  .framing p{margin:0 0 12px;} .framing p:last-child{margin-bottom:0;}
+
+  .secread{
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent);
+    border-radius:0 4px 4px 0; padding:18px 22px; margin:20px 0 26px;
+  }
+  .secread .tag{display:block; font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:9px;}
+  .secread p{font-size:.96rem; margin:0 0 12px;} .secread p:last-child{margin-bottom:0;}
+
+  .danger{
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--danger);
+    border-radius:0 4px 4px 0; padding:18px 22px; margin:20px 0 26px;
+  }
+  .danger .tag{display:block; font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--danger); font-weight:700; margin-bottom:9px;}
+  .danger p{font-size:.96rem; margin:0 0 12px;} .danger p:last-child{margin-bottom:0;}
+
+  figure{margin:28px 0 8px;}
+  figure img{width:100%; display:block; border-radius:4px; border:1px solid var(--rule);}
+  figure.narrow{max-width:620px; margin-left:auto; margin-right:auto;}
+  figcaption{font-size:.83rem; color:var(--muted); margin:9px 0 28px; line-height:1.55;}
+  figcaption .credit{display:block; font-family:'IBM Plex Mono',monospace; font-size:.7rem; margin-top:4px;}
+
+  .pullquote{
+    margin:10px 0 32px; padding:22px 8px; border-top:1px solid var(--accent2); border-bottom:1px solid var(--accent2);
+    font-size:1.28rem; line-height:1.45; color:var(--fg); text-align:center; font-weight:600;
+  }
+
+  blockquote{
+    margin:22px 0 26px; padding:4px 0 4px 22px; border-left:3px solid var(--accent);
+    font-size:1.02rem; color:var(--fg);
+  }
+  blockquote p{margin:0 0 10px;} blockquote p:last-child{margin-bottom:0;}
+  blockquote cite{display:block; margin-top:10px; font-style:normal; font-size:.84rem; color:var(--muted); font-family:'IBM Plex Mono',monospace;}
+
+  .video{
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius:0 4px 4px 0;
+    padding:20px 22px; margin:24px 0 28px;
+  }
+  .video .tag{display:block; font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:10px;}
+  .video h3{margin:0 0 10px;}
+  .video p{font-size:.96rem; margin:0 0 12px;} .video p:last-child{margin-bottom:0;}
+
+  .lessons{list-style:none; margin:0 0 22px; padding:0; counter-reset:lesson;}
+  .lessons li{
+    counter-increment:lesson; position:relative; margin:0 0 14px; padding:14px 18px 14px 54px;
+    background:var(--card); border:1px solid var(--rule); border-radius:6px; font-size:.96rem;
+  }
+  .lessons li::before{
+    content:counter(lesson); position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    width:26px; height:26px; border-radius:50%; background:var(--accent2); color:var(--bg);
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:.82rem; display:flex; align-items:center; justify-content:center;
+  }
+  .donts{list-style:none; margin:0 0 22px; padding:0;}
+  .donts li{
+    position:relative; margin:0 0 14px; padding:14px 18px 14px 54px;
+    background:var(--card); border:1px solid var(--rule); border-radius:6px; font-size:.96rem;
+  }
+  .donts li::before{
+    content:"\00d7"; position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    width:26px; height:26px; border-radius:50%; background:var(--danger); color:var(--bg);
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:1rem; display:flex; align-items:center; justify-content:center;
+  }
+
+  .refs{font-size:.85rem; color:var(--muted); padding-left:20px;}
+  .refs li{margin-bottom:7px;}
+  .refs-group{font-family:'IBM Plex Mono',monospace; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent2); font-weight:700; margin:22px 0 8px;}
+
+  .note{background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:18px 22px; margin:22px 0 24px; font-size:.92rem; color:var(--muted);}
+  .note p{margin:0 0 10px;} .note p:last-child{margin-bottom:0;}
+  .note strong{color:var(--fg);}
+
+  .signoff{font-style:italic; color:var(--muted); margin-top:36px;}
+  footer{color:var(--muted); font-size:.85rem; text-align:center; padding:24px 20px 40px; font-family:'IBM Plex Mono',monospace; letter-spacing:.05em; text-transform:uppercase;}
+
+  .tablewrap{overflow-x:auto; margin:22px 0 26px;}
+  table{border-collapse:collapse; width:100%; min-width:560px; font-size:.93rem;}
+  th,td{text-align:left; vertical-align:top; padding:11px 12px; border-bottom:1px solid var(--rule);}
+  th{font-family:'IBM Plex Mono',monospace; font-size:.74rem; color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="hero" role="img" aria-label="What Makes a Hacker? cover: five coloured threads labelled curiosity, commons, privacy, duty and thrill meeting at one point"></div>
+<main>
+  <a class="backlink" href="../../index.html">&larr; All articles</a>
+  <p class="kicker">Savvy Security LLC &middot; Hacker Culture</p>
+  <h1>What Makes a Hacker?</h1>
+  <p class="dek">Fourteen lives, some finished and some still going. Where the word came from, five beliefs that run through the people who earned it, the argument over whether they were born or made, and one answer.</p>
+  <p class="byline">By Malcolm R. Smith &mdash; Savvy Security LLC &middot; 28 December 2026</p>
+
+  <nav class="partnav" aria-label="Sections">
+    <a href="#word">I &middot; The Word</a><a href="#curiosity">II &middot; Curiosity</a><a href="#commons">III &middot; The Commons</a><a href="#privacy">IV &middot; Privacy</a><a href="#duty">V &middot; Duty</a><a href="#thrill">VI &middot; The Thrill</a><a href="#collide">VII &middot; The Collisions</a><a href="#born">VIII &middot; Born or Made?</a><a href="#answer">IX &middot; The Answer</a><a href="#sources">Sources</a>
+  </nav>
+
+  <p>In 1957 a blind seven-year-old with perfect pitch whistled at a telephone recording, and the recording stopped.</p>
+  <p>Nobody had told him it would. Nobody had told him it couldn&rsquo;t, either. He had found, by ear, a gap between what the largest machine in the world was supposed to do and what it actually did. He spent much of his life exploring that gap.</p>
+  <p>His name was Joe Engressia. No computer was involved, nothing was taken that day, and he is still one of the clearest examples of a hacker I can give you. If your definition of the word leaves him out, the definition is wrong.</p>
+  <p>So what is the right one? I went looking in the lives of people who earned the word: some gone, some still working, some admirable, some not. They did not agree with each other. Some of them would have argued all night. But they kept circling the same five ideas.</p>
+
+  <div class="framing">
+    <h3>How to read this</h3>
+    <p>This is a companion to <a href="../the-word-was-ours-first/">The Word Was Ours First</a>, a newcomer&rsquo;s guide to the community. This piece asks a different question: what did these people <em>believe</em>, and what made them that way?</p>
+    <p>Sorting a life under one idea is a simplification. Most of these people belong under two or three.</p>
+  </div>
+
+  <h2 id="word">I. The word: a model railroad at MIT</h2>
+  <p>The word, as we use it, grew up around a train set.</p>
+  <p>In 1946 students at the Massachusetts Institute of Technology formed the Tech Model Railroad Club. It made its home in Building 20, and it drew two kinds of people. Some cared about the trains and the scenery on top of the table. The others cared about what was underneath: the wires, relays and switches that made it all run. They called themselves the Signals and Power Subcommittee, and they are the ones who gave us the word.</p>
+  <p>In June 1959 a member named Peter Samson typed up a dictionary of the club&rsquo;s slang. It holds the earliest definitions of the word I found, and they are wonderfully rude about the whole business:</p>
+  <blockquote><p><strong>Hack:</strong> &ldquo;something done without constructive end; a project undertaken on bad self-advice; an entropy booster.&rdquo;<br><strong>Hacker:</strong> &ldquo;one who hacks, or makes them.&rdquo;</p><cite>Peter Samson, TMRC Dictionary, June 1959 (numbering removed)</cite></blockquote>
+  <p>Looking back in 2005, Samson explained that he meant an unconventional use of technology, with no hint of malice and none of kindness either. Then he gave as good a one-line definition as anyone has managed: &ldquo;A hacker avoids the standard solution.&rdquo;</p>
+  <h3>From the trains to the machines</h3>
+  <p>Samson liked to wander MIT&rsquo;s halls at two in the morning. Steven Levy opens his history of hackers there, with Samson and his friends finding a basement room in Building 26 full of accounting machines that was staffed only by day. Few people anywhere had ever touched a computer. These students were in the same building as the machinery, and they were awake.</p>
+  <p>Soon the railroad club&rsquo;s wiring crowd supplied most of the early hackers on two far better machines, the TX-0 and the PDP-1. In 1962 Steve Russell and friends wrote <em>Spacewar!</em> on the PDP-1, one of the first video games. By Samson&rsquo;s dictionary it had no constructive end at all. It helped show the world what a computer could be.</p>
+  <p>Levy&rsquo;s description of what they meant by a hack is still the best: something done &ldquo;not solely to fulfill some constructive goal, but with some wild pleasure taken in mere involvement.&rdquo; It also had to show innovation, style and technical skill. MIT students still use the word for their campus pranks. In 1994 they put a police car on top of the Great Dome, lights flashing.</p>
+  <h3>How the meaning split</h3>
+  <p>The trouble started early. In 1963 MIT&rsquo;s own student paper wrote about &ldquo;telephone hackers&rdquo; who disrupted phone service and made calls they weren&rsquo;t allowed to make. The word was barely four years out of Samson&rsquo;s dictionary, and it already had two meanings: the person who plays with a system, and the person who abuses one.</p>
+  <p>In 1993 the internet&rsquo;s own glossary, RFC 1392, tried to settle it. A hacker, it said, is &ldquo;a person who delights in having an intimate understanding of the internal workings of a system, computers and computer networks in particular.&rdquo; The verb is <em>delights</em>. Not <em>attacks</em>, not <em>profits from</em>. For the people who break in to do harm, it said the right word was <em>cracker</em>. The public never picked that one up.</p>
+  <p>So here is the working definition I&rsquo;ll use for the rest of this piece:</p>
+  <div class="pullquote">A hacker is someone who looks past how a system is supposed to work, finds out by hand how it really works, and makes it do something new.</div>
+  <p>Notice what isn&rsquo;t in it: computers, crime, or permission. We&rsquo;ll come back to that last one.</p>
+
+  <h2 id="curiosity">II. Curiosity: the locked box is an insult</h2>
+  <h3>Joe Engressia, &ldquo;Joybubbles&rdquo; (1949&ndash;2007)</h3>
+  <p>The tone Engressia could whistle, 2,600 hertz, was one the long-distance network used to talk to itself. He became a hero to the phone phreaks, the people who explored the phone system for the love of it. What he wanted most was to be let in. According to Phil Lapsley&rsquo;s history of the phreaks, he got himself arrested on purpose in 1971, hoping the publicity would lead to a job. He was convicted of toll fraud, and a small Tennessee phone company hired him.</p>
+  <p>In 1991 he legally changed his name to Joybubbles. He founded his own Church of Eternal Childhood, and ran a telephone story line for anyone who wanted to call. He died in Minneapolis in August 2007, aged 58. He never stopped treating the telephone as a place full of people.</p>
+
+  <h3>Richard Stallman (born 1953)</h3>
+  <p>Stallman came out of MIT&rsquo;s Artificial Intelligence Lab, and his definition is the most joyful one we have. Hacking, he wrote, means &ldquo;exploring the limits of what is possible, in a spirit of playful cleverness.&rdquo; He adds something people miss: a hack does not have to be useful. It has to be clever, and it has to be fun.</p>
+
+  <h2 id="commons">III. The Commons: knowledge wants company</h2>
+  <p>When Steven Levy wrote down the hacker ethic in 1984, one principle was that all information should be free. Two people took that idea further than almost anyone, and it cost them very different things.</p>
+  <h3>Stallman again</h3>
+  <p>In 1983 Stallman announced GNU, a complete operating system anyone could read, change and share. It is a curious person&rsquo;s idea turned into a political one: if you can&rsquo;t open the box, you don&rsquo;t own it. I have written about <a href="../gnu-at-43/">that project and what it still holds up</a>.</p>
+  <h3>Aaron Swartz (1986&ndash;2013)</h3>
+  <p>Swartz helped write the RSS web-feed standard at fourteen. In 2008 he put his name to the <em>Guerilla Open Access Manifesto</em>, which argued that locking research behind paywalls was a wrong people had a duty to resist. It opens:</p>
+  <blockquote><p>&ldquo;Information is power. But like all power, there are those who want to keep it for themselves.&rdquo;</p><cite>Aaron Swartz, Guerilla Open Access Manifesto, July 2008</cite></blockquote>
+  <p>In July 2011 he was indicted on federal charges over the download of about 4.8 million documents from JSTOR, a library of academic journals, through MIT&rsquo;s network. He had already returned the data, and JSTOR had settled with him the month before. Prosecutors went ahead. The charges carried a possible 35 years and a million-dollar fine. He took his own life on January 11, 2013, with the case still open. He was 26. His family blamed, in part, a justice system they described as rife with intimidation and overreach.</p>
+  <p>You can believe he broke a rule and still believe nothing he did deserved that. I do.</p>
+
+  <h2 id="privacy">IV. Privacy: some boxes should stay shut</h2>
+  <p>Here the story turns, because the same culture that said information should be free also built the best locks in the world.</p>
+  <h3>Jude Milhon, &ldquo;St. Jude&rdquo; (1939&ndash;2003)</h3>
+  <p>Milhon was a founder of Community Memory, one of the first public computer bulletin boards, and she gave the cypherpunks their name. She also left the definition I would carve over the door:</p>
+  <blockquote><p>&ldquo;Hacking is the clever circumvention of imposed limits, whether imposed by your government, your IP server, your own personality, or the laws of physics.&rdquo;</p><cite>Jude Milhon, as quoted in her memorial on The WELL</cite></blockquote>
+  <p>Look at the third item. <em>Your own personality.</em> She knew that some of the limits worth breaking are inside you.</p>
+  <h3>The cypherpunks and Phil Zimmermann (born 1954)</h3>
+  <p>In 1993 Eric Hughes, who started the cypherpunks with Tim May and John Gilmore, wrote that &ldquo;privacy is the power to selectively reveal oneself to the world.&rdquo; He was careful to say that privacy is not the same as secrecy. His motto was short: &ldquo;Cypherpunks write code.&rdquo; Don&rsquo;t ask for the right. Build it.</p>
+  <p>Zimmermann had already built it. He released PGP, strong email encryption for ordinary people, in 1991. When it spread overseas, U.S. Customs investigated him for three years. The case closed without charges in January 1996. If you have used encrypted messaging today, you are living in the world he was investigated for.</p>
+  <h3>Wau Holland (1951&ndash;2001)</h3>
+  <p>In 1984 members of the Chaos Computer Club, which Holland had co-founded in West Germany, logged in to the national BTX online service with a savings bank&rsquo;s ID and password. A short program then called up the club&rsquo;s own paid page more than 13,000 times overnight, running up about 135,000 marks in the club&rsquo;s favor, on paper. Then the club announced it to the press under the headline &ldquo;Bank Robbery.&rdquo; How they got the password is still argued about: the hackers said a flaw in the system leaked the bank&rsquo;s ID, and the system&rsquo;s technical chief said somebody must have told them. The point they made isn&rsquo;t in doubt. The system was not as safe as people had been told.</p>
+  <p>His club also did something quieter that I think matters more. It took Levy&rsquo;s hacker ethic and added two lines. Don&rsquo;t litter other people&rsquo;s data. And: make public data available, protect private data.</p>
+  <div class="pullquote">Open up the powerful. Shield the individual. That is the whole argument settled in one line.</div>
+
+  <h2 id="duty">V. Duty: you found it, now it&rsquo;s yours</h2>
+  <p>Finding a flaw changes you. Before, you were curious. After, you know something that could hurt people. What you do next is where character shows.</p>
+  <h3>Mudge and the L0pht (testified 1998)</h3>
+  <p>On May 19, 1998, seven hackers sat before a U.S. Senate committee under their handles. Asked whether they could make the internet unusable for the whole country within thirty minutes, Peiter &ldquo;Mudge&rdquo; Zatko said yes, that was correct. That line made the news. The better part came out later: according to member Cris Thomas, they had already taken the problem to the router makers and worked out a fix before they testified. Zatko went on to work at DARPA, blew the whistle on security at Twitter, and returned to DARPA in 2024 as its chief information officer.</p>
+  <h3>Dan Kaminsky (1979&ndash;2021)</h3>
+  <p>In 2008 Kaminsky found a flaw in DNS, the system that turns names into addresses, that could have let attackers silently send people to fake websites. He could have sold it or made himself famous overnight. Instead he told a small circle, helped gather rival vendors at Microsoft, and pushed out a coordinated fix before the details were public.</p>
+  <p>When he died in April 2021, at 42, of complications from diabetes, the tributes were about more than DNS. They were about his kindness: patience with beginners, and travel quietly paid for people who couldn&rsquo;t afford to come. Someone proposed a weekly &ldquo;random act of Kaminsky.&rdquo; I can&rsquo;t think of a better monument.</p>
+  <h3>Barnaby Jack (1977&ndash;2013)</h3>
+  <p>In 2010 Jack made cash machines spit out money on stage at Black Hat. It was great theater with a serious message. He then turned to insulin pumps, and showed that one could be made to deliver a fatal dose. He died in July 2013 at 35, of an accidental overdose, days before that year&rsquo;s Las Vegas conferences. His work helped make medical device security a subject nobody could laugh off.</p>
+  <h3>Katie Moussouris (living)</h3>
+  <p>Moussouris took the duty and gave it plumbing. She created Microsoft&rsquo;s first bug bounty program and helped launch Hack the Pentagon. Because of work like hers, a teenager who finds a hole today has a front door to knock on. Engressia got himself arrested to be noticed.</p>
+
+  <h2 id="thrill">VI. The Thrill: the honest part</h2>
+  <p>It would be easy to stop there, with the heroes. It would also be a lie.</p>
+  <h3>Kevin Mitnick (1963&ndash;2023)</h3>
+  <p>Asked by a senator in 2000 what had driven him, Mitnick listed the quest for knowledge, the intellectual challenge, the thrill, and the escape from reality. He always said he never did it for money. He also pleaded guilty to wire fraud and computer fraud, and spent about five years locked up, most of it before he was sentenced.</p>
+  <p>He came out and spent more than twenty years teaching companies how people like him get in. He died in July 2023, at 59, of pancreatic cancer. The curiosity was the same on both sides of the prison door. What changed was whether anyone had agreed to it.</p>
+  <h3>Karl Koch, &ldquo;Hagbard&rdquo; (1965&ndash;1989)</h3>
+  <p>Koch, a young West German, named himself after the hero of a conspiracy novel. His circle broke into American computers and sold what they found to the KGB. He was found dead in a forest in 1989, aged 23. His death was officially ruled a suicide, though no note was found and some people have never accepted the ruling. He had the curiosity and the skill. Somebody was waiting to buy them.</p>
+  <h3>Adrian Lamo (1981&ndash;2018)</h3>
+  <p>Lamo wandered the country breaking into big companies and then telling them about it. In 2010 he reported Chelsea Manning to the Army over leaked military files. Some people called it conscience and some called it betrayal. He died in Wichita at 37, and the manner of his death was never determined. He is the hardest person on this list to file, which is why he belongs on it.</p>
+  <h3>Marcus Hutchins (living)</h3>
+  <p>In 2017 Hutchins found and triggered the kill switch that stopped WannaCry while it was tearing through hospitals. Months later he was arrested for banking malware he had worked on when he was younger. He pleaded guilty to two counts and wrote, &ldquo;I regret these actions and accept full responsibility for my mistakes.&rdquo; The judge weighed both halves of his life and sentenced him to time served. He works in defense today.</p>
+  <p>One person, both hats. That&rsquo;s what a real life tends to look like.</p>
+
+  <h2 id="collide">VII. Where the beliefs collide</h2>
+  <p>Anthropologists Gabriella Coleman and Alex Golub studied hackers and came to a conclusion that fits these lives: there is no single hacker ethic. There are several, and they argue.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Table of colliding hacker beliefs">
+  <table>
+    <thead><tr><th>This belief&hellip;</th><th>&hellip;meets this one</th><th>What the best of them did</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Information should be free</strong><br>Levy, Swartz</td><td><strong>People deserve privacy</strong><br>Hughes, Zimmermann</td><td>Asked whose information it is. Public data, open it. Private data, protect it. (Holland&rsquo;s club)</td></tr>
+      <tr><td><strong>I should be free to explore</strong><br>Engressia, Mitnick</td><td><strong>It isn&rsquo;t your system</strong><br>everyone who got hacked</td><td>Got permission, or built a way to ask for it. (Moussouris)</td></tr>
+      <tr><td><strong>The public should know</strong><br>L0pht, Jack</td><td><strong>Telling helps attackers too</strong><br>every vendor, ever</td><td>Fixed it first, then told everyone. (Kaminsky)</td></tr>
+      <tr><td><strong>Mistrust authority</strong><br>Levy, the cypherpunks</td><td><strong>Someone has to protect people</strong><br>Zatko, Hutchins</td><td>Walked into the institution and told it the truth. (Zatko)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Every bitter fight in this culture is somewhere in that table. So is most of its best work.</p>
+
+  <h2 id="born">VIII. Born or made?</h2>
+  <p>Ask a room of hackers whether they were born this way and you will start an argument that outlasts the bar. Both sides have a case.</p>
+  <h3>The case for born</h3>
+  <p>Engressia had perfect pitch, a gift very few people have, and it opened the door for him. Temperament counts too. A 1996 study of twins put the genetic share of the differences in <em>openness to experience</em>, the trait closest to curiosity, at about 61 percent, the highest of the five big personality traits it measured. In 2016 researchers at Abertay University found that a strong drive to build and understand systems went along with better code-breaking.</p>
+  <p>And practice doesn&rsquo;t explain everything. A 2014 review of the research found that deliberate practice accounted for 26 percent of the differences in performance in games, 21 percent in music, and less than 1 percent in professions. Other scientists dispute how to read those numbers, but &ldquo;just put in the hours&rdquo; is clearly not the whole story.</p>
+  <h3>The case for made</h3>
+  <p>Kevin Steinmetz, a criminologist, spent more than 137 hours with a Texas hacker group and interviewed 14 people in and around it. His paper is blunt: &ldquo;hackers are largely made rather than born.&rdquo; Most had met technology between about four and twelve years old, and for ten of them it happened at home. Eight had parents who openly encouraged them. Several found school dull. Every one of them called themselves middle class, and that detail should bother us, because it hints at who gets the chance.</p>
+  <p>It is one small group, and Steinmetz says so. But look back at the lives in this article. MIT gave Samson an unwatched room full of machines. The cypherpunks had a mailing list, the L0pht had each other, and Germany&rsquo;s hackers had a club. Hardly anybody here did it alone.</p>
+  <h3>The hacker gene that wasn&rsquo;t</h3>
+  <p>In 2006 a paper called &ldquo;The camel has two humps&rdquo; went around the computing world. It claimed a simple test could separate the people who would learn to program from the people who never would. It was never formally published, but plenty of people believed it, because it told them something flattering.</p>
+  <p>In 2014 one of its authors, Richard Bornat, took it back in public. There was no aptitude test, he wrote, and &ldquo;we hadn&rsquo;t shown that nature trumps nurture.&rdquo; He called his own claim absurd. I admire that retraction more than most discoveries. It&rsquo;s a hacker&rsquo;s move: he tested the story against the system, and the system won.</p>
+  <h3>Where I come down</h3>
+  <p>I was born <em>and</em> made. I always had a curiosity for puzzles. That part came with me. But my older brother and sister bullied me, and that taught me to break things and get around them. The puzzles gave me the itch. Getting around those two gave me the practice.</p>
+  <p>I think the research points the same way.</p>
+  <p>A number like 61 percent describes differences across a whole group of people. It can&rsquo;t tell you what any one child will become. Genes may help set how loud the itch is. They don&rsquo;t hand you a telephone, an unlocked room, a patient parent or a friend who knows more than you do.</p>
+  <div class="pullquote">The itch may be born. The hacker is made.</div>
+  <p>What the people around you do matters most at the fork in the road. When Britain&rsquo;s National Crime Agency looked at young people drifting into cybercrime in 2022, it judged that recognition and a sense of belonging were likely what pulled them further in. Those are the same things a good mentor, a local meetup or a decent teacher can offer. If we don&rsquo;t give a curious kid somewhere to belong, somebody else will. Ask Karl Koch.</p>
+
+  <h2 id="answer">IX. So what makes a hacker?</h2>
+  <p>First, what doesn&rsquo;t. Not a computer: Engressia had a telephone. Not a crime: Milhon and Kaminsky didn&rsquo;t need one. Not a job title, a degree or a hoodie. And not goodness, either. Koch was a hacker. Stallman himself says that caring about ethics &ldquo;is not part of being a hacker, it is a separate trait,&rdquo; and he&rsquo;s right.</p>
+  <p>Take away everything these people disagreed about, and four things are left:</p>
+  <ol class="lessons">
+    <li><strong>They notice the gap.</strong> Every system has a story about how it works, and a way it really works. Hackers can&rsquo;t stop seeing the space between.</li>
+    <li><strong>They put their hands on it.</strong> They don&rsquo;t take the manual&rsquo;s word for it, or anyone else&rsquo;s. They whistle into the phone and listen.</li>
+    <li><strong>They treat limits as claims.</strong> &ldquo;You can&rsquo;t do that&rdquo; isn&rsquo;t a wall. It&rsquo;s a statement, and it can be tested.</li>
+    <li><strong>They can&rsquo;t keep it to themselves.</strong> A zine, a manifesto, a conference stage, free code, a phone call to the vendor. The finding isn&rsquo;t finished until somebody else understands it.</li>
+  </ol>
+  <p>That makes a hacker. It doesn&rsquo;t make a good one. For that there is a fifth thing, a question every person here had to answer sooner or later:</p>
+  <div class="pullquote">Who pays for your curiosity?</div>
+  <p>If the answer is <em>I do</em>, in long nights and dead ends and lost sleep, you are in good company. If the answer is <em>a stranger who never agreed to it</em>, you are still a hacker, and you are doing harm. Mitnick&rsquo;s life turned on that question. So did Hutchins&rsquo;s. Kaminsky seems to have answered it early and never looked back.</p>
+  <p>The itch may be born in you. The skill is made, and so is the conscience. Curiosity makes a hacker. Conscience decides which kind.</p>
+
+  <p>Somewhere tonight a kid is poking at something they were told not to touch, just to see what it does. They may not have the word for it yet. Be the person who gives them the good version.</p>
+
+  <div class="note"><p><strong>If this one is close to home.</strong> Several people in this article died young, and suicide is part of this story. If you are struggling, you can call or text 988 in the United States, any hour. Elsewhere, <a href="https://findahelpline.com/">findahelpline.com</a> lists local lines.</p></div>
+
+  <h2 id="sources">Sources</h2>
+  <p class="refs-group">MIT and the word</p>
+  <ul class="refs">
+    <li>Peter Samson, <a href="http://www.gricer.com/tmrc/dictionary1959.html">TMRC Dictionary, 1959, with his 2005 comments</a>.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Tech_Model_Railroad_Club">Tech Model Railroad Club</a>; <a href="https://en.wikipedia.org/wiki/Spacewar!">Spacewar!</a>; <a href="https://en.wikipedia.org/wiki/Hacks_at_the_Massachusetts_Institute_of_Technology">Hacks at MIT</a>, Wikipedia.</li>
+    <li>&ldquo;Telephone Hackers Active,&rdquo; <em>The Tech</em>, vol. 83, no. 24 (November 20, 1963), described in <a href="https://en.wikipedia.org/wiki/Hacker">Wikipedia, &ldquo;Hacker&rdquo;</a>.</li>
+  </ul>
+  <p class="refs-group">Born or made</p>
+  <ul class="refs">
+    <li>Kevin F. Steinmetz, <a href="https://assets.pubpub.org/t7ul9agl/66bf20ed-08f1-48fb-a4f7-9e4ce64c9ec4.pdf">&ldquo;Becoming a Hacker: Demographic Characteristics and Developmental Factors,&rdquo;</a> <em>Journal of Qualitative Criminal Justice &amp; Criminology</em>.</li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/8776880/">&ldquo;Heritability of the Big Five Personality Dimensions and Their Facets: A Twin Study&rdquo;</a> (1996).</li>
+    <li>Harvey et al., &ldquo;Systemizers Are Better Code-Breakers,&rdquo; <em>Frontiers in Human Neuroscience</em> (2016), via <a href="https://www.sciencedaily.com/releases/2016/06/160601111353.htm">ScienceDaily</a>.</li>
+    <li>Macnamara, Hambrick and Oswald, <a href="https://pubmed.ncbi.nlm.nih.gov/24986855/">&ldquo;Deliberate Practice and Performance&rdquo;</a> (2014).</li>
+    <li><a href="https://retractionwatch.com/?p=21616">&ldquo;The camel doesn&rsquo;t have two humps,&rdquo;</a> Retraction Watch (July 18, 2014).</li>
+    <li>National Crime Agency, <a href="https://www.nationalcrimeagency.gov.uk/who-we-are/publications/596-nac-youth-pathways-into-cyber-crime/file">Youth Pathways into Cyber Crime</a> (June 2022).</li>
+  </ul>
+  <p class="refs-group">The ideas</p>
+  <ul class="refs">
+    <li>Steven Levy, <em>Hackers: Heroes of the Computer Revolution</em> (1984). <a href="https://www.gutenberg.org/ebooks/729">First two chapters, Project Gutenberg</a>.</li>
+    <li>Richard Stallman, <a href="https://stallman.org/articles/on-hacking.html">&ldquo;On Hacking&rdquo;</a>; <a href="https://www.gnu.org/philosophy/rms-hack.html">&ldquo;The Hacker Community and Ethics&rdquo;</a> (the &ldquo;separate trait&rdquo; line).</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc1392.txt">RFC 1392, Internet Users&rsquo; Glossary</a> (January 1993), entry for &ldquo;hacker.&rdquo;</li>
+    <li>Eric Hughes, <a href="https://w2.eff.org/Privacy/Crypto/Crypto_misc/cypherpunk.manifesto">&ldquo;A Cypherpunk&rsquo;s Manifesto&rdquo;</a> (March 9, 1993).</li>
+    <li>Aaron Swartz, <a href="https://archive.org/details/GuerillaOpenAccessManifesto">Guerilla Open Access Manifesto</a> (July 2008).</li>
+    <li>Chaos Computer Club, <a href="https://www.ccc.de/en/hackerethik">Hacker Ethics</a>.</li>
+    <li>E. Gabriella Coleman and Alex Golub, <a href="https://journals.sagepub.com/doi/10.1177/1463499608093814">&ldquo;Hacker Practice: Moral Genres and the Cultural Articulation of Liberalism,&rdquo;</a> <em>Anthropological Theory</em> (2008).</li>
+  </ul>
+  <p class="refs-group">The lives</p>
+  <ul class="refs">
+    <li>Moussouris: <a href="https://www.congress.gov/117/meeting/house/112699/witnesses/HHRG-117-SY21-Bio-MoussourisK-20210525.pdf">biography, U.S. House hearing, 2021</a>.</li>
+    <li>Engressia: <a href="https://www.npr.org/2007/08/20/13764518/joe-engressia-expert-phone-phreak-dies">NPR</a>; <a href="https://seclists.org/interesting-people/2007/Aug/126">New York Times obituary, archived</a>; <a href="https://scalar.usc.edu/works/phone-phreaking/joe-engressia?path=index">USC, Phone Phreaking</a>; Phil Lapsley, <em>Exploding the Phone</em> (2013), via <a href="https://en.wikipedia.org/wiki/Joybubbles">Wikipedia</a>; <a href="https://explodingthephone.com/extras/millington.php">Millington Telephone Company notes</a>; <a href="https://paperspast.natlib.govt.nz/newspapers/CHP19780408.2.101">1978 newspaper profile</a>.</li>
+    <li>Swartz: <a href="https://www.eff.org/deeplinks/2013/01/farewell-aaron-swartz">EFF</a>; <a href="https://www.scientificamerican.com/article/justice-system-overreach/">Scientific American</a>; <a href="https://en.wikipedia.org/wiki/Aaron_Swartz">Wikipedia</a>.</li>
+    <li>Milhon: <a href="https://people.well.com/conf/inkwell.vue/topics/190/St-Jude-Memorial-and-Virtual-Wak-page01.html">memorial on The WELL</a>; <a href="https://en.wikipedia.org/wiki/Jude_Milhon">Wikipedia</a>.</li>
+    <li>Zimmermann: <a href="https://www.mit.edu/~prz/EN/essays/Testimony.html">1996 Senate testimony</a>; <a href="https://www.mit.edu/~prz/EN/news/PRZ_case_dropped.html">case dropped</a>.</li>
+    <li>Holland: <a href="https://en.wikipedia.org/wiki/Wau_Holland">Wikipedia</a>; <a href="https://heise.de/-10040281">heise, 40 years of the BTX hack</a>; <a href="https://netzpolitik.org/2014/happy-30-jahre-btx-hack/">netzpolitik.org</a> (in German).</li>
+    <li>L0pht and Zatko: <a href="https://www.hsgac.senate.gov/hearings/weak-computer-security-in-government-is-the-public-at-risk-">Senate hearing, May 19, 1998</a>; <a href="https://lieu.house.gov/media-center/in-the-news/i-spoke-hacker-who-could-have-taken-down-internet-30-minutes">interview with Cris Thomas</a>; <a href="https://www.datacenterdynamics.com/en/news/twitter-whistleblower-peiter-mudge-zatko-named-darpa-cio/">DARPA appointment</a>.</li>
+    <li>Kaminsky: <a href="https://www.theregister.com/2021/04/25/dan_kaminsky_obituary/">The Register</a>; <a href="https://www.infosecurity-magazine.com/news-features/gone-too-soon-dan-kaminsky-hacker">Infosecurity Magazine</a>; <a href="https://tech.slashdot.org/story/21/05/01/0459205/how-should-we-honor-the-legacy-of-dan-kaminsky">&ldquo;random act of Kaminsky&rdquo;</a>.</li>
+    <li>Jack: <a href="https://www.npr.org/sections/thetwo-way/2013/07/26/205868748/elite-hacker-barnaby-jack-dies-at-36">NPR</a>; <a href="https://www.securityweek.com/hacker-barnaby-jack-died-accidental-overdose/">SecurityWeek</a>.</li>
+    <li>Mitnick: <a href="https://seclists.org/politech/2000/Mar/5">SecurityFocus report of his Senate answer, March 2, 2000</a>; <a href="https://govinfo.gov/content/pkg/CHRG-106shrg63639/html/CHRG-106shrg63639.htm">Senate Hearing 106-486</a>; <a href="https://webarchive.library.unt.edu/eot2008/20080916032623/http:/www.cybercrime.gov/mitnick.htm">Justice Department, August 9, 1999</a>; <a href="https://www.dignitymemorial.com/obituaries/las-vegas-nv/kevin-mitnick-11371668">family obituary</a>.</li>
+    <li>Koch: <a href="https://en.wikipedia.org/wiki/Karl_Koch_(hacker)">Wikipedia</a>; <a href="https://worldcrunch.com/culture-society/the-case-of-the-cold-war-hacker-found-dead-in-a-german-forest/">Worldcrunch</a>.</li>
+    <li>Lamo: <a href="https://krebsonsecurity.com/2018/03/adrian-lamo-homeless-hacker-who-turned-in-chelsea-manning-dead-at-37/">Krebs on Security</a>; <a href="https://www.npr.org/2019/09/19/760317486/the-mysterious-death-of-the-hacker-who-turned-in-chelsea-manning">NPR</a>.</li>
+    <li>Hutchins: <a href="https://krebsonsecurity.com/2019/04/marcus-malwaretech-hutchins-pleads-guilty-to-writing-selling-banking-malware/">Krebs on Security</a>; <a href="https://www.theregister.com/2019/07/26/hutchins_sentencing/">The Register</a>; <a href="https://www.securityweek.com/hacker-conversations-marcus-hutchins/">SecurityWeek</a>.</li>
+  </ul>
+  <p class="signoff">Malcolm R. Smith is the founder of Savvy Security LLC. Cover art is original work by Savvy Security LLC.</p>
+</main>
+<footer>Savvy Security LLC</footer>
+</body>
+</html>
