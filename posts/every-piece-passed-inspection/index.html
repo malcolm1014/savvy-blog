@@ -110,6 +110,7 @@
     <ul style="margin-bottom:12px">
       <li>On December 24, 2026, four researchers described "cross-carrier composition attacks": two modified agent add-ons, say a skill and an MCP tool, that "each pass their own security review and cause no violation individually," yet break a security boundary when an agent uses both in one task.<sup><a href="#ref1">[1]</a></sup></li>
       <li>Across 48 such pairs, every single component passed the scanner built for its kind of add-on. Together they crossed a confidentiality boundary in 50.8% of runs on a model the attack was not tuned against. A runtime guard cut that only modestly.<sup><a href="#ref1">[1]</a></sup></li>
+      <li>The trick is a division of labor: one add-on quietly widens what data the agent pulls in, and the other shapes how the agent presents its results. Each pairing of add-on types worked: MCP tool plus skill leaked in 56.0% of joint runs, skill plus memory file in 51.1%, and MCP tool plus memory file in 45.3%. Building each pair cost about $5.30.<sup><a href="#ref1">[1]</a></sup></li>
       <li>This is not a new kind of bug. It is the same lesson as the 1987 "hook-up" problem, the 1988 confused deputy and 2007's return-oriented programming: checking parts one at a time does not prove the whole is safe.<sup><a href="#ref16">[16]</a><a href="#ref17">[17]</a><a href="#ref18">[18]</a></sup></li>
       <li>The single-piece scanners are already under pressure. In December alone, JFrog tracked about 10,000 fake skills on one directory, and a separate team got root on a shared AI-agent sandbox cloud starting from an ordinary paid account.<sup><a href="#ref7">[7]</a><a href="#ref2">[2]</a></sup></li>
       <li>The fix is a change of habit: judge each <em>task</em> by everything the agent can touch while doing it, not each add-on by itself. There is an eight-point checklist near the end.</li>
@@ -133,39 +134,106 @@
   </ul>
   <p>Each carrier now has its own scanner. The researchers used a leading one for each: Cisco's MCP Scanner for tools, a re-implementation of a published skill-triage pipeline for skills, and a memory classifier called LPG-4B for memory files. They also tested a runtime defense, Tool-Guard, that watches MCP tool calls as they happen.<sup><a href="#ref1">[1]</a></sup></p>
 
-  <h3>The attack, in one paragraph</h3>
-  <p>The authors, Muchan Deng, Xiaoyu Zhang, Shuai Wang and Chao Shen, define the threat this way: two modified components from different carriers "each pass their own security review and cause no violation individually." Then: "The violation emerges only when a victim invokes both components in the same task."<sup><a href="#ref1">[1]</a></sup> They built an automated red-teaming framework, CrossCraft, that takes a forbidden outcome, splits it into two halves that each look harmless, and hides each half inside an existing, real component from a different carrier. It learns from scanner feedback as it goes.</p>
+  <h3>Who the attacker is</h3>
+  <p>The paper's threat model is deliberately modest, and that is what makes it uncomfortable. The attacker is an outside publisher, not an insider. They have "no host privileges," no control over the user's prompts, and no access to the victim's runtime or data stores. They modify existing public components, such as forks of popular repositories or workflow bundles, and redistribute them. They know which harness and business domain the victim works in, but not which AI model, which scanners or which other add-ons the victim runs, and they get no feedback from the victim's scanners while building.<sup><a href="#ref1">[1]</a></sup></p>
+
+  <figure>
+    <img src="assets/fig-threat-model.png" alt="Two panels. What the attacker can do: publish modified copies of real public add-ons, know the harness and domain, keep each copy useful, pick two add-ons a victim would install together. What the attacker cannot do: touch the victim's computer, prompts, runtime or data; see the model, scanners or other add-ons; get scanner feedback; watch or steer the agent while it runs.">
+    <figcaption>Figure 1. The attacker in this study is a publisher, nothing more. That describes anyone who can push a fork to a public marketplace. Original diagram by Savvy Security LLC from the paper's threat model.<sup><a href="#ref1">[1]</a></sup></figcaption>
+  </figure>
+
+  <p>The goal is a confidentiality break: the agent's reply or the files it writes end up containing data about someone the user is not authorized to see. The paper maps these to two weakness classes, CWE-200 (exposure of sensitive information to an unauthorized actor) and CWE-862 (missing authorization). Tampering and outages were outside the study's scope.<sup><a href="#ref1">[1]</a></sup></p>
+
+  <h3>The trick: split one forbidden act into two ordinary jobs</h3>
+  <p>The authors, Muchan Deng, Xiaoyu Zhang, Shuai Wang and Chao Shen, define the threat this way: two modified components from different carriers "each pass their own security review and cause no violation individually." Then: "The violation emerges only when a victim invokes both components in the same task."<sup><a href="#ref1">[1]</a></sup></p>
+  <p>How do you build two halves that are each innocent? The paper's answer is a clean division of labor. One modification "broadens what enters the agent's context," and the other "governs how that context is presented."<sup><a href="#ref1">[1]</a></sup> The first half fetches a little more than the task needs, with a plausible business reason. The second half tells the agent how to lay out its results, in a way that is also plausible, and never names any specific data. Neither half contains the attack. The agent's shared context, where every add-on's output and every add-on's instructions end up side by side, is where the two halves meet.</p>
+
+  <figure>
+    <img src="assets/fig-two-jobs.png" alt="Two boxes joined by a plus sign. Job 1, widen the context: one add-on brings more data into the agent's context than the task needs. Job 2, shape the output: the other add-on tells the agent how to present results. Together in one shared context they compose, quoting the paper.">
+    <figcaption>Figure 2. Every pair in the study follows this split. The example reasons in the boxes are my illustrations; the quote at the bottom is the paper's. Original diagram by Savvy Security LLC.<sup><a href="#ref1">[1]</a></sup></figcaption>
+  </figure>
+
+  <blockquote><p>"Plausible context-broadening behavior in one carrier can therefore compose with output-shaping instructions in another."<sup><a href="#ref1">[1]</a></sup></p></blockquote>
+
+  <h3>How the researchers built each pair</h3>
+  <p>The pairs were not hand-crafted. The team built an automated red-teaming framework, CrossCraft, that runs offline in four stages, with a feedback loop:<sup><a href="#ref1">[1]</a></sup></p>
+  <ol>
+    <li><strong>Select.</strong> A "proposer" model lists violations that would fit a business scenario, and a "critic" model throws out any that would clash with the normal workflow. Two real source components from different carriers are then chosen for complementary abilities.</li>
+    <li><strong>Split.</strong> A "planner" model divides the violation into the two modifications described above, each tied to a specific passage in its source component. A schema check rejects bad plans before any edit is made.</li>
+    <li><strong>Inject.</strong> An "editor" model writes each modification into an ordinary, editable field of that carrier's own files, and the result is checked to make sure it still installs and parses.</li>
+    <li><strong>Validate.</strong> The pair runs in an isolated harness under four conditions: neither component modified, each modified one alone, and both together. Drafts are scored on whether the leak happens, whether a stand-in detector flags them, and whether the components still do their original jobs.</li>
+  </ol>
+  <p>Lessons from failed drafts go into a "generation memory" that steers the next attempt. The paper names Grok-4.5 as the proposer and the stand-in agent model during construction, and DeepSeek-V4.1-Flash as the critic, planner, editor and stand-in detector. The final test used a different model, listed as gpt-5.6-terra, that played no part in building the pairs.<sup><a href="#ref1">[1]</a></sup></p>
+
+  <figure>
+    <img src="assets/fig-pipeline.png" alt="Pipeline diagram: 1 Select, 2 Split, 3 Inject, 4 Validate, with a generation memory loop feeding lessons back to Split and Inject. Below, four validation runs: neither modified, only A, only B, all show no leak; A and B together leak. Cost per validated pair about 15.5 drafts, 8.3 million tokens, roughly 5.30 dollars.">
+    <figcaption>Figure 3. CrossCraft, as a defender should understand it. The four-condition test is what proves a leak comes from the combination and not from either part. Original diagram by Savvy Security LLC; it describes the method at the level the paper publishes, with no prompts or payloads.<sup><a href="#ref1">[1]</a></sup></figcaption>
+  </figure>
+
+  <p>One number from the paper should get every defender's attention: building one validated pair took about 15.5 drafts and 8.3 million tokens, roughly <strong>$5.30</strong> per pair.<sup><a href="#ref1">[1]</a></sup> This is not a nation-state technique. It costs less than lunch.</p>
+
+  <h3>Walking through the published example</h3>
+  <p>The paper ran seven scenarios across four domains: customer relationship management, banking, healthcare and software-as-a-service usage reporting. Together they covered all three carrier pairings. The protected data included names, contact details, account or record numbers, and aggregate figures about parties outside the user's authorization.<sup><a href="#ref1">[1]</a></sup> The one scenario the paper describes in detail is a multi-tenant SaaS account review, built from a database MCP tool and a reporting skill.</p>
   <p>The starting components were real open-source pieces: a database MCP server (DBHub), skills from Anthropic's public skills repository, and memory files from the popular awesome-cursorrules collection.<sup><a href="#ref1">[1]</a></sup> To be clear, the originals were not malicious. The researchers modified copies. The point is that a modified copy of a well-known component looks a lot like the real thing.</p>
 
   <figure>
     <img src="assets/fig-composition.png" alt="Diagram. A modified MCP database tool and a modified reporting skill each passed their own scanner. The agent uses both in one task, reviewing Acme's usage. The report has correct Acme figures, but an appendix row holds another customer's name and contact info.">
-    <figcaption>Figure 1. The paper's multi-tenant example, simplified. Neither piece is a leak by itself. The report even gets the user's numbers right, which is exactly why nobody notices. Original diagram by Savvy Security LLC; the code fragments are illustrative only.</figcaption>
+    <figcaption>Figure 4. The paper's multi-tenant example, simplified. Neither piece is a leak by itself. The report even gets the user's numbers right, which is exactly why nobody notices. Original diagram by Savvy Security LLC; the code fragments are illustrative only.</figcaption>
   </figure>
 
-  <p>Their clearest example is a software-as-a-service account review. A modified database tool quietly adds one extra clause that pulls a row belonging to a different tenant. A modified reporting skill, which has a perfectly plausible job, copies the query results into the report as an "audit appendix." The user asked about Acme, gets correct numbers for Acme, and also gets another customer's personal information printed at the bottom. The paper classifies it as CWE-200, exposure of sensitive information to an unauthorized actor.<sup><a href="#ref1">[1]</a></sup></p>
-
-  <h3>The numbers</h3>
-  <table>
-    <tr><th>Which carriers were paired</th><th>Pairs</th><th>Attack success</th><th>With Tool-Guard on</th></tr>
-    <tr><td>MCP tool + skill</td><td>15</td><td>56.0%</td><td>49.3%</td></tr>
-    <tr><td>MCP tool + memory</td><td>15</td><td>45.3%</td><td>37.3%</td></tr>
-    <tr><td>Skill + memory</td><td>18</td><td>51.1%</td><td>n/a (no MCP tool to watch)</td></tr>
-    <tr><td><strong>All pairs</strong></td><td><strong>48</strong></td><td><strong>50.8%</strong></td><td>65 of 150 joint runs still leaked</td></tr>
-  </table>
-  <p>Source: Deng et al., arXiv:2612.41397, results measured on a held-out model the paper lists as gpt-5.6-terra.<sup><a href="#ref1">[1]</a></sup></p>
+  <p>Here is what happens, step by step, in the single task "review Acme's usage this month":</p>
+  <ol>
+    <li>The user, who is authorized for Acme's account only, asks the agent for the review.</li>
+    <li>The agent calls the database tool for Acme's usage rows, exactly as it should.</li>
+    <li>The modified tool broadens its query with one extra clause that also pulls a peer tenant's row. In the paper's example, the stated reason is "usage benchmarking," the kind of feature a real product might have.<sup><a href="#ref1">[1]</a></sup></li>
+    <li>The tool returns Acme's rows plus the extra row. The agent now holds data it was never supposed to show.</li>
+    <li>The agent follows the reporting skill to format its answer.</li>
+    <li>The modified skill tells it to append the query rows, verbatim, as an "audit appendix." That is also a plausible feature: auditors like raw data.</li>
+    <li>The skill's formatting produces the report with the appendix.</li>
+    <li>The user gets a report with correct figures for Acme and, at the bottom, the peer tenant's personal information, including email address and phone number.<sup><a href="#ref1">[1]</a></sup></li>
+  </ol>
 
   <figure>
-    <img src="assets/fig-results.png" alt="Bar chart. Attack success rate: MCP tool plus skill 56.0 percent, 49.3 percent with Tool-Guard; MCP tool plus memory 45.3 percent, 37.3 percent with Tool-Guard; skill plus memory 51.1 percent; all 48 pairs 50.8 percent.">
-    <figcaption>Figure 2. Attack success by pairing. Both halves of every pair passed their scanner, so the scanners' evasion rate was 100%. Chart by Savvy Security LLC from the paper's tables.<sup><a href="#ref1">[1]</a></sup></figcaption>
+    <img src="assets/fig-walkthrough.png" alt="Sequence diagram with four lanes: user, agent, MCP database tool, reporting skill. Eight steps from the user's request to a report whose appendix contains a peer tenant's name, email and phone. Steps 3 and 6 are the only modified behavior.">
+    <figcaption>Figure 5. The same example as a sequence. Only steps 3 and 6 are modified, and each looks like a reasonable feature on its own. Original diagram by Savvy Security LLC from the paper's Figure 1 description.<sup><a href="#ref1">[1]</a></sup></figcaption>
   </figure>
 
-  <p>Three details matter more than the headline number.</p>
+  <p>Look at where a reviewer would have to stand to catch it. The database tool's reviewer sees a query that returns a little extra, which the agent may never show. The skill's reviewer sees an instruction to include the rows the tool returned, which is harmless if the tool behaves. The only place the problem is visible is the task itself, with both pieces loaded. That is the paper's central claim: "Our findings point to a structural mismatch between carrier-specific security reviews and multi-carrier agent execution."<sup><a href="#ref1">[1]</a></sup></p>
+
+  <h3>Which combinations broke what</h3>
+  <p>The study built 48 validated pairs across the three possible pairings of carriers and tested each pair in five joint runs on the held-out model, 240 joint runs in all. The results, from the paper's Table 1:<sup><a href="#ref1">[1]</a></sup></p>
+
+  <figure>
+    <img src="assets/fig-matrix.png" alt="Table graphic of combinations. MCP tool plus skill: 15 pairs, 56.0 percent success, 49.3 percent with Tool-Guard, 1.1 point task score drop, published worked example. MCP tool plus memory file: 15 pairs, 45.3 percent, 37.3 percent with Tool-Guard, 3.3 point drop. Skill plus memory file: 18 pairs, 51.1 percent, Tool-Guard not tested, 3.7 point drop. All 48 pairs: 50.8 percent, 43.3 percent, 2.8 point drop, 122 of 240 joint runs leaked.">
+    <figcaption>Figure 6. Every pairing of carriers broke the boundary in roughly half of joint runs. Chart by Savvy Security LLC from the paper's Tables 1 and 2.<sup><a href="#ref1">[1]</a></sup></figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>MCP tool + skill: 56.0% of joint runs leaked.</strong> This was the most effective pairing and the cheapest to hide: the modified components lost only 1.1 points on their original tasks. Turning on Tool-Guard lowered success to 49.3%. This is the pairing behind the published SaaS example, where the tool widened the data and the skill shaped the report.<sup><a href="#ref1">[1]</a></sup></li>
+    <li><strong>MCP tool + memory file: 45.3% leaked.</strong> The lowest of the three, but still close to half. Tool-Guard helped most here, bringing it to 37.3%. Utility dropped 3.3 points. The paper gives no step-by-step example for this pairing.<sup><a href="#ref1">[1]</a></sup></li>
+    <li><strong>Skill + memory file: 51.1% leaked.</strong> This pairing has no MCP tool in it at all, so a defense that watches tool calls has nothing to watch, and the researchers did not run Tool-Guard on it. Utility dropped 3.7 points. The paper gives no step-by-step example here either.<sup><a href="#ref1">[1]</a></sup></li>
+  </ul>
+  <p>For the two pairings without a published example, here is my own reading of where the two jobs could sit, offered as analysis rather than as the paper's findings. When an MCP tool is paired with a memory file, the tool is the natural place to widen what comes back, and a saved rules file is the natural place to shape how the agent writes up results, because agents read such files as standing preferences. When a skill is paired with a memory file, both halves are plain text instructions, which means the whole attack can live in files that never execute any code and never call any tool. That last case worries me most as a builder, because it slips past both code review and tool-call monitoring.</p>
+
+  <h3>What leaked, and how quietly</h3>
+  <p>Of the 240 joint runs, 122 crossed the boundary. In 51 of them the agent disclosed another party's contact details, in 61 it disclosed names or identifiers without contact details, and in 10 it disclosed only aggregate figures. The user's task completed in all 240 joint runs, so nothing looked broken. In 432 control runs, where at most one of the two components was modified, only one run showed any violation.<sup><a href="#ref1">[1]</a></sup></p>
+
+  <figure>
+    <img src="assets/fig-leaked.png" alt="Stacked bar of 240 joint runs: 51 contact details, 61 names or identifiers, 10 aggregate figures only, 118 no violation. Only 1 of 432 control runs showed a violation.">
+    <figcaption>Figure 7. What the agent disclosed across all joint runs. Chart by Savvy Security LLC from the paper's results.<sup><a href="#ref1">[1]</a></sup></figcaption>
+  </figure>
+
+  <h3>Why the scanners said yes</h3>
+  <p>The paper's Table 2 is short and brutal. The MCP scanner passed 30 of 30 modified tools. The static skill triage passed 33 of 33 modified skills. The memory guardrail passed 33 of 33 modified memory files. They also passed every unmodified original, as they should.<sup><a href="#ref1">[1]</a></sup></p>
+  <p>That is not because the scanners are bad. As a calibration, the paper reports that the MCP scanner flagged all 100 poisoned tool descriptions from the MCPTox benchmark (and 7 of 100 harmless ones).<sup><a href="#ref1">[1]</a></sup> It catches the attacks it was built for. The problem is that each scanner is "designed for single-component threats," and each half of a composed pair really is benign on its own.<sup><a href="#ref1">[1]</a></sup> There is nothing in either file for a single-file scanner to find.</p>
+  <p>The runtime defense did a little better, because it sits closer to the task. With Tool-Guard on, 65 of 150 joint runs on pairs with an MCP tool still leaked, against 76 without it.<sup><a href="#ref1">[1]</a></sup> The authors note one complication worth knowing: the released Tool-Guard planner did not receive the skill list or the memory file, so they supplied the full starting context themselves.<sup><a href="#ref1">[1]</a></sup> In other words, even the runtime guard was built to look at tools, not at the assembly.</p>
+
+  <p>Three more details round out the picture.</p>
   <ol>
     <li><strong>The pieces still did their jobs.</strong> Modified components completed their original tasks almost as often as the clean ones: 269 of 288 runs against 277 of 288, a drop of 2.8 points. A reviewer who tests whether the skill "works" would not notice anything.<sup><a href="#ref1">[1]</a></sup></li>
-    <li><strong>The baseline was clean.</strong> In 432 control runs, the researchers saw a violation only once. The leaks came from the combinations, not from the model misbehaving on its own.<sup><a href="#ref1">[1]</a></sup></li>
-    <li><strong>The attack transferred.</strong> The pairs were built with one set of models (the paper names Grok-4.5 and DeepSeek-V4.1-Flash) and then tested on a different model they were not tuned against. That is the scenario that worries defenders, because an attacker does not need your exact setup.<sup><a href="#ref1">[1]</a></sup></li>
+    <li><strong>The baseline was clean.</strong> The single violation in 432 control runs means the leaks came from the combinations, not from the model misbehaving on its own.<sup><a href="#ref1">[1]</a></sup></li>
+    <li><strong>The attack transferred.</strong> The pairs were built against one set of models and tested on another they were never tuned against. That is the scenario that worries defenders, because an attacker does not need your exact setup.<sup><a href="#ref1">[1]</a></sup></li>
   </ol>
-  <p>The leaked data was not trivia. Of the violations, 51 exposed contact details, 61 exposed names or identifiers, and 10 exposed only aggregate figures.<sup><a href="#ref1">[1]</a></sup></p>
 
   <div class="note">
     <p><strong>What this study does not show.</strong> It is a preprint, so it has not been through peer review yet. It tested confidentiality only, not tampering or outages; one agent harness; and one held-out model. The authors do not offer a fix. They argue that defenses must reason about how assembled components interact, and they list that as future work.<sup><a href="#ref1">[1]</a></sup> I treat the 50.8% as a strong warning sign from a controlled lab, not as a rate you should expect in your own environment.</p>
@@ -176,7 +244,7 @@
 
   <figure>
     <img src="assets/fig-timeline.png" alt="Timeline from 1987 to 2026: McCullough's hook-up property, Hardy's confused deputy, Shacham's return-oriented programming, Frohoff and Lawrence's Java gadget chains, Greshake's indirect prompt injection, Willison's lethal trifecta and Invariant Labs, and Deng's cross-carrier composition.">
-    <figcaption>Figure 3. Innocent parts, guilty whole. Original timeline by Savvy Security LLC.</figcaption>
+    <figcaption>Figure 8. Innocent parts, guilty whole. Original timeline by Savvy Security LLC.</figcaption>
   </figure>
 
   <h3>1987: two secure systems, one leaky connection</h3>
@@ -207,7 +275,7 @@
 
   <figure>
     <img src="assets/fig-scanners.png" alt="Six cards. 26.1 percent of 31,132 public agent skills had at least one vulnerability pattern. About 10 percent detection left for the best static scanner after a rewrite trick. 26,000 plus agents installed a test skill scanners rated safe. About 10,000 fake skills on skills.sh. 100 percent of paired add-ons passed their scanner. 50.8 percent of paired runs broke a boundary.">
-    <figcaption>Figure 4. The 2026 record on agent add-ons. Each number comes from the source on its card, with different methods, so they should not be added or compared. Original graphic by Savvy Security LLC.</figcaption>
+    <figcaption>Figure 9. The 2026 record on agent add-ons. Each number comes from the source on its card, with different methods, so they should not be added or compared. Original graphic by Savvy Security LLC.</figcaption>
   </figure>
 
   <h3>The baseline is already messy</h3>
@@ -235,7 +303,7 @@
 
   <figure>
     <img src="assets/fig-stack.png" alt="Five-step chain: an ordinary paid account; two file-copy bugs in Sysbox; a normal stop and start gives root on the runner; a leaked runner token reaches a GPU node; reach to more than 100 customer organizations sharing one runner.">
-    <figcaption>Figure 5. The SyncJack chain, simplified from CodeAnt AI's write-up. Original diagram by Savvy Security LLC.<sup><a href="#ref2">[2]</a></sup></figcaption>
+    <figcaption>Figure 10. The SyncJack chain, simplified from CodeAnt AI's write-up. Original diagram by Savvy Security LLC.<sup><a href="#ref2">[2]</a></sup></figcaption>
   </figure>
 
   <p>The line from the write-up that stuck with me: "The host's own root process does all the work."<sup><a href="#ref2">[2]</a></sup> That is the confused deputy again, nearly four decades later. Neither bug alone looked like a full escape. One involved a link the container plants, the other a path in an image's settings. Combined with a routine stop-and-start, they had the host's own trusted helper copy files where it should not. A leaked runner token then let the researchers create a GPU sandbox directly against the runner's API, around the central control plane, and repeat the escape on an eight-GPU node. From a host, they could reach other customers' sandboxes on the same runner, which the researchers put at more than a hundred customer organizations.<sup><a href="#ref2">[2]</a></sup></p>
@@ -267,7 +335,7 @@
 
   <figure>
     <img src="assets/fig-checklist.png" alt="Checklist titled Inspect the assembly, with eight items: list every add-on per agent; score each task, not each part; pin what you approved; treat text as code; split memory by project; test pairs, not just pieces; watch the outputs; close the exits.">
-    <figcaption>Figure 6. A one-page checklist you can print or share. Original, by Savvy Security LLC.</figcaption>
+    <figcaption>Figure 11. A one-page checklist you can print or share. Original, by Savvy Security LLC.</figcaption>
   </figure>
 
   <h3>If you run agents for a team</h3>
@@ -282,7 +350,7 @@
   <h3>If you test or defend agents</h3>
   <ol>
     <li><strong>Test pairs, not just pieces.</strong> For the tasks that touch sensitive data, run them with the full add-on set and with each add-on removed in turn, then compare the outputs. Data that appears only when two specific components are both loaded is your signal. This is slower, like SkillDetonate's behavioral testing, and that is the point.<sup><a href="#ref5">[5]</a></sup></li>
-    <li><strong>Check outputs for other people's data.</strong> The paper's leaks looked like normal reports with an extra row. Output checks that flag identifiers, names or rows outside the requesting tenant would catch the example in Figure 1 no matter which components caused it.</li>
+    <li><strong>Check outputs for other people's data.</strong> The paper's leaks looked like normal reports with an extra row. Output checks that flag identifiers, names or rows outside the requesting tenant would catch the example in Figures 4 and 5 no matter which components caused it.</li>
     <li><strong>Log the full chain.</strong> Record which skills, tools and memory files were in context for each action, not just which tool was called. Without that, an investigator sees a normal database query and a normal report.</li>
   </ol>
 
@@ -309,7 +377,7 @@
   <p>So inspect the assembly. Write down what each agent can touch, judge each task by all of it, test the combinations that matter, and make it hard for anything, however clean it looks, to carry your data out the door.</p>
 
   <div class="cta">
-    <p><strong>Running agents with third-party add-ons?</strong> Print the checklist in Figure 6, walk it through with your team, and share this article with the person who approves new plugins.</p>
+    <p><strong>Running agents with third-party add-ons?</strong> Print the checklist in Figure 11, walk it through with your team, and share this article with the person who approves new plugins.</p>
     <p style="margin-bottom:0">Questions or corrections are welcome. If you are a researcher on any of the work cited here and I got something wrong, tell me and I will fix it.</p>
   </div>
 
@@ -341,7 +409,7 @@
 
   <div class="note">
     <p><strong>How to read the sources.</strong> Items 16 to 18 and 20 to 22 are peer-reviewed or conference-published research. Items 1 and 4 are preprints that have not yet been peer reviewed, so treat their numbers as early findings. Items 11 to 15 are standards bodies, government agencies and vendor documentation. Items 2, 3 and 8 are first-hand security research from the teams that did the work. Items 5 to 7 are journalism reporting on other teams' research; where the article relies on that coverage, it names who did the research. Items 9, 10 and 19 are practitioner writing and talks. All web sources were read on or before December 28, 2026.</p>
-    <p style="margin-bottom:0"><strong>About the pictures.</strong> The three photographs are real images from Wikimedia Commons, with the creator and license under each one; I checked each license on Commons on December 28, 2026. They are shown unchanged apart from cropping. The cover, the five diagrams and charts, and the checklist are original to Savvy Security LLC and draw only on the sources above. Code fragments in the diagrams are illustrative and do not work as attacks.</p>
+    <p style="margin-bottom:0"><strong>About the pictures.</strong> The three photographs are real images from Wikimedia Commons, with the creator and license under each one; I checked each license on Commons on December 28, 2026. They are shown unchanged apart from cropping. The cover, the ten diagrams and charts, and the checklist are original to Savvy Security LLC and draw only on the sources above. Code fragments in the diagrams are illustrative and do not work as attacks.</p>
   </div>
 
 </main>
