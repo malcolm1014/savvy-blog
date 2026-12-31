@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Proof Is Only as Honest as the Promise: Inside Rattle, Anthropic's Rust-Like Language for Code That AI Writes</title>
+<meta name="description" content="A sourced feature on Rattle, Anthropic's Rust-like research language that proves programs correct down to machine code: how it works, what's been built with it, how to get started, the team's own advice, and why the real security question moves from the code to the contract.">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Proof Is Only as Honest as the Promise">
+<meta property="og:description" content="Anthropic's Rattle makes code prove it keeps its promises, down to the bytes. Here's how it works, how to try it, and why the promise itself is the new thing to review.">
+<meta property="og:image" content="https://malcolm1014.github.io/savvy-blog/posts/the-proof-is-only-as-honest-as-the-promise/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://malcolm1014.github.io/savvy-blog/posts/the-proof-is-only-as-honest-as-the-promise/">
+<meta property="og:site_name" content="Savvy Security LLC">
+<meta property="article:author" content="Malcolm R. Smith">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Proof Is Only as Honest as the Promise">
+<meta name="twitter:description" content="Inside Rattle, Anthropic's Rust-like language for code that AI writes.">
+<meta name="twitter:image" content="https://malcolm1014.github.io/savvy-blog/posts/the-proof-is-only-as-honest-as-the-promise/assets/cover.png">
+
+<style>
+  :root{
+    --bg:#f8fafc; --fg:#0f172a; --muted:#475569; --rule:#e2e8f0;
+    --accent:#2563eb; --card:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8; --rule:#1e293b; --accent:#60a5fa; --card:#0f172a; }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.7; font-size:18px;
+  }
+  .hero{
+    background:#0b1220 url('assets/cover.png') center/cover no-repeat;
+    aspect-ratio:1200/630; width:100%;
+  }
+  main{max-width:720px; margin:0 auto; padding:40px 20px 80px;}
+  .kicker{color:var(--accent); font-weight:700; letter-spacing:.08em; font-size:.8rem; text-transform:uppercase; margin:0 0 8px;}
+  h1{font-size:1.9rem; line-height:1.25; margin:0 0 6px;}
+  .dek{font-size:1.05rem; color:var(--muted); font-style:italic; margin:0 0 10px;}
+  .byline{color:var(--muted); font-size:.95rem; margin:0 0 32px;}
+  h2{font-size:1.35rem; margin:44px 0 12px; border-bottom:1px solid var(--rule); padding-bottom:8px;}
+  h3{font-size:1.08rem; margin:28px 0 10px; color:var(--fg);}
+  p{margin:0 0 18px;}
+  ul,ol{margin:0 0 18px; padding-left:22px;}
+  li{margin-bottom:8px;}
+  hr{border:none; border-top:1px solid var(--rule); margin:32px 0;}
+  strong{color:var(--fg);}
+  em{color:var(--fg);}
+  a{color:var(--accent); word-break:break-word;}
+  .abstract{
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent);
+    border-radius:8px; padding:20px 22px; margin:0 0 32px; font-size:.98rem;
+  }
+  .abstract p{margin:0 0 12px;}
+  .abstract p:last-child{margin-bottom:0;}
+  blockquote{
+    margin:0 0 18px; padding:14px 20px; border-left:3px solid var(--accent);
+    background:var(--card); border-radius:0 8px 8px 0; font-style:italic;
+  }
+  blockquote p{margin:0;}
+  table{width:100%; border-collapse:collapse; margin:0 0 18px; font-size:.88rem; display:block; overflow-x:auto;}
+  th,td{border:1px solid var(--rule); padding:9px 11px; text-align:left; vertical-align:top;}
+  th{background:var(--card); font-weight:600;}
+  .refs{font-size:.85rem; color:var(--muted); padding-left:26px;}
+  .refs li{margin-bottom:10px; word-break:break-word;}
+  .tiers h3{margin-top:22px;}
+  .note{
+    background:var(--card); border:1px solid var(--rule); border-radius:8px;
+    padding:18px 20px; margin:0 0 18px; font-size:.92rem; color:var(--muted);
+  }
+  .cta{
+    margin-top:48px; padding:24px; border:1px solid var(--rule); border-radius:10px;
+    background:var(--card);
+  }
+  .cta p{margin:0 0 14px;}
+  footer{color:var(--muted); font-size:.85rem; text-align:center; padding:24px 20px 40px;}
+  figure{margin:30px 0 10px;}
+  figure img{width:100%; max-width:640px; display:block; margin:0 auto; border-radius:8px; border:1px solid var(--rule); background:#fff;}
+  figcaption{font-size:.9rem; color:var(--muted); margin-top:10px;}
+  sup a{text-decoration:none; font-weight:600;}
+  .rule-box{background:var(--card); border:2px solid var(--accent); border-radius:10px; padding:18px 22px; margin:0 0 22px;}
+  .rule-box p{margin:0 0 10px;} .rule-box p:last-child{margin-bottom:0;}
+  .example{background:var(--card); border:1px dashed var(--rule); border-radius:8px; padding:16px 20px; margin:0 0 22px;}
+  .example p:last-child{margin-bottom:0;}
+  pre{background:#0b1220; color:#e5e7eb; padding:16px 18px; border-radius:8px; overflow-x:auto; font-size:.82rem; line-height:1.5; margin:0 0 18px;}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9em;}
+  p code, li code, td code{background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:1px 5px;}
+</style>
+
+</head>
+<body>
+
+<div class="hero" role="img" aria-label="Cover image: The proof is only as honest as the promise. A line of Rust-like code carries a requires and ensures contract, and an arrow runs from the code through a proof checker down to machine code bytes, with a magnifying glass held over the contract."></div>
+
+<main>
+  <p><a href="../../">&larr; All articles</a></p>
+  <p class="kicker">Savvy Security LLC &middot; AI &amp; Secure Code</p>
+  <h1>The Proof Is Only as Honest as the Promise: Inside Rattle, Anthropic's Rust-Like Language for Code That AI Writes</h1>
+  <p class="dek">Anthropic has released a research language that makes a program prove it keeps its promises, all the way down to the bytes the processor runs. That is a big idea for a world where AI writes most code. It also moves the security question somewhere most teams aren't looking yet: away from the code, and onto the promise itself. Here is how Rattle works, what has been built with it, how to try it, and what its own builders tell you to watch out for.</p>
+  <p class="byline">By Malcolm R. Smith &mdash; Savvy Security LLC &middot; December 31, 2026</p>
+
+  <div class="abstract">
+    <p><strong>The short version.</strong></p>
+    <ul style="margin-bottom:12px">
+      <li><strong>Yes, it's real.</strong> Rattle is a "Rust-like, dependently-typed language" from Anthropic, published on GitHub in December 2026 under the Apache 2.0 license.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref9">[9]</a></sup> Its syntax, type system, intermediate code and standard library all follow Rust's.<sup><a href="#ref1">[1]</a></sup></li>
+      <li><strong>What makes it different:</strong> each function can carry a written promise, called a contract, and the build fails unless a proof shows the code keeps it. Those proofs reach down to the finished x86 Linux program.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></li>
+      <li><strong>Who built it:</strong> on Hacker News, Anthropic's Sujay Jayakar wrote that he, Ben Driscoll and Rohan Yadav created Rattle.<sup><a href="#ref5">[5]</a></sup></li>
+      <li><strong>Its status:</strong> a research preview. Anthropic says it is not maintained, not accepting contributions and "not security audited," and should not be used in production.<sup><a href="#ref1">[1]</a></sup></li>
+      <li><strong>The security lesson:</strong> a proof shows the code matches the contract. It can't show the contract says what you meant. When AI writes both, people have to review the promise, not just the code.<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref11">[11]</a></sup></li>
+    </ul>
+    <p>If you're curious what all the fuss is about, read Parts 1, 3 and 4. If you write code or run a development team, Parts 2, 5 and 6 are for you.</p>
+  </div>
+
+  <h2>Why I wrote this now</h2>
+  <p>A reader asked me a simple question this week: did Anthropic really build its own programming language off Rust? The short answer is yes, close enough. The longer answer is more interesting, because Rattle isn't trying to be a faster Rust or a friendlier Rust. It's trying to answer a question every security team is about to face.</p>
+  <p>That question is this. AI tools already write a large share of new code, and that code is not reliably safe. In a 2025 study, Veracode tested more than 100 large language models on 80 coding tasks and found that 45% of the AI-generated code introduced security flaws.<sup><a href="#ref15">[15]</a></sup> Its CTO, Jens Wessling, put it bluntly: "GenAI models make the wrong choices nearly half the time, and it's not improving."<sup><a href="#ref15">[15]</a></sup> Human code review doesn't scale to that volume. So who checks the machine's work?</p>
+  <p>Anthropic's answer is: math does. Its README states the bet in one sentence: "We believe formal verification of programs is a critical technology for enabling the correct and secure development of software when LLMs write most code."<sup><a href="#ref1">[1]</a></sup></p>
+  <p>I think that's a serious idea, and this article explains it in plain terms. But I also think most coverage has missed the part that matters most for security. I call it the <strong>promise gap</strong>: the space between what a contract says and what you meant it to say. A proof closes every gap except that one. Everything in Part 4 is about it.</p>
+
+  <h2>Part 1: What Rattle is</h2>
+  <p>Rattle comes as one GitHub repository with three major pieces.<sup><a href="#ref1">[1]</a></sup></p>
+  <ul>
+    <li><strong>Rattle,</strong> the language: its compiler, its program logic, its standard library and examples.</li>
+    <li><strong>AnTT,</strong> a proof assistant (a program that checks mathematical proofs) in which Rattle's contracts and proofs are written. The guide compares it to Agda and Lean.<sup><a href="#ref2">[2]</a></sup></li>
+    <li><strong>A formal model of x86 processors and Linux,</strong> which is the "ground floor" that Rattle's proofs reach down to.</li>
+  </ul>
+  <p>The README lists three goals, in the team's own words:<sup><a href="#ref1">[1]</a></sup></p>
+  <blockquote><p><strong>Correctness:</strong> "Rattle enables end-to-end verification of general-purpose programs, all the way down to their executable's bytes running on the target processor."</p></blockquote>
+  <blockquote><p><strong>Fast compilation:</strong> "Rattle aims for 10x faster debug builds than Rust and fast incremental builds, with less than 100ms from an edit to a binary in incremental mode."</p></blockquote>
+  <blockquote><p><strong>Fast binaries:</strong> Rattle "is suitable for low-level systems programming, from OS kernels and drivers to language runtimes to distributed systems. It has a fully verified, self-hosted O3 backend that is competitive with LLVM O3."</p></blockquote>
+  <p>On Hacker News, Sujay Jayakar, who posts as sujayakar and authored the repository's first commit, introduced the project this way: "ben driscoll (...), rohan yadav (...), and I created rattle, and we're happy to answer questions here." He described the release as an early look: "we're sharing this early as a research artifact to share the ideas and seek feedback on the language."<sup><a href="#ref5">[5]</a></sup> Asked why they didn't simply build on Lean, a popular proof assistant, he said they wanted Rust-like low-level control, and that "it's not natural to extend lean to do so." He added that "we also wanted easily attainable rust levels of performance."<sup><a href="#ref5">[5]</a></sup></p>
+  <p>So is it "built off Rust"? In design, yes. The acknowledgments say Rattle's "syntax, type system, MIR, and standard library all follow Rust's."<sup><a href="#ref1">[1]</a></sup> In code, it is its own compiler. The Rattle compiler is bootstrapped from AnTT, and AnTT itself is built with the Rust toolchain.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref16">[16]</a></sup></p>
+
+  <h2>Part 2: How it works, step by step</h2>
+
+  <figure>
+    <img src="assets/fig-pipeline.png" alt="A four-step diagram of how Rattle builds a program. 1, you write Rust-like code with a contract: requires and ensures. 2, the front end turns the source into MIR, the compiler's intermediate code; this step is trusted, not proved. 3, the AnTT proof checker proves the MIR keeps the contract; if a proof fails, the build fails. 4, verified backends turn MIR into an x86 Linux program, and each one proves it kept the meaning. A side note says the proofs end at a tested model of x86 and Linux, and that people still have to review the contract.">
+    <figcaption>How a Rattle program goes from a promise to machine code, and the two places where trust still sits with people. <span class="credit">Illustration: Savvy Security LLC, from sources 1, 2 and 3.</span></figcaption>
+  </figure>
+
+  <h3>Step 1: You write the promise next to the code</h3>
+  <p>A Rattle function can carry a contract. <code>requires</code> says what must be true before the function runs. <code>ensures</code> says what will be true when it returns. Here is the team's own example, a function that reads an item out of a list:<sup><a href="#ref1">[1]</a></sup></p>
+<pre><code>#[total]
+pub fn at(&amp;self, index: usize) -&gt; &amp;T
+    requires { index &lt; length self.now }
+    ensures { specs.IsAt self.now index result.now }
+{
+    unsafe { &amp;*self.buffer.as_ptr().add(index) }
+}</code></pre>
+  <p>In plain English: "Only call me with an index that's inside the list, and I promise to hand back the item at that spot." The README points out that this function "has no bounds check, since each caller proves that the index is in bounds."<sup><a href="#ref1">[1]</a></sup> That's the trade. In normal code, a program checks the index every time it runs. In Rattle, every caller has to prove the index is safe before the program is ever built, so the check isn't needed.</p>
+  <p>The <code>#[total]</code> line is a promise too. It means the function won't panic and will finish.<sup><a href="#ref2">[2]</a></sup></p>
+
+  <h3>Step 2: The promise is math, not code</h3>
+  <p>The text inside a contract's braces is written in AnTT, and the guide stresses that "it never runs."<sup><a href="#ref2">[2]</a></sup> In a contract, numbers are plain mathematical numbers and a list is a mathematical list. The vocabulary for a project's promises lives in a separate <code>specs/</code> folder, and the proofs live in <code>proofs/</code>.<sup><a href="#ref2">[2]</a></sup> That separation matters for security, and I come back to it in Part 4.</p>
+
+  <h3>Step 3: The compiler turns promises into homework</h3>
+  <p>Rattle has "fully defined formal semantics on its MIR," the compiler's intermediate code, and "a function's contracts are lifted into proof obligations over its MIR."<sup><a href="#ref1">[1]</a></sup> For most safe code, the guide says, the compiler "handles the reasoning about memory and leaves you a list of goals," which are the facts you have to prove.<sup><a href="#ref2">[2]</a></sup> The build prints each open goal. The build fails unless every proof checks, unless you deliberately mark parts as unproved.<sup><a href="#ref2">[2]</a></sup></p>
+
+  <h3>Step 4: The proof follows the program down to the bytes</h3>
+  <p>The compiler then "lowers MIR into an x86 Linux executable via its verified backends, and each backend has to prove that it preserves the original program's semantics."<sup><a href="#ref1">[1]</a></sup> This is the part that sets Rattle apart from most verification tools, which stop at the source code and trust the compiler to get the rest right.</p>
+  <p>There is one honest gap on the way in. The README says the surface language "does not currently have defined semantics," so "the frontend's compilation of Rattle source to MIR is trusted."<sup><a href="#ref1">[1]</a></sup> In other words, the proofs are about the intermediate code the front end produced. If the front end misreads your source, the proof is about the wrong program.</p>
+
+  <h3>Why it's built this way: AI writes the proofs too</h3>
+  <p>Proofs are hard and slow for people to write. Anthropic's design assumes models will help. The README says the design "is intended to scale to large codebases and with increasing model intelligence, where smarter models can assist with mechanizing the proofs for increasingly complex implementations."<sup><a href="#ref1">[1]</a></sup> The repository ships two "Agent Skills," named <code>rattle</code> and <code>antt</code>, that teach an AI coding agent to write Rattle programs and their proofs.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref10">[10]</a></sup></p>
+  <p>The proof checker's foundation is a "cubical" type theory. Ben Driscoll wrote a whole post on why, because, as Jayakar put it, the question "has come up" so often.<sup><a href="#ref5">[5]</a></sup> Driscoll's short answer is that this kind of logic builds in useful principles that other systems have to add by hand, and that, so far, "CCTT has not, in practice, imposed large costs."<sup><a href="#ref6">[6]</a></sup> He is careful to call that an informal impression, not a controlled experiment.<sup><a href="#ref6">[6]</a></sup></p>
+
+  <h2>Part 3: What's been built with it</h2>
+  <p>I want to be straight with you on this one. Rattle was released this month, it isn't maintained and it doesn't accept outside contributions.<sup><a href="#ref1">[1]</a></sup> There are no popular third-party projects built on it yet, and I'd be suspicious of anyone who claims otherwise. What exists are Anthropic's own demonstrations, plus a handful of early community experiments. The demonstrations are impressive.</p>
+
+  <h3>Anthropic's showcase projects</h3>
+  <table>
+    <tr><th>Project</th><th>What it proves</th></tr>
+    <tr><td><strong>A verified zlib</strong> (file compression)</td><td>Three versions meet the same roughly 500-line specification, including one with hand-written AVX-512 assembly that is also proved. The README reports it "decompresses whole files about 1.5x as fast as libdeflate, the fastest unverified library in our preliminary benchmark."<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref7">[7]</a></sup> The New Stack notes it doesn't yet support streaming or preset dictionaries.<sup><a href="#ref10">[10]</a></sup></td></tr>
+    <tr><td><strong>A verified compiler</strong> for a small math language</td><td>Its theorem, in the README's words, "is one line: when Linux loads and runs the bytes it emits, they print what the interpreter returns."<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref8">[8]</a></sup></td></tr>
+    <tr><td><strong>A verified ray tracer</strong> (3D graphics)</td><td>Proved "from the physics over real numbers down to floating point, SIMD and threads," with preliminary speed competitive with industry ray tracers.<sup><a href="#ref1">[1]</a></sup></td></tr>
+    <tr><td><strong>Lean's Mathlib in AnTT</strong></td><td>"Over 230,000 theorems, translated and checked."<sup><a href="#ref1">[1]</a></sup></td></tr>
+    <tr><td><strong>A Riemann Hypothesis proof</strong></td><td>An existing Lean proof of the Generalized Riemann Hypothesis, "based on Levent Alpöge's proof with Claude," translated into 1.4 GB of AnTT proof terms and checked. The README notes it "has not been peer-reviewed yet."<sup><a href="#ref1">[1]</a></sup></td></tr>
+    <tr><td><strong>The x86 model</strong></td><td>Linux boots on it "from reset to a shell on four processors," and it runs GCC, Python, Java, nginx and Doom.<sup><a href="#ref1">[1]</a></sup></td></tr>
+  </table>
+  <p>For beginners, the most useful folder may be the plainest one. It holds about two dozen "first programs," like a bank, a to-do list, tic-tac-toe, a maze solver and Conway's Game of Life. They're ordinary programs with one changed line at the top, and each gets a safety verdict "with no contract and no proof by hand."<sup><a href="#ref17">[17]</a></sup> The same note is honest that six of them still end in a panic, because a safety proof only shows a program is safe, not that it's right.<sup><a href="#ref17">[17]</a></sup></p>
+
+  <h3>The community's first three weeks</h3>
+  <ul>
+    <li><strong>Someone built it and wrote it all down.</strong> ComputingForGeeks bootstrapped the compiler on a 32-core cloud server in 2 hours 36 minutes, with memory peaking near 48 GB. Its verdict: "rent a large VM for an afternoon, build once, keep the binary."<sup><a href="#ref12">[12]</a></sup></li>
+    <li><strong>Someone found bugs in the "verified" parser.</strong> Two days after release, Modestas Valauskas reported three cases where valid-looking code was rejected. His explanation is the best one-line summary of formal methods I've read this year: "Formal verification proves that a parser does what its specification says."<sup><a href="#ref11">[11]</a></sup> The proof was fine. The specification said something slightly different from what its authors intended.</li>
+    <li><strong>The internet staged a protest.</strong> A pull request titled "No Thanks," which would have deleted every file in the repository, drew 19,098 reactions by December 23, and MLQ reports it as the most-reacted pull request in GitHub history. It was closed without being merged.<sup><a href="#ref14">[14]</a></sup> Writer Varshith V Hegde summed up much of the skepticism: "Verified did not mean bug-free."<sup><a href="#ref13">[13]</a></sup></li>
+  </ul>
+  <p>Not all the reaction was negative. On Hacker News, one commenter praised "the defiant declaration that we CAN have all of them at once," meaning safety, speed and fast builds together.<sup><a href="#ref5">[5]</a></sup></p>
+
+  <h2>Part 4: The Savvy Security angle: the promise is the new attack surface</h2>
+  <p>Here is the part I want every developer and security lead to sit with.</p>
+  <p>Rattle's threat model makes a strong claim. Assuming its trusted parts are correct, "you can trust a program without reading its proofs, even if their author is careless or looking for a shortcut."<sup><a href="#ref3">[3]</a></sup> That's a huge deal. Reading proofs is the slow, expert part. If a machine can check them, AI can write them by the thousands.</p>
+  <p>But the very next sentence is the one that matters: "You still need to review the contracts and specifications."<sup><a href="#ref3">[3]</a></sup></p>
+  <div class="rule-box">
+    <p><strong>The promise gap.</strong> A proof answers "does the code do what the contract says?" It never answers "does the contract say what we meant?" When the same AI writes the code, the contract and the proof, that second question is the only one left for a human. It is where a mistake, or a shortcut, will hide.</p>
+  </div>
+
+  <h3>Three ways a promise can lie</h3>
+  <p><strong>1. The promise gets quietly weaker.</strong> The New Stack lays out the scenario: an AI agent fixing a bug could amend a function's contract to exclude the conditions that trigger the bug. The code would then pass verification without being fixed.<sup><a href="#ref10">[10]</a></sup> Anthropic's own AI skill file forbids exactly this, telling agents: "Never get a pass by weakening a contract, strengthening a <code>requires</code>, or adding <code>proved = False</code>, <code>unproved</code> or <code>axioms</code>, unless you were asked to."<sup><a href="#ref4">[4]</a></sup> That rule is a good instinct. But a rule in an agent's instructions is a request, not a lock. The build is the lock, and the build will happily pass a weaker promise.</p>
+  <p><strong>2. The promise says less than it looks like.</strong> The threat model warns: "A contract can say less than it appears to, without any warning." Its example is a pattern that looks like it checks for one specific value but actually matches any value.<sup><a href="#ref3">[3]</a></sup> A reviewer skimming the contract would read it the wrong way.</p>
+  <p><strong>3. The promise leans on a door into the outside world.</strong> When Rattle calls C code, "each foreign function's contract becomes an axiom, and one false axiom voids every guarantee, including memory safety."<sup><a href="#ref3">[3]</a></sup> The team's advice is to read the list of axioms, which every verified build prints, "carefully."<sup><a href="#ref3">[3]</a></sup></p>
+  <p>There's also a quieter risk that has nothing to do with the code at all. The README warns that "a check does not defend against hostile build files or forged caches," and tells users: "Do not share AnTT's or Bazel's cache with people or jobs that you do not trust."<sup><a href="#ref1">[1]</a></sup> In security terms, that's a supply-chain warning. A poisoned cache could make a false proof look checked.</p>
+
+  <figure>
+    <img src="assets/fig-promise-review.png" alt="A checklist card titled Review the promise, not just the code. Five checks: 1, diff the contracts and specs folder in every pull request, and treat a weaker contract like a deleted test. 2, read the printed axioms list after each build. 3, flag any unproved module or proved equals False setting. 4, keep build caches private to trusted jobs. 5, run the program anyway, because proofs say nothing about running out of memory, timing or side channels.">
+    <figcaption>A five-point "promise review" for any team letting AI write verified code. <span class="credit">Illustration: Savvy Security LLC, from sources 1, 3, 4 and 10.</span></figcaption>
+  </figure>
+
+  <h3>My "promise review" for teams</h3>
+  <p>If your team ever lets AI write code that comes with proofs, in Rattle or anything like it, here is the review I'd put in place. It's built from the team's own warnings.</p>
+  <ol>
+    <li><strong>Diff the promises in every change.</strong> Look at every edit to a contract, the <code>specs/</code> folder and any <code>lemmas/</code> it imports. Treat a weakened <code>ensures</code> or a stronger <code>requires</code> the way you'd treat a deleted test.<sup><a href="#ref3">[3]</a></sup></li>
+    <li><strong>Read the axioms list.</strong> Every verified build prints its axioms and writes them to a file. That file is your list of things nobody proved.<sup><a href="#ref3">[3]</a></sup></li>
+    <li><strong>Flag the escape hatches.</strong> Any module marked unproved, any <code>proved = False</code> and any <code>--unproved</code> build should need a human sign-off. Rattle "makes no guarantees for a program that's built without proofs."<sup><a href="#ref1">[1]</a></sup></li>
+    <li><strong>Keep caches private.</strong> Don't let untrusted people or jobs share your build or proof caches.<sup><a href="#ref1">[1]</a></sup></li>
+    <li><strong>Still run it and still test it.</strong> The threat model says a verified program can still abort by running out of stack or heap, and it makes "no claims about time, memory usage or side channels."<sup><a href="#ref3">[3]</a></sup> That rules out things like constant-time cryptography for now.</li>
+  </ol>
+  <p>The bigger point applies far beyond Rattle. For decades, code review meant reading code. As AI takes over the typing, review will move up a level, to reading the promises. The people who can read a specification and spot what it forgot to say are going to be some of the most valuable people on a security team.</p>
+
+  <h2>Part 5: How a new user can get started</h2>
+  <p>I'll be honest up front: this is not a weekend hobby language yet. Here's the realistic path, straight from the team's documentation.</p>
+
+  <h3>Step 1: Check your machine</h3>
+  <p>Rattle only targets x86-64 Linux without glibc, and it assumes a Bazel-driven project with no package registry.<sup><a href="#ref1">[1]</a></sup> Building the compiler from source "takes four to six hours on 12 cores with 32 GiB of memory," according to the team.<sup><a href="#ref16">[16]</a></sup> You'll need rustup, network access, Bash 4.4 or later and the GNU command line tools.<sup><a href="#ref16">[16]</a></sup> A typical laptop or Chromebook won't cut it. Like ComputingForGeeks, most people should rent a large cloud server for an afternoon.<sup><a href="#ref12">[12]</a></sup></p>
+
+  <h3>Step 2: Build the compiler</h3>
+  <p>From the <code>rattle/</code> folder of the repository, the team's instructions are:<sup><a href="#ref16">[16]</a></sup></p>
+<pre><code>(cd ../antt &amp;&amp; rustup target add x86_64-unknown-linux-musl)
+./bootstrap.sh</code></pre>
+  <p>This builds AnTT, uses it to build a first compiler, then rebuilds the compiler with itself four times and checks that the last two builds "match byte for byte." The result lands in <code>build/rattle</code>. One tip from the team saves a lot of worry: "A healthy run can be silent for an hour."<sup><a href="#ref16">[16]</a></sup></p>
+
+  <h3>Step 3: Start in "Rust mode," with no proofs at all</h3>
+  <p>The guide's advice for beginners is clear: "The easiest way to get started is the Rust dialect," which you turn on with <code>#![dialect(Rust)]</code> at the top of a file.<sup><a href="#ref2">[2]</a></sup> In that mode, ordinary Rust-style code like this word-cleaning function is proved safe "without any contracts or handwritten proofs":<sup><a href="#ref2">[2]</a></sup></p>
+<pre><code>fn normalize(word: &amp;str) -&gt; String {
+    word.chars()
+        .filter(|c| c.is_alphabetic())
+        .collect::&lt;String&gt;()
+        .to_lowercase()
+}</code></pre>
+  <p>Remember the catch: this "only shows that the program is safe, so it may still panic, run forever or print the wrong answer."<sup><a href="#ref2">[2]</a></sup> The "first programs" folder is a good place to copy from.<sup><a href="#ref17">[17]</a></sup></p>
+
+  <h3>Step 4: Write your first real promise</h3>
+  <p>The guide's first contract is a function that returns the larger of two numbers:<sup><a href="#ref2">[2]</a></sup></p>
+<pre><code>#[total]
+pub fn max(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x &lt; y { y } else { x }
+}</code></pre>
+  <p>The <code>ensures</code> line reads "the return value equals the larger of <code>x</code> and <code>y</code>." You define what "larger" means in your <code>specs/</code> folder, in AnTT. The guide walks through that definition and the proof that goes with it.<sup><a href="#ref2">[2]</a></sup></p>
+
+  <h3>Step 5: Learn the loop</h3>
+  <p>A full build re-verifies everything, so the team gives you a faster loop for practice. <code>bazel run //PACKAGE:NAME.dev</code> rechecks only what changed, and <code>rattle build --unproved</code> skips proofs entirely while you sketch.<sup><a href="#ref2">[2]</a></sup> You're done only when a normal <code>bazel build</code> exits cleanly.<sup><a href="#ref4">[4]</a></sup></p>
+
+  <h3>Step 6: Bring an AI partner, the way the team intended</h3>
+  <p>The README says: "To work with an AI model, give it the two skills. They follow the Agent Skills format, so you can copy them into your tool's folder of skills."<sup><a href="#ref1">[1]</a></sup> If you use Claude Code, as I do for most of my builds, that means copying the <code>rattle</code> and <code>antt</code> skill folders into your skills folder.</p>
+
+  <h3>Advice straight from the builders</h3>
+  <p>Anthropic's skill file is written for AI agents, but it reads like a mentor's notes for anyone. A few lines worth taping to your monitor:<sup><a href="#ref4">[4]</a></sup></p>
+  <blockquote><p>"Open goals are normal, and most proofs come to a few short lemmas by induction."</p></blockquote>
+  <blockquote><p>"A missing library lemma is no dead end: state it and prove it. Close goals one at a time, and expect twenty runs or more."</p></blockquote>
+  <blockquote><p>"Never guess a name: copy it."</p></blockquote>
+  <blockquote><p>"Give every loop its invariant first. Then see what the tactic leaves."</p></blockquote>
+  <p>And from the guide, the reassurance most newcomers need: "Rattle should feel familiar if you know Rust."<sup><a href="#ref2">[2]</a></sup> If you don't know Rust yet, learn that first. Everything you learn carries over.</p>
+
+  <h2>Part 6: What Rattle can't do yet</h2>
+  <p>The team lists its own limits plainly, which I respect. These come from the README's open questions and the threat model.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref3">[3]</a></sup></p>
+  <table>
+    <tr><th>Limit</th><th>What it means for you</th></tr>
+    <tr><td>Not security audited, with "known holes"</td><td>Don't use it in production or to verify untrusted code.<sup><a href="#ref1">[1]</a></sup></td></tr>
+    <tr><td>Front end is trusted, not proved</td><td>The team says it "silently miscompiles some programs," and an AI-led audit found "dozens of bugs in the front end, foreign code support and contracts."<sup><a href="#ref3">[3]</a></sup></td></tr>
+    <tr><td>AnTT's kernel is new</td><td>"No person has read the kernel line by line."<sup><a href="#ref3">[3]</a></sup></td></tr>
+    <tr><td>No timing or side-channel proofs</td><td>Constant-time crypto is out of reach for now.<sup><a href="#ref1">[1]</a></sup></td></tr>
+    <tr><td>Can't rule out running out of memory</td><td>A verified program can still abort on stack or heap overflow.<sup><a href="#ref3">[3]</a></sup></td></tr>
+    <tr><td>Only x86-64 Linux, one process</td><td>No Windows, Mac, ARM or multi-machine proofs yet.<sup><a href="#ref1">[1]</a></sup></td></tr>
+    <tr><td>Foreign code only through C</td><td>Jayakar: "FFI is pretty limited now (just C), but we'd love to explore how incremental migration and mixing in rattle crates could work."<sup><a href="#ref5">[5]</a></sup></td></tr>
+  </table>
+  <p>On what comes next, the team isn't promising anything. Asked about governance, Jayakar wrote: "it's just a research preview for now, but we'll hopefully have more to share soon."<sup><a href="#ref5">[5]</a></sup></p>
+
+  <h2>Is Rattle for you?</h2>
+  <p>Try it now if you work in formal methods, language design, compilers or high-assurance systems, or if you're a security researcher who wants to understand where AI code checking is heading. Wait if you want to ship a product, need Windows or Mac, or don't have access to a big Linux machine.</p>
+  <p>Whatever you decide about Rattle itself, take the lesson with you. Proofs can check the machine's work faster than any person. They can't check our intentions. As AI writes more of the world's code, the most important line in any program may be the one that says what it promises.</p>
+
+  <div class="cta">
+    <p><strong>Talk to Savvy Security.</strong> If your team is starting to let AI agents write or merge code and you want a second set of eyes on your review process, reach out through the Savvy Security LLC Facebook page.</p>
+    <p>Share this with a developer friend who uses AI coding tools every day.</p>
+  </div>
+
+  <hr>
+  <p class="note">A note on sources: everything about how Rattle works comes from Anthropic's own repository and documents, which I read directly. Team quotes come from the repository, Ben Driscoll's own blog, and Sujay Jayakar's comments on Hacker News. Community reports are labeled as such. Rattle changes fast, so check the repository before relying on any detail.</p>
+
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li id="ref1">Anthropic. "Rattle." README, anthropics/rattle repository on GitHub, initial release December 17, 2026. <a href="https://github.com/anthropics/rattle/blob/main/README.md">https://github.com/anthropics/rattle/blob/main/README.md</a></li>
+    <li id="ref2">Anthropic. "A guide to Rattle." rattle/docs/GUIDE.md. <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md</a></li>
+    <li id="ref3">Anthropic. "Threat model." rattle/docs/THREAT_MODEL.md. <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md</a></li>
+    <li id="ref4">Anthropic. "Writing and proving Rattle" (rattle Agent Skill). skills/rattle/SKILL.md. <a href="https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md">https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md</a></li>
+    <li id="ref5">Hacker News discussion, "Anthropic's Rattle Language," including comments by sujayakar (Sujay Jayakar). <a href="https://news.ycombinator.com/item?id=50953345">https://news.ycombinator.com/item?id=50953345</a></li>
+    <li id="ref6">Driscoll, Benjamin. "Why AnTT is cubical." December 23, 2026. <a href="https://benjamindriscoll.com/blog/why-antt-is-cubical/">https://benjamindriscoll.com/blog/why-antt-is-cubical/</a></li>
+    <li id="ref7">Anthropic. "A Verified zlib in Rattle." rattle/examples/zlib/README.md. <a href="https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/README.md">https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/README.md</a></li>
+    <li id="ref8">Anthropic. "A Verified Compiler in Rattle." rattle/examples/exprc/README.md. <a href="https://github.com/anthropics/rattle/blob/main/rattle/examples/exprc/README.md">https://github.com/anthropics/rattle/blob/main/rattle/examples/exprc/README.md</a></li>
+    <li id="ref9">Help Net Security. "Anthropic releases Rattle, a Rust-like language, for when AI writes most code." December 21, 2026. <a href="https://www.helpnetsecurity.com/2026/12/21/anthropic-rattle-language-available/">https://www.helpnetsecurity.com/2026/12/21/anthropic-rattle-language-available/</a></li>
+    <li id="ref10">The New Stack. "Anthropic built a programming language to verify AI-generated code — but there's a catch." December 2026. <a href="https://thenewstack.io/anthropic-rattle-verified-language/">https://thenewstack.io/anthropic-rattle-verified-language/</a></li>
+    <li id="ref11">Valauskas, Modestas. "Bugs in a verified parser." December 19, 2026. <a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/">https://modulovalue.com/blog/bugs-in-a-verified-parser/</a></li>
+    <li id="ref12">ComputingForGeeks. "Anthropic's Rattle Language on Linux: Build from Source." December 20, 2026. <a href="https://computingforgeeks.com/anthropic-rattle-language-linux/">https://computingforgeeks.com/anthropic-rattle-language-linux/</a></li>
+    <li id="ref13">Hegde, Varshith V. "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language." DEV Community, December 21, 2026. <a href="https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h">https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h</a></li>
+    <li id="ref14">MLQ.ai. "PR to delete Anthropic's Rattle breaks GitHub record." December 2026. <a href="https://mlq.ai/news/pr-to-delete-anthropics-rattle-breaks-github-record-with-12360-reacts/">https://mlq.ai/news/pr-to-delete-anthropics-rattle-breaks-github-record-with-12360-reacts/</a></li>
+    <li id="ref15">Veracode. "AI-Generated Code Poses Major Security Risks in Nearly Half of All Development Tasks" (2025 GenAI Code Security Report). Business Wire, July 30, 2025. <a href="https://www.businesswire.com/news/home/20250730694951/en">https://www.businesswire.com/news/home/20250730694951/en</a></li>
+    <li id="ref16">Anthropic. "Building from source." rattle/README.md. <a href="https://github.com/anthropics/rattle/blob/main/rattle/README.md">https://github.com/anthropics/rattle/blob/main/rattle/README.md</a></li>
+    <li id="ref17">Anthropic. "First programs." rattle/tests/first_programs/README.md. <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/first_programs/README.md">https://github.com/anthropics/rattle/blob/main/rattle/tests/first_programs/README.md</a></li>
+  </ol>
+</main>
+
+<footer>&copy; 2026 Savvy Security LLC &middot; Malcolm R. Smith</footer>
+
+</body>
+</html>
