@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100,000 Bugs and the Few That Matter: The Math Behind Your 2027 Patch Resolution</title>
+<meta name="claude:search" content="A long-form blog feature on the record number of software vulnerability reports in 2026 and how few were actually exploited. Readers scroll through sections with charts, historic and news photos, simple probability math, and a patch checklist for homes, small businesses and IT teams, with a numbered source list. Similar to a science magazine explainer or data journalism piece.">
+<meta name="description" content="A sourced feature on 2026's record 100,000 CVEs: why reports doubled, why NIST stopped scoring most of them, the math showing only about 3 in 1,000 were known to be exploited, and a patch plan for homes, small businesses and IT teams in 2027.">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="100,000 Bugs and the Few That Matter">
+<meta property="og:description" content="Flaw reports doubled in 2026. About 3 in 1,000 were known to be used in attacks. Here's the math, and your 2027 patch resolution.">
+<meta property="og:image" content="https://malcolm1014.github.io/savvy-blog/posts/100000-bugs-and-the-few-that-matter/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://malcolm1014.github.io/savvy-blog/posts/100000-bugs-and-the-few-that-matter/">
+<meta property="og:site_name" content="Savvy Security LLC">
+<meta property="article:author" content="Malcolm R. Smith">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="100,000 Bugs and the Few That Matter">
+<meta name="twitter:description" content="The math behind your 2027 patch resolution.">
+<meta name="twitter:image" content="https://malcolm1014.github.io/savvy-blog/posts/100000-bugs-and-the-few-that-matter/assets/cover.png">
+
+<style>
+  :root{
+    --bg:#f8fafc; --fg:#0f172a; --muted:#475569; --rule:#e2e8f0;
+    --accent:#2563eb; --card:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8; --rule:#1e293b; --accent:#60a5fa; --card:#0f172a; }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.7; font-size:18px;
+  }
+  .hero{
+    background:#0b1220 url('assets/cover.png') center/cover no-repeat;
+    aspect-ratio:1200/630; width:100%;
+  }
+  main{max-width:720px; margin:0 auto; padding:40px 20px 80px;}
+  .kicker{color:var(--accent); font-weight:700; letter-spacing:.08em; font-size:.8rem; text-transform:uppercase; margin:0 0 8px;}
+  h1{font-size:1.9rem; line-height:1.25; margin:0 0 6px;}
+  .dek{font-size:1.05rem; color:var(--muted); font-style:italic; margin:0 0 10px;}
+  .byline{color:var(--muted); font-size:.95rem; margin:0 0 32px;}
+  h2{font-size:1.35rem; margin:44px 0 12px; border-bottom:1px solid var(--rule); padding-bottom:8px;}
+  h3{font-size:1.08rem; margin:28px 0 10px; color:var(--fg);}
+  p{margin:0 0 18px;}
+  ul,ol{margin:0 0 18px; padding-left:22px;}
+  li{margin-bottom:8px;}
+  hr{border:none; border-top:1px solid var(--rule); margin:32px 0;}
+  strong{color:var(--fg);}
+  em{color:var(--fg);}
+  a{color:var(--accent); word-break:break-word;}
+  .abstract{
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent);
+    border-radius:8px; padding:20px 22px; margin:0 0 32px; font-size:.98rem;
+  }
+  .abstract p{margin:0 0 12px;}
+  .abstract p:last-child{margin-bottom:0;}
+  blockquote{
+    margin:0 0 18px; padding:14px 20px; border-left:3px solid var(--accent);
+    background:var(--card); border-radius:0 8px 8px 0; font-style:italic;
+  }
+  blockquote p{margin:0;}
+  table{width:100%; border-collapse:collapse; margin:0 0 18px; font-size:.88rem; display:block; overflow-x:auto;}
+  th,td{border:1px solid var(--rule); padding:9px 11px; text-align:left; vertical-align:top;}
+  th{background:var(--card); font-weight:600;}
+  .refs{font-size:.85rem; color:var(--muted); padding-left:26px;}
+  .refs li{margin-bottom:10px; word-break:break-word;}
+  .tiers h3{margin-top:22px;}
+  .note{
+    background:var(--card); border:1px solid var(--rule); border-radius:8px;
+    padding:18px 20px; margin:0 0 18px; font-size:.92rem; color:var(--muted);
+  }
+  .cta{
+    margin-top:48px; padding:24px; border:1px solid var(--rule); border-radius:10px;
+    background:var(--card);
+  }
+  .cta p{margin:0 0 14px;}
+  footer{color:var(--muted); font-size:.85rem; text-align:center; padding:24px 20px 40px;}
+  figure{margin:30px 0 10px;}
+  figure img{width:100%; max-width:640px; display:block; margin:0 auto; border-radius:8px; border:1px solid var(--rule); background:#fff;}
+  figcaption{font-size:.9rem; color:var(--muted); margin-top:10px;}
+  sup a{text-decoration:none; font-weight:600;}
+  .rule-box{background:var(--card); border:2px solid var(--accent); border-radius:10px; padding:18px 22px; margin:0 0 22px;}
+  .rule-box p{margin:0 0 10px;} .rule-box p:last-child{margin-bottom:0;}
+  .example{background:var(--card); border:1px dashed var(--rule); border-radius:8px; padding:16px 20px; margin:0 0 22px;}
+  .example p:last-child{margin-bottom:0;}
+  pre{background:#0b1220; color:#e5e7eb; padding:16px 18px; border-radius:8px; overflow-x:auto; font-size:.82rem; line-height:1.5; margin:0 0 18px;}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9em;}
+  p code, li code, td code{background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:1px 5px;}
+  .math{background:var(--card); border:1px solid var(--rule); border-left:4px solid #dc2626; border-radius:8px; padding:16px 20px; margin:0 0 22px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92rem;}
+  .math p{margin:0 0 10px;} .math p:last-child{margin-bottom:0;}
+  .math var{font-style:italic; font-weight:700;}
+  .credit{display:block; margin-top:4px; font-size:.82rem;}
+</style>
+
+</head>
+<body>
+
+<div class="hero" role="img" aria-label="Cover image: 100,000 Bugs and the Few That Matter. A dark field of more than a thousand gray dots, with four dots circled in red to show the few flaws known to be used in attacks."></div>
+
+<main>
+  <p><a href="../../">&larr; All articles</a></p>
+  <p class="kicker">Savvy Security LLC &middot; Vulnerability Research</p>
+  <h1>100,000 Bugs and the Few That Matter: The Math Behind Your 2027 Patch Resolution</h1>
+  <p class="dek">In 2026 the world published more than twice as many software flaw reports as the year before, and the federal database that scores them stopped scoring most of them. It sounds like a disaster. The numbers tell a calmer and more useful story: only about 3 in every 1,000 of those flaws were known to be used in attacks. Here is the science and the math behind that figure, and what it means for your phone, your business and your IT team this year.</p>
+  <p class="byline">By Malcolm R. Smith &mdash; Savvy Security LLC &middot; January 1, 2027</p>
+
+  <div class="abstract">
+    <p><strong>The short version.</strong></p>
+    <ul style="margin-bottom:12px">
+      <li><strong>Reports went vertical.</strong> 100,009 CVEs were published in 2026 by November 18, which is 2.1 times the 48,150 published in all of 2025.<sup><a href="#ref1">[1]</a></sup></li>
+      <li><strong>AI is a big part of why.</strong> Researchers tie the jump in part to AI bug-hunting tools, along with new numbering authorities and backfilled open-source advisories.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></li>
+      <li><strong>The scorekeeper fell behind.</strong> Since April 15, 2026, NIST scores mainly the flaws known to be exploited, used by federal agencies or in critical software. About 84% of 2026 CVEs have no NIST severity score.<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref1">[1]</a></sup></li>
+      <li><strong>Very few are used in attacks.</strong> 316 of the 100,009 had been added to CISA's or the EU's known-exploited lists, about 0.32%.<sup><a href="#ref1">[1]</a></sup></li>
+      <li><strong>The fast ones are very fast.</strong> In the first half of 2026, 23.4% of newly confirmed exploited flaws were attacked on or before the day their CVE appeared.<sup><a href="#ref4">[4]</a></sup></li>
+      <li><strong>The lesson:</strong> don't try to chase 100,000 flaws by hand. Let automatic updates carry the load, fix the known-exploited list first, and rank the rest by how likely they are to be used.<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref8">[8]</a></sup></li>
+    </ul>
+    <p>Everyday readers can read Parts 1, 4 and 7. Small business owners and IT folks will get the most from Parts 3, 5 and 6.</p>
+  </div>
+
+  <h2>Why I wrote this now</h2>
+  <p>Every January, people make resolutions they can't keep. In security, the classic one is "I'll stay on top of my updates." In 2026 that promise became impossible to keep by hand. Around 311 new flaw reports landed every single day.<sup><a href="#ref1">[1]</a></sup> If you spent just five minutes reading each one, you would need about 26 hours a day. That's my arithmetic, and it's the whole problem in one line.</p>
+  <p>I didn't want to write another "record number of vulnerabilities" headline. The record is real, but the count alone scares people without helping them. So I went to the research: the scoring studies, the federal rules and the 2026 exploitation data. What I found is a story about a haystack, a few needles, and the math that tells you where to look.</p>
+
+  <h2>Part 1: From one moth to 100,000 bugs</h2>
+  <figure>
+    <img src="assets/photo-first-bug-1947.jpg" alt="A page from a 1947 computer logbook on graph paper. Handwritten times and test notes run down the page, and at 1545 a real moth is taped to the page beside the words Relay number 70 Panel F, moth in relay, and below it, First actual case of bug being found.">
+    <figcaption>The Harvard Mark II logbook, September 9, 1947. Engineers found a moth in Relay #70, Panel F, taped it in, and wrote "First actual case of bug being found." <span class="credit">Photo: U.S. Naval History and Heritage Command, courtesy of the Naval Surface Warfare Center, Dahlgren, VA. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg">Wikimedia Commons</a>.</span></figcaption>
+  </figure>
+  <p>On September 9, 1947, the team running Harvard's Mark II computer pulled a moth out of a relay. They taped it into the logbook with a note: "First actual case of bug being found."<sup><a href="#ref12">[12]</a></sup> Engineers already spoke of "debugging," which is why the note reads as a joke.<sup><a href="#ref15">[15]</a></sup> The log now belongs to the Smithsonian's National Museum of American History.<sup><a href="#ref12">[12]</a></sup></p>
+  <p>That logbook shows something we've lost. In 1947, one team could write down every bug it found, by hand, in one book. Today the world's shared logbook is the CVE list. CVE stands for Common Vulnerabilities and Exposures. Each publicly known flaw gets an ID like CVE-2026-12345, so everyone can talk about the same problem. It was never designed for a year like 2026.</p>
+  <p>The CVE program itself nearly lost its funding in 2025. By March 2026 its contract had been renegotiated, and CISA's acting director Nick Andersen said "the CVE program is fully funded."<sup><a href="#ref11">[11]</a></sup> The list survived. Then the list exploded.</p>
+
+  <h2>Part 2: What happened in 2026</h2>
+  <figure>
+    <img src="assets/fig-cve-growth.png" alt="A bar chart of CVEs published per year. 2025, full year: 48,150. 2026 through November 18: 100,009. A dashed outline shows 105,782 CVE IDs reserved in 2026 through November 15.">
+    <figcaption>2026 passed 100,000 published CVEs before Thanksgiving. <span class="credit">Chart: Savvy Security LLC, from sources 1 and 2.</span></figcaption>
+  </figure>
+  <p>Black Kite's research group counted 100,009 CVEs published in 2026 as of November 18. That is 2.1 times the 48,150 published in all of 2025, and monthly volume rose about fourfold from January to October.<sup><a href="#ref1">[1]</a></sup> Independent tracker Nathan Chadwick summed it up in four words:</p>
+  <blockquote><p>"Disclosure went vertical."</p><p style="font-style:normal; font-size:.9rem; margin-top:8px">Nathan Chadwick, chadd.ie, November 15, 2026<sup><a href="#ref2">[2]</a></sup></p></blockquote>
+  <p>Chadwick also found 105,782 CVE IDs reserved in 2026 by mid-November, against 70,729 in all of 2025, so the pipeline behind the published count is still full.<sup><a href="#ref2">[2]</a></sup></p>
+
+  <h3>Why the jump? Three forces at once</h3>
+  <ol>
+    <li><strong>AI bug hunting.</strong> High and critical CVEs from 21 major vendors reached about 2,500 in July 2026, roughly five times the earlier monthly record, "as AI bug-hunting tools arrived."<sup><a href="#ref1">[1]</a></sup> VulnCheck's Josh Bressers told Chadwick that AI-driven hunting accounts for a majority of what his team sees, adding: "We have a data problem now."<sup><a href="#ref2">[2]</a></sup></li>
+    <li><strong>More numbering authorities.</strong> The CVE program now lists 567 CVE Numbering Authorities, organizations allowed to assign IDs, and they published about 95% of 2026 records.<sup><a href="#ref2">[2]</a></sup></li>
+    <li><strong>Backfill.</strong> An open-source numbering authority issued far more CVEs in early 2026 than a year earlier, partly by backfilling older advisories.<sup><a href="#ref1">[1]</a></sup></li>
+  </ol>
+  <p>The AI part didn't come out of nowhere. At DEF CON in August 2025, DARPA's AI Cyber Challenge finals put machine bug hunters to a public test. The finalist systems found 54 of the 63 planted vulnerabilities and patched 43, at about $152 per task and an average of 45 minutes per patch. They also found 18 real flaws in open-source software.<sup><a href="#ref9">[9]</a></sup> DARPA Director Stephen Winchell said, "AIxCC exemplifies what DARPA is all about."<sup><a href="#ref9">[9]</a></sup></p>
+  <p>A 2026 research review of the competition, led by Georgia Tech researchers, found that plain fuzzing (throwing random inputs at a program) could find 34 of the 63 planted flaws on its own. The AI-assisted systems found 22 that fuzzing missed, which the authors credit mainly to language models understanding the code.<sup><a href="#ref10">[10]</a></sup> In other words, AI didn't just speed up old methods. It found a different kind of bug. By 2026, that ability was loose in the wild, and the CVE count shows it.</p>
+
+  <h2>Part 3: The scoreboard ran out of ink</h2>
+  <figure>
+    <img src="assets/photo-nist-gate.jpg" alt="A blue and gray entrance sign under shade trees reading NIST, National Institute of Standards and Technology, U.S. Department of Commerce, Gate A, on a stone base.">
+    <figcaption>NIST's Gaithersburg, Maryland campus, October 2026. NIST runs the National Vulnerability Database. <span class="credit">Photo: G. Edward Johnson, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:NIST_sign_Gaithersburg_MD_2026-10-21_10-03-45.jpg">Wikimedia Commons</a>.</span></figcaption>
+  </figure>
+  <p>For years, the National Vulnerability Database (NVD), run by NIST, added details to nearly every CVE: which products it hits and how severe it is. Most security tools lean on those scores. In April 2026, NIST said it could no longer keep up:</p>
+  <blockquote><p>"This change is driven by a surge in CVE submissions, which increased 263% between 2020 and 2025."</p><p style="font-style:normal; font-size:.9rem; margin-top:8px">NIST, April 2026<sup><a href="#ref3">[3]</a></sup></p></blockquote>
+  <p>Since April 15, 2026, NIST enriches mainly three kinds of CVE: those on CISA's Known Exploited Vulnerabilities (KEV) catalog, those in software the federal government uses, and those in "critical software" as defined by a 2021 executive order. Everything else is marked "Lowest Priority - not scheduled for immediate enrichment." Older backlogged CVEs moved to "Not Scheduled."<sup><a href="#ref3">[3]</a></sup> NIST also wrote, "We are working faster than ever."<sup><a href="#ref3">[3]</a></sup> Both things are true at once. The work got faster, and the pile grew faster still.</p>
+  <figure>
+    <img src="assets/fig-funnel.png" alt="A funnel chart. 100,009 CVEs published in 2026 through November 18. 15,658 got a severity score from NIST's NVD, 16 percent. 316 were added to CISA's or the EU's known-exploited lists, 0.32 percent.">
+    <figcaption>What happened to the 2026 CVE class by mid-November. <span class="credit">Chart: Savvy Security LLC, from source 1. Percentages are my calculation.</span></figcaption>
+  </figure>
+  <p>The result: only 15,658 of the 100,009 CVEs from 2026 carry an NVD severity score, and 84% have none.<sup><a href="#ref1">[1]</a></sup> If your scanner or spreadsheet sorts flaws by the NVD score, most of 2026 is invisible to it. That's the quiet part of this story that most headlines skipped.</p>
+
+  <h2>Part 4: The math of the haystack</h2>
+  <p>Here's where the numbers start working in our favor. Let's set up some simple notation, the way a statistics class would.</p>
+  <div class="math">
+    <p><var>n</var> = CVEs published (the haystack)<br>
+    <var>k</var> = CVEs known to be exploited (the needles)<br>
+    <var>p</var> = <var>k</var> &divide; <var>n</var> = the chance a random CVE is a needle</p>
+    <p>For 2026: <var>p</var> = 316 &divide; 100,009 &asymp; 0.0032, or <strong>0.32%</strong>.<sup><a href="#ref1">[1]</a></sup></p>
+  </div>
+  <figure>
+    <img src="assets/fig-1000-dots.png" alt="A grid of 1,000 light gray dots with 3 red dots scattered in it. The title reads If 2026's flaws were 1,000 dots. About 3 would be on a known-exploited list by mid-November.">
+    <figcaption>At 0.32%, a thousand flaws hold about three known needles. <span class="credit">Chart: Savvy Security LLC, from source 1. Red dots placed at random.</span></figcaption>
+  </figure>
+
+  <h3>Three measuring sticks, one message</h3>
+  <p>That 0.32% is a floor, not a final answer. Flaws published in October have had only weeks to be exploited, and official lists only add a flaw once there's solid evidence. So it helps to compare three different ways of counting:</p>
+  <table>
+    <tr><th>Measure</th><th>Share exploited</th><th>What it counts</th></tr>
+    <tr><td>2026 CVEs on CISA or EU exploited lists, by Nov 18</td><td>0.32%</td><td>Confirmed so far, short time window<sup><a href="#ref1">[1]</a></sup></td></tr>
+    <tr><td>CISA, when it created the KEV catalog in 2021</td><td>under 4%</td><td>All CVEs publicly exploited up to then<sup><a href="#ref8">[8]</a></sup></td></tr>
+    <tr><td>EPSS research data set (192,035 CVEs)</td><td>6.4%</td><td>Any exploitation activity seen in broad sensor data<sup><a href="#ref6">[6]</a></sup></td></tr>
+  </table>
+  <p>Even the highest count says that more than 93 of every 100 flaws are never seen being used. CISA put the policy conclusion plainly when it created its catalog: "Known exploited vulnerabilities should be the top priority for remediation."<sup><a href="#ref8">[8]</a></sup></p>
+
+  <h3>But a small chance adds up</h3>
+  <p>Now the math that keeps this honest. A small business doesn't face one CVE. It faces every CVE in every product it runs. If each flaw has chance <var>p</var> of being exploited, and you're exposed to <var>m</var> of them, the chance that at least one is a needle is:</p>
+  <div class="math">
+    <p><var>P</var>(at least one) = 1 &minus; (1 &minus; <var>p</var>)<sup><var>m</var></sup></p>
+    <p>With <var>p</var> = 0.0032:<br>
+    <var>m</var> = 50 flaws &rarr; 1 &minus; 0.9968<sup>50</sup> &asymp; <strong>15%</strong><br>
+    <var>m</var> = 200 flaws &rarr; 1 &minus; 0.9968<sup>200</sup> &asymp; <strong>47%</strong></p>
+  </div>
+  <p>Those exposure counts are my own illustration, not measured data. But the shape matters. A business exposed to 200 of 2026's flaws had close to a coin-flip chance of holding at least one known-exploited flaw, even at the lowest rate. Rare per flaw is not rare per business. That's why "most bugs don't matter" is not a reason to ignore updates. It's a reason to be smart about which ones you chase by hand.</p>
+
+  <h2>Part 5: Severity is not the same as risk</h2>
+  <p>For decades, the usual rule was "fix everything rated High or Critical." That rating is the CVSS severity score, from 0 to 10. It measures how bad a flaw could be. It doesn't measure how likely anyone is to use it.</p>
+  <p>In 2019, a research team including Jay Jacobs and Sasha Romanosky proposed a different number, the Exploit Prediction Scoring System (EPSS). It estimates "the probability that a vulnerability will be exploited in the wild within the first twelve months after public disclosure."<sup><a href="#ref5">[5]</a></sup> EPSS is run by FIRST, the global forum of incident response teams, and its scores are public data you can look up for any CVE.<sup><a href="#ref13">[13]</a></sup></p>
+  <p>In a 2023 follow-up, the same research group tested both rules against 192,035 CVEs, of which 12,243 (6.4%) were seen exploited.<sup><a href="#ref6">[6]</a></sup> Researchers judge a patching rule with two numbers:</p>
+  <ul>
+    <li><strong>Coverage:</strong> of the flaws attackers used, what share did you fix?</li>
+    <li><strong>Efficiency:</strong> of the flaws you fixed, what share did attackers use?</li>
+  </ul>
+  <figure>
+    <img src="assets/fig-effort.png" alt="Two horizontal bars. Fixing everything rated High or Critical, CVSS 7 and up, catches 82.1 percent of exploited flaws but means fixing 58.1 percent of all CVEs. Fixing by predicted exploitation, EPSS version 3, catches 82 percent of exploited flaws while fixing only 7.3 percent of all CVEs.">
+    <figcaption>Same coverage, about one-eighth the work. <span class="credit">Chart: Savvy Security LLC, from source 6.</span></figcaption>
+  </figure>
+  <p>The result is striking. Fixing everything rated CVSS 7 or higher caught 82.1% of exploited flaws but required fixing 58.1% of all CVEs. Ranking by EPSS caught about 82% while fixing only 7.3%.<sup><a href="#ref6">[6]</a></sup> That's 58.1 &divide; 7.3 &asymp; 8 times less work for the same protection.</p>
+  <p>Apply those shares to 2026 as a thought experiment (my arithmetic, not a measured result): the severity rule would mean about 58,100 fixes, and the probability rule about 7,300. With NIST no longer scoring most CVEs, the severity rule is also harder to follow than ever.</p>
+  <p>EPSS is not magic, and a good scholar shows the other side. Jonathan Spring of Carnegie Mellon's Software Engineering Institute argued that EPSS's data comes from a limited set of environments and may not fit every organization, especially ones running industrial or Internet of Things devices. His warning:</p>
+  <blockquote><p>"EPSS cannot replace a vulnerability analysis or risk management process and should not be used by itself."</p><p style="font-style:normal; font-size:.9rem; margin-top:8px">Jonathan Spring, CMU SEI, June 6, 2022<sup><a href="#ref7">[7]</a></sup></p></blockquote>
+  <p>My take: use the known-exploited list as the hard floor, use EPSS to sort the rest, and use what you know about your own systems to break ties.</p>
+
+  <h2>Part 6: The race clock</h2>
+  <figure>
+    <img src="assets/fig-race.png" alt="A timeline from day 0 to day 120 after a CVE is published. At day 0, a red box says 23.4 percent of flaws later confirmed exploited were exploited on or before the day the CVE appeared. At day 80, a blue marker shows the median time to a known-exploited listing, down from 120 days in 2025.">
+    <figcaption>For the flaws that do get used, the clock is short. <span class="credit">Chart: Savvy Security LLC, from source 4.</span></figcaption>
+  </figure>
+  <p>Knowing which flaws matter is half the battle. The other half is speed. VulnCheck's Patrick Garrity studied the 495 flaws added to VulnCheck's own exploited list in the first half of 2026. He found:</p>
+  <ul>
+    <li><strong>23.43%</strong> were exploited on or before the day their CVE was published, down from 28.93% in 2025.<sup><a href="#ref4">[4]</a></sup></li>
+    <li>The median time from CVE publication to a known-exploited listing fell from <strong>120 days to 80</strong>.<sup><a href="#ref4">[4]</a></sup></li>
+    <li>Content management systems like WordPress made up about one-third of those exploited flaws.<sup><a href="#ref4">[4]</a></sup></li>
+  </ul>
+  <p>Nearly a quarter of the dangerous flaws were being used before most people could have read about them. No person wins that race by hand. Automatic updates can, because the fix often ships the same day the problem becomes public.</p>
+
+  <h3>Are AI-found bugs more dangerous?</h3>
+  <p>It's a fair fear. If AI found so many bugs, are they the scary kind? So far, the data says no. VulnCheck counted 1,061 flaws attributed to AI-assisted discovery in the first half of 2026. Only 14 of them, 1.3%, were confirmed exploited.<sup><a href="#ref4">[4]</a></sup> Garrity's conclusion:</p>
+  <blockquote><p>"the data does not suggest that AI discovered vulnerabilities are inherently more likely to be exploited"</p><p style="font-style:normal; font-size:.9rem; margin-top:8px">Patrick Garrity, VulnCheck, July 28, 2026<sup><a href="#ref4">[4]</a></sup></p></blockquote>
+  <p>He summed up AI's effect on exploitation so far as "real but modest."<sup><a href="#ref4">[4]</a></sup> The bigger AI effect, for now, is on volume. It buries defenders in paperwork, not in attacks. That could change in 2027, which is one more reason to build habits that scale.</p>
+
+  <h2>Part 7: Your 2027 patch resolution</h2>
+  <figure>
+    <img src="assets/photo-cyber-defense-room.jpg" alt="Three U.S. Air Force members work at rows of computer monitors in a training operations room, with large wall screens showing a world map of network traffic and a network diagram.">
+    <figcaption>Defenders at work during a cyber defense training exercise at Ramstein Air Base, Germany, March 2019. Every team, large or small, now has to choose what to fix first. <span class="credit">Photo: U.S. Air Force, Master Sgt. Renae Pittman. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Cyber_Airmen_further_defensive_cyber_operations_skills_(5167006).jpg">Wikimedia Commons</a>. Use of this photo does not imply endorsement.</span></figcaption>
+  </figure>
+  <p>Here's what the science adds up to, in plain steps. Pick the part that fits you.</p>
+
+  <div class="tiers">
+    <h3>At home</h3>
+    <ol>
+      <li><strong>Turn on automatic updates everywhere.</strong> Phone, computer, web browser, router and smart TV. This one habit handles most of the 100,000 for you.</li>
+      <li><strong>Restart when your device asks.</strong> Many updates don't take effect until you do.</li>
+      <li><strong>Replace what no longer gets updates.</strong> If you're on Windows 10, free consumer security updates now run through October 12, 2027.<sup><a href="#ref14">[14]</a></sup> Plan your move before then. Check your router's support too.</li>
+    </ol>
+
+    <h3>For small businesses</h3>
+    <ol>
+      <li><strong>Make a list of what you run.</strong> You can't match flaws to software you don't know you have.</li>
+      <li><strong>Check CISA's Known Exploited Vulnerabilities catalog every week.</strong> Federal agencies must fix newer entries within two weeks. That's a good target for you too.<sup><a href="#ref8">[8]</a></sup></li>
+      <li><strong>Update your website platform and plugins fast.</strong> Content management systems were a third of exploited flaws in early 2026.<sup><a href="#ref4">[4]</a></sup></li>
+    </ol>
+
+    <h3>For IT and security teams</h3>
+    <ol>
+      <li><strong>Stop sorting by NVD score alone.</strong> Most 2026 CVEs don't have one.<sup><a href="#ref1">[1]</a></sup> Pull severity from the vendor's advisory or the CVE record itself.</li>
+      <li><strong>Use KEV as the floor and EPSS as the sort.</strong> Fix known-exploited first, then rank by predicted exploitation.<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref8">[8]</a></sup></li>
+      <li><strong>Measure yourself with coverage and efficiency,</strong> not by how many tickets you closed.<sup><a href="#ref6">[6]</a></sup></li>
+      <li><strong>Remember EPSS's limits</strong> for industrial and IoT gear, and add your own knowledge of what's exposed.<sup><a href="#ref7">[7]</a></sup></li>
+    </ol>
+  </div>
+
+  <div class="rule-box">
+    <p><strong>The one-line resolution:</strong> let machines patch the haystack, and let people hunt the needles.</p>
+  </div>
+
+  <h2>What this analysis can't tell you</h2>
+  <ul>
+    <li><strong>Counts differ by source.</strong> Black Kite, the CVE Program and VulnCheck count on different dates and by different rules, so totals vary by a few thousand.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></li>
+    <li><strong>"Known exploited" lags reality.</strong> A flaw only joins a list once someone has evidence. The true 2026 rate will rise as the year's flaws age.</li>
+    <li><strong>My exposure examples are made up for illustration.</strong> Your own number of flaws depends on what you run.</li>
+    <li><strong>The EPSS comparison came from an earlier data set.</strong> Applying it to 2026 is a thought experiment, not a measurement.<sup><a href="#ref6">[6]</a></sup></li>
+  </ul>
+
+  <h2>A note on method</h2>
+  <p>Every figure in this article comes from the numbered sources below, which I read directly. Where I did my own math, I say so. The percentages in the funnel chart, the daily rate (100,009 CVEs over the 322 days from January 1 to November 18 is about 311 a day), the probability examples and the 2026 fix counts are mine. Quotes are word for word from the linked pages. The charts are original Savvy Security LLC illustrations built from that data, and each photo's license is listed under it.</p>
+
+  <div class="cta">
+    <p><strong>Share this with the person who handles updates at your house or your business.</strong> If you're in IT, share it with whoever still sorts the patch queue by severity alone.</p>
+    <p>Questions or corrections? Reach out on the Savvy Security LLC Facebook page.</p>
+  </div>
+
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li id="ref1">G&uuml;l, Ferdi, and the Black Kite Research Group. "2026 CVE Report: Vulnerabilities Hit 100,000." Black Kite, November 18, 2026. <a href="https://blackkite.com/reports/100k-cve-report-2026">https://blackkite.com/reports/100k-cve-report-2026</a></li>
+    <li id="ref2">Chadwick, Nathan. "2026 has already published twice as many CVEs as 2025." chadd.ie, November 15, 2026. Includes comments by Josh Bressers, VulnCheck. <a href="https://chadd.ie/blog/twice-as-many-cves-in-2026">https://chadd.ie/blog/twice-as-many-cves-in-2026</a></li>
+    <li id="ref3">National Institute of Standards and Technology. "NIST Updates NVD Operations to Address Record CVE Growth." April 15, 2026, updated April 17, 2026. <a href="https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth">https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth</a></li>
+    <li id="ref4">Garrity, Patrick. "State of Exploitation &ndash; 1H 2026." VulnCheck, July 28, 2026. <a href="https://www.vulncheck.com/blog/state-of-exploitation-1h-2026">https://www.vulncheck.com/blog/state-of-exploitation-1h-2026</a></li>
+    <li id="ref5">Jacobs, Jay, Sasha Romanosky, Benjamin Edwards, Michael Roytman, and Idris Adjerid. "Exploit Prediction Scoring System (EPSS)." arXiv:1908.04856, 2019; presented at Black Hat USA 2019. <a href="https://arxiv.org/abs/1908.04856">https://arxiv.org/abs/1908.04856</a></li>
+    <li id="ref6">Jacobs, Jay, Sasha Romanosky, Octavian Suciu, Ben Edwards, and Armin Sarabi. "Enhancing Vulnerability Prioritization: Data-Driven Exploit Predictions with Community-Driven Insights." arXiv:2302.14172, 2023. <a href="https://arxiv.org/html/2302.14172v2">https://arxiv.org/html/2302.14172v2</a></li>
+    <li id="ref7">Spring, Jonathan. "Probably Don't Rely on EPSS Yet." Carnegie Mellon University Software Engineering Institute blog, June 6, 2022. <a href="https://sei.cmu.edu/blog/probably-dont-rely-on-epss-yet/">https://sei.cmu.edu/blog/probably-dont-rely-on-epss-yet/</a></li>
+    <li id="ref8">Cybersecurity and Infrastructure Security Agency. "BOD 22-01: Reducing the Significant Risk of Known Exploited Vulnerabilities." Issued November 3, 2021. <a href="https://cisa.gov/binding-operational-directive-22-01">https://cisa.gov/binding-operational-directive-22-01</a></li>
+    <li id="ref9">DARPA. "AIxCC results." August 8, 2025. <a href="https://darpa.mil/news/2025/aixcc-results">https://darpa.mil/news/2025/aixcc-results</a></li>
+    <li id="ref10">Zhang, Cen, et al. (Georgia Institute of Technology, Texas A&amp;M University, SIFT, Kudu Dynamics, Microsoft). "SoK: DARPA's AI Cyber Challenge (AIxCC): Competition Design, Architectures, and Lessons Learned." arXiv:2602.07666, February 2026. <a href="https://arxiv.org/html/2602.07666v1">https://arxiv.org/html/2602.07666v1</a></li>
+    <li id="ref11">CSO Online. Report on the renegotiated CVE Program contract, quoting CISA acting director Nick Andersen. March 9, 2026. <a href="https://www.csoonline.com/article/4142600/">https://www.csoonline.com/article/4142600/</a></li>
+    <li id="ref12">Smithsonian National Museum of American History. "Log Book With Computer Bug." Object ID 1994.0191.01. <a href="https://www.si.edu/object/log-book-computer-bug:nmah_334663">https://www.si.edu/object/log-book-computer-bug:nmah_334663</a></li>
+    <li id="ref13">Forum of Incident Response and Security Teams (FIRST). EPSS API documentation. <a href="https://api.first.org/epss">https://api.first.org/epss</a></li>
+    <li id="ref14">BleepingComputer. "Microsoft quietly extends free Windows 10 ESU support to October 2027." June 25, 2026. <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-quietly-extends-free-windows-10-esu-support-to-october-2027">https://www.bleepingcomputer.com/news/microsoft/microsoft-quietly-extends-free-windows-10-esu-support-to-october-2027</a></li>
+    <li id="ref15">U.S. Naval History and Heritage Command photo NH 96566-KN, file description on Wikimedia Commons: "First Computer Bug, 1947." <a href="https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg">https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg</a></li>
+  </ol>
+</main>
+
+<footer>&copy; 2027 Savvy Security LLC &middot; Malcolm R. Smith</footer>
+
+</body>
+</html>
